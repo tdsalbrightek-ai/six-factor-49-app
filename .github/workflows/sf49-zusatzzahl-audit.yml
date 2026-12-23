@@ -1,0 +1,157 @@
+name: SIX FACTOR 49 official historical Zusatzzahl source audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Download official historical archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            --user-agent "Mozilla/5.0 (SIX-FACTOR-49 historical data audit)" \
+            --referer "https://www.sachsenlotto.de/" \
+            "https://www.westlotto.de/wlinfo/WL_InfoService?gruppe=ErgebnisDownload&client=wldl&jahr_von=1955&jahr_bis=2026&spielart=LOTTO&format=csv" \
+            --output official-lotto-download.bin
+          file official-lotto-download.bin
+          if unzip -t official-lotto-download.bin >/dev/null 2>&1; then
+            mkdir -p official-extract
+            unzip -oq official-lotto-download.bin -d official-extract
+          else
+            mkdir -p official-extract
+            cp official-lotto-download.bin official-extract/official.csv
+          fi
+          find official-extract -maxdepth 2 -type f -printf '%p %s bytes\n'
+      - name: Match official Zusatz and Superzahl against project draws
+        run: |
+          python - <<'PY'
+          import csv, json, re
+          from pathlib import Path
+          from datetime import datetime
+          import zipfile
+          files=list(Path("official-extract").rglob("*.csv"))
+          if not files:
+              raise SystemExit("No CSV found in official archive")
+          def read_rows(path):
+              raw=path.read_bytes()
+              text=None
+              for enc in ("utf-8-sig","cp1252","latin1"):
+                  try:
+                      text=raw.decode(enc); break
+                  except UnicodeDecodeError:
+                      pass
+              if text is None: raise ValueError(f"Cannot decode {path}")
+              lines=[x for x in text.splitlines() if x.strip()]
+              delim=";" if lines[0].count(";")>=lines[0].count(",") else ","
+              reader=csv.reader(lines,delimiter=delim)
+              rows=list(reader)
+              header_idx=next((i for i,row in enumerate(rows) if any("datum" in x.lower() for x in row)),None)
+              if header_idx is None: raise ValueError(f"No date header in {path}: {rows[0]}")
+              header=[x.strip().lower() for x in rows[header_idx]]
+              return header,rows[header_idx+1:],delim
+          def norm_date(s):
+              s=s.strip()
+              for fmt in ("%d.%m.%Y","%Y-%m-%d","%d/%m/%Y"):
+                  try:return datetime.strptime(s,fmt).strftime("%Y-%m-%d")
+                  except ValueError:pass
+              return None
+          def number_values(row,header):
+              idx=[]
+              for n in range(1,7):
+                  found=next((i for i,h in enumerate(header) if re.fullmatch(rf"(lotto)?(gewinn)?zahl[ _-]?{n}",h) or h==f"z{n}"),None)
+                  if found is None: break
+                  idx.append(found)
+              if len(idx)==6:
+                  nums=[int(row[i]) for i in idx]
+              else:
+                  gi=next((i for i,h in enumerate(header) if h in ("gewinnzahlen","zahlen")),None)
+                  if gi is None: raise ValueError(f"No six-number columns in header {header}")
+                  nums=[int(x) for x in re.findall(r"\d+", " ".join(row[gi:gi+2]))[:6]]
+              if len(nums)!=6 or len(set(nums))!=6 or any(x<1 or x>49 for x in nums):
+                  raise ValueError(f"Invalid main numbers: {row}")
+              return tuple(sorted(nums))
+          def field_index(header,pattern):
+              return next((i for i,h in enumerate(header) if re.search(pattern,h)),None)
+          all_source=[]
+          for path in files:
+              header,rows,delim=read_rows(path)
+              date_i=next(i for i,h in enumerate(header) if "datum" in h)
+              zz_i=field_index(header,r"zusatz|\bzz\b")
+              sz_i=field_index(header,r"superzahl|^sz$")
+              for row in rows:
+                  if len(row)<=date_i:continue
+                  dt=norm_date(row[date_i])
+                  if not dt:continue
+                  nums=number_values(row,header)
+                  def optional(i):
+                      if i is None or i>=len(row) or not row[i].strip():return ""
+                      v=int(row[i])
+                      return str(v) if 0<=v<=49 else ""
+                  zz=optional(zz_i); sz=optional(sz_i)
+                  if zz and not 1<=int(zz)<=49:raise ValueError(f"Bad ZZ {row}")
+                  if sz and not 0<=int(sz)<=9:raise ValueError(f"Bad Superzahl {row}")
+                  all_source.append((dt,nums,zz,sz))
+              print(f"SOURCE {path.name}: header={header}; ZZ-column={zz_i}; SZ-column={sz_i}; parsed_rows={len(all_source)}")
+          by_key={}
+          for item in all_source:by_key.setdefault((item[0],item[1]),[]).append(item)
+          project=[]
+          with open("historical-draws-1955-2026.csv",encoding="utf-8-sig",newline="") as f:
+              project=list(csv.DictReader(f,delimiter=";"))
+          enriched=[];missing=[];ambiguous=[]
+          for row in project:
+              dt=row["Datum"]
+              nums=tuple(sorted(int(row[f"Zahl_{i}"]) for i in range(1,7)))
+              hits=by_key.get((dt,nums),[])
+              if len(hits)!=1:
+                  (missing if not hits else ambiguous).append((dt,nums,len(hits)))
+                  zz=sz=""
+              else:
+                  _,_,zz,sz=hits[0]
+              enriched.append([dt,*nums,zz,sz])
+          with open("historical-draws-enriched.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.writer(f,delimiter=";")
+              w.writerow(["Datum","Zahl_1","Zahl_2","Zahl_3","Zahl_4","Zahl_5","Zahl_6","Zusatzzahl","Superzahl"])
+              w.writerows(enriched)
+          zz_count=sum(bool(r[7]) for r in enriched)
+          sz_count=sum(bool(r[8]) for r in enriched)
+          report={
+            "official_source_files":[str(p) for p in files],
+            "official_source_rows":len(all_source),
+            "project_draws":len(project),
+            "matched_exactly":len(project)-len(missing)-len(ambiguous),
+            "missing_matches":len(missing),
+            "ambiguous_matches":len(ambiguous),
+            "project_rows_with_zz":zz_count,
+            "project_rows_with_superzahl":sz_count,
+            "first_zz_date":next((r[0] for r in enriched if r[7]),None),
+            "last_zz_date":next((r[0] for r in reversed(enriched) if r[7]),None),
+            "missing_examples":missing[:10],
+            "ambiguous_examples":ambiguous[:10],
+          }
+          Path("official-zusatzzahl-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+          print(json.dumps(report,indent=2,ensure_ascii=False))
+          if missing or ambiguous:
+              raise SystemExit("Official archive does not map one-to-one to all project draws; do not promote enriched data")
+          if zz_count==0:
+              raise SystemExit("Official archive yielded no Zusatzzahl values")
+          PY
+      - name: Upload source and enriched audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-official-ZZ-source-audit
+          path: |
+            official-lotto-download.bin
+            official-extract/
+            historical-draws-enriched.csv
+            official-zusatzzahl-audit.json
+          if-no-files-found: warn
+          retention-days: 30
