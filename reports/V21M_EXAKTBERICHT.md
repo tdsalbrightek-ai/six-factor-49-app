@@ -146,35 +146,25 @@ This is +988 versus frozen V17. The iterative process is a local four-field sear
 
 Zusätzlich wurde ein eigener Backtracking-Sucher erstellt, der jeweils fünf statt vier Felder neu aufteilt und dabei die 30 enthaltenen Zahlenpositionen als Multimenge erhält. Die Kandidaten wurden wie alle anderen vollständig enumeriert.
 
-| Seed | Restarts | Screening-Stichprobe | Exaktes ≥3-Ergebnis | Differenz zum aktuellen Stand |
-|---|---:|---:|---:|---:|
-| 20270201 | 60 | 10.000 | 9.651.922 | −179 |
-| 20270202 | 60 | 10.000 | 9.651.508 | −593 |
-| 20270203 | 120 | 20.000 | 9.651.564 | −537 |
-| 20270204 | 120 | 20.000 | 9.651.612 | −489 |
+**K5-Runde 1** (Basis: 9.652.101; 60 Restarts, 10.000 Screening-Ziehungen):
+- Seed 20270201: 9.651.922 (−179)
+- Seed 20270202: 9.651.508 (−593)
 
-Der K5-Sucher fand strukturell gültige Kandidaten, aber keiner verbesserte die exakte Abdeckung von 9.652.101. Daher wurde kein K5-Kandidat übernommen. Der Versuch bleibt als reproduzierbarer Forschungszweig im Repository erhalten.
+**K5-Runde 2** (Basis: 9.652.349; 120 Restarts, 20.000 Screening-Ziehungen):
+- Seed 20270203: 9.651.809 (−540)
+- Seed 20270204: 9.652.825 (**+476**)
 
+Der Kandidat aus Seed 20270204 ist der bisher beste Stand und wurde nach vollständiger Enumeration übernommen. Er ist jetzt aktiv in `portfolio-v21m-exact.csv`. Die vorherige Version mit 9.652.349 ist im Archiv unter `archive/portfolio-v21m-seed20270213-round4-exact.csv` gesichert.
 
-## Iterative refinement round 4 (2026-12-23)
+Aktueller exakter Trefferhistogramm:
+- 0 Treffer: 0
+- 1 Treffer: 0
+- 2 Treffer: 4.330.991
+- 3 Treffer: 8.990.233
+- 4 Treffer: 650.160
+- 5 Treffer: 12.384
+- 6 Treffer: 48
+- Gesamt: 13.983.816
+- Mindestens 3 Treffer: 9.652.825
 
-The four-field search was expanded to 250 restarts, 20,000 screening draws and a 500,000-node cap per restart. The exact results were:
-- seed 20270211: 9,652,101 (no improvement)
-- seed 20270212: 9,651,695 (−406)
-- seed 20270213: 9,652,349 (**+248**)
-- seed 20270214: 9,651,562 (−539)
-
-Only seed 20270213 passed the strict exact gate. It is now the active portfolio in `portfolio-v21m-exact.csv`; the previous 9,652,101 portfolio is preserved at `archive/portfolio-v21m-seed20270213-round4-exact.csv`.
-
-Current exact histogram:
-- 0 matches: 0
-- 1 match: 0
-- 2 matches: 4,331,467
-- 3 matches: 8,989,757
-- 4 matches: 650,160
-- 5 matches: 12,384
-- 6 matches: 48
-- Total: 13,983,816
-- At least 3 matches: 9,652,349
-
-This is +1,236 compared with V17. The local search is still not a proof of global optimality.
+Das sind +1.712 gegenüber dem eingefrorenen V17-Referenzportfolio. Auch dies ist ein kombinatorischer Abdeckungsvergleich, kein Nachweis einer erhöhten Gewinnwahrscheinlichkeit. Eine globale Optimalität ist nicht bewiesen.
