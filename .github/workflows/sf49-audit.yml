@@ -1,0 +1,36 @@
+name: SIX FACTOR 49 exact audit
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'tools/**'
+      - 'portfolio-v17.csv'
+      - '.github/workflows/sf49-audit.yml'
+  workflow_dispatch:
+
+jobs:
+  compile-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile C++ tools
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_repair tools/sf49_repair.cpp
+      - name: Validate frozen V17
+        run: ./sf49_audit validate portfolio-v17.csv
+      - name: Exact enumeration of all 6/49 combinations
+        run: |
+          ./sf49_audit exact portfolio-v17.csv | tee exact-v17.txt
+          grep -Fx '0:0' exact-v17.txt
+          grep -Fx '1:0' exact-v17.txt
+          grep -Fx '2:4332703' exact-v17.txt
+          grep -Fx '3:8988521' exact-v17.txt
+          grep -Fx '4:650160' exact-v17.txt
+          grep -Fx '5:12384' exact-v17.txt
+          grep -Fx '6:48' exact-v17.txt
+          grep -Fx 'total=13983816 ge3=9651113 ge4=662592 ge5=12432 six=48' exact-v17.txt
+      - name: Repartition search smoke test
+        run: ./sf49_repair portfolio-v17.csv 1000 5000 20261223
