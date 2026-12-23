@@ -1,4 +1,5 @@
 // V21-M: constraint-guided four-field repartitioning by backtracking.
+// Search scores are screening-only; candidates must pass exhaustive 6/49 enumeration.
 // Preserves the 24-slot multiset of four source fields and all 44 untouched fields.
 // Every inserted field is checked against the already-used pair set immediately.
 #include <algorithm>
