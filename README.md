@@ -76,3 +76,7 @@ Ein weiterer K6-Exact-Max-Kandidat mit 9.654.017 ist unter [candidates/portfolio
 
 
 Zwei weitere Top-K-Kandidaten mit 9.654.093 exakten 3+-Kombinationen sind als 5+-gewichtete Alternativen archiviert: [Seed 20270316 / Feld 018](candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv) und [Seed 20270319 / Feld 013](candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv). Sie erzielen eine historische 5+-Sitzung mehr als der Standard, aber zehn 3+-Sitzungen und eine 4+-Sitzung weniger; deshalb bleiben sie Alternativen.
+
+
+
+Die gepaarten statistischen Tests gegen V17 (Best-Hit-Sign-Test und McNemar-Tests für 3+/4+/5+/6+, jeweils mit Benjamini-Hochberg-Korrektur) ergaben keine statistisch signifikanten historischen Unterschiede; alle korrigierten q-Werte lagen bei 1,00. Die exakten Kombinationszahlen sind reproduzierbare Portfolio-Abdeckungswerte, keine Prognose zukünftiger Ziehungen.
