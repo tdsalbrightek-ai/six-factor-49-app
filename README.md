@@ -59,3 +59,6 @@ Der App-Kernvergleich nutzt weiterhin den 5.074er-Kernbestand. Die erweiterte 6.
 ## Walk-forward-Prüfung
 
 Ein reproduzierbarer Expanding-Window-Test prüft 4.074 spätere Ziehungen in 41 Zeitfenstern. V21-M liegt bei der durchschnittlichen besten Trefferzahl über einer einfachen Frequenzstrategie, aber leicht unter dem Mittel strukturgetreuer Zufallspermutationen desselben 48-Feld-Designs. Diese Zufallskontrolle erhält 720 unterschiedliche Paare und die Zahlenbalance. Damit gibt es keinen Nachweis, dass die konkreten Zahlenlabels von V21-M zukünftige Ziehungen besser treffen. Details und alle Kennzahlen stehen im [Prüfbericht](reports/V21M_EXAKTBERICHT.md).
+
+
+Der gleiche Walk-forward-Test auf der erweiterten 6.588er-Reihe ergibt ein gemischtes Bild: V21-M liegt beim 3+-Trefferwert und beim Durchschnitt leicht unter dem strukturgleichen Zufallsdurchschnitt, aber bei 4+ und 5+ darüber. Es gibt keine Signifikanzbehauptung und keine Prognose.
