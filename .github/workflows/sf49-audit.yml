@@ -36,7 +36,7 @@ jobs:
       - name: V21-M randomized repartition screening
         run: |
           rm -f sf49-repair-candidate.csv
-          ./sf49_repair portfolio-v17.csv 100 5000 20261223 200000 | tee repair-smoke.txt
+          ./sf49_repair portfolio-v17.csv 1000 20000 20261224 200000 | tee repair-smoke.txt
           grep -E 'valid_candidates=[1-9][0-9]*' repair-smoke.txt
           test -s sf49-repair-candidate.csv
       - name: Independently validate and exactly enumerate V21-M candidate
