@@ -358,3 +358,23 @@ Die Zufallskontrolle permutiert die Labels 1–49 des V21-M-Portfolios. Dadurch 
 Paarweiser Vergleich Frequenzstrategie gegen V21-M: Frequenzstrategie besser in 558 Testziehungen, Gleichstand in 1.674, schlechter in 1.842.
 
 **Einordnung:** V21-M übertrifft die einfache Frequenzstrategie, liegt in diesem Test aber leicht unter dem Durchschnitt der strukturgetreuen Zufallspermutationen. Das ist ein wichtiger Gegencheck: Die verbesserte exakte Kombinationsabdeckung ist eine Eigenschaft der 48-Feld-Struktur und kein Beleg dafür, dass gerade diese konkreten Zahlenlabels künftige Ziehungen besser treffen. Es wurden keine p-Werte oder Signifikanzbehauptungen berechnet.
+
+
+### Walk-forward auf der vollständigen 6.588er-Reihe
+
+Zusätzlich wurde derselbe expanding-window-Test auf der vollständigen Reihe einschließlich Mittwoch A/B ausgeführt:
+- 6.588 Sitzungen, 1.000 Trainingssitzungen zu Beginn;
+- 56 Testfenster mit insgesamt 5.588 Testziehungen;
+- zehn strukturgetreue Zufallspermutationen je Fenster.
+
+| Kennzahl | Frequenzstrategie | festes V21-M | strukturgetreuer Zufall Ø |
+|---|---:|---:|---:|
+| Durchschnitt bester Treffer | 2,3919 | 2,7278 | 2,7344 |
+| Ziehungen mit mindestens 3 Treffern | 2.046 | 3.792 | 3.844,7 |
+| Ziehungen mit mindestens 4 Treffern | 162 | 266 | 254,6 |
+| Ziehungen mit mindestens 5 Treffern | 6 | 9 | 4,2 |
+| Ziehungen mit 6 Treffern | 0 | 0 | 0,1 |
+
+Paarweiser Vergleich Frequenzstrategie gegen V21-M: Frequenzstrategie besser in 758 Sitzungen, Gleichstand in 2.342 und schlechter in 2.488.
+
+Auch hier ist das Ergebnis gemischt: V21-M liegt bei 3+ und beim Durchschnitt leicht unter dem strukturgleichen Zufallsdurchschnitt, aber bei 4+ und 5+ darüber. Das ist keine statistische Signifikanzprüfung und kein Nachweis eines künftigen Vorteils.
