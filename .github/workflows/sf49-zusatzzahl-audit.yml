@@ -163,11 +163,58 @@ jobs:
             "missing_examples":missing[:10],
             "ambiguous_examples":ambiguous[:10],
           }
+          # Repeat the same exact-number cross-check for the complete 6aus49 series,
+          # which also contains the legacy Wednesday A/B sessions.
+          complete_project=[]
+          with open("historical-draws-6aus49-complete-1955-2026.csv",encoding="utf-8-sig",newline="") as f:
+              complete_project=list(csv.DictReader(f,delimiter=";"))
+          complete_enriched=[];complete_missing=[];complete_ambiguous=[];complete_date_mismatches=[];complete_zz_mismatches=[];complete_sz_mismatches=[]
+          for row in complete_project:
+              dt=row["Datum"]
+              nums=tuple(sorted(int(row[f"Zahl_{i}"]) for i in range(1,7)))
+              hits=by_key.get((dt,nums),[])
+              if not hits:
+                  near=[item for item in by_numbers.get(nums,[]) if abs((datetime.strptime(item[0],"%Y-%m-%d")-datetime.strptime(dt,"%Y-%m-%d")).days)<=1]
+                  if len(near)==1:
+                      hits=near
+                      complete_date_mismatches.append((dt,near[0][0],nums))
+              if len(hits)!=1:
+                  (complete_missing if not hits else complete_ambiguous).append((dt,nums,len(hits)))
+                  zz=sz=""
+              else:
+                  source_dt,_,zz,sz=hits[0]
+                  existing_zz=row.get("Zusatzzahl","").strip()
+                  existing_sz=row.get("Superzahl","").strip()
+                  if existing_zz and existing_zz!=zz:complete_zz_mismatches.append((dt,existing_zz,zz))
+                  if existing_sz and existing_sz!=sz:complete_sz_mismatches.append((dt,existing_sz,sz))
+              complete_enriched.append([dt,row.get("DrawType",""),*nums,zz,sz])
+          with open("historical-draws-6aus49-complete-enriched.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.writer(f,delimiter=";")
+              w.writerow(["Datum","DrawType","Zahl_1","Zahl_2","Zahl_3","Zahl_4","Zahl_5","Zahl_6","Zusatzzahl","Superzahl"])
+              w.writerows(complete_enriched)
+          complete_zz_count=sum(bool(r[8]) for r in complete_enriched)
+          complete_sz_count=sum(bool(r[9]) for r in complete_enriched)
+          complete_report={
+            "project_draws":len(complete_project),
+            "matched_exactly":len(complete_project)-len(complete_missing)-len(complete_ambiguous),
+            "missing_matches":len(complete_missing),
+            "ambiguous_matches":len(complete_ambiguous),
+            "one_day_source_date_mismatches":len(complete_date_mismatches),
+            "existing_zz_mismatches":len(complete_zz_mismatches),
+            "existing_sz_mismatches":len(complete_sz_mismatches),
+            "project_rows_with_zz":complete_zz_count,
+            "project_rows_with_superzahl":complete_sz_count,
+            "first_zz_date":next((r[0] for r in complete_enriched if r[8]),None),
+            "last_zz_date":next((r[0] for r in reversed(complete_enriched) if r[8]),None),
+            "missing_examples":complete_missing[:10],
+            "ambiguous_examples":complete_ambiguous[:10],
+          }
+          report["complete_6aus49_dataset"]=complete_report
           Path("official-zusatzzahl-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(json.dumps(report,indent=2,ensure_ascii=False))
-          if missing or ambiguous or zz_mismatches or sz_mismatches:
-              raise SystemExit("Official archive comparison found unmatched or conflicting draws; do not promote enriched data")
-          if zz_count==0:
+          if missing or ambiguous or zz_mismatches or sz_mismatches or complete_missing or complete_ambiguous or complete_zz_mismatches or complete_sz_mismatches:
+              raise SystemExit("Official archive comparison found unmatched or conflicting core/complete draws; do not promote enriched data")
+          if zz_count==0 or complete_zz_count==0:
               raise SystemExit("Official archive yielded no Zusatzzahl values")
           PY
       - name: Upload source and enriched audit
@@ -179,6 +226,7 @@ jobs:
             official-lotto-download.bin
             official-extract/
             historical-draws-enriched.csv
+            historical-draws-6aus49-complete-enriched.csv
             official-zusatzzahl-audit.json
           if-no-files-found: warn
           retention-days: 30
