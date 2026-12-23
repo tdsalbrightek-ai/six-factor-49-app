@@ -41,6 +41,6 @@ for asset in ["manifest.webmanifest", "sw.js", "icon.svg", "historical-draws-met
     assert (root / asset).is_file(), f"Missing PWA/data asset: {asset}"
 manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
 assert manifest.get("start_url") == "./" and manifest.get("scope") == "./", "Unexpected PWA scope"
-assert "async function loadPortfolio()" in html, "Portfolio loader must be async"
+assert "async function loadPortfolio()" in html, "Portfolio loader must be async"\nsw = (root / "sw.js").read_text(encoding="utf-8")\nassert "sf49-v18-4-app" in sw, "Service worker cache version was not bumped"\nassert all(asset in sw for asset in ["historical-draws-1955-2026.csv", "portfolio-v17.csv", "historical-prizes.csv"]), "Service worker core cache misses a data file"
 
 print("PASS: JavaScript syntax, 5,074 draws, 3,188 Superzahlen, 48 unique V17 fields, PWA assets.")
