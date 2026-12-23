@@ -38,7 +38,7 @@ https://tdsalbrightek-ai.github.io/six-factor-49-app/
 
 ## Historischer Rückblick
 
-Der Backtest über 5.074 Ziehungen (1955–2026) zeigt ein gemischtes Bild: V21-M erreicht 3.466 Ziehungen mit mindestens 3 Treffern gegenüber 3.481 bei V17, aber 236 Ziehungen mit mindestens 4 Treffern gegenüber 220 bei V17. Beim paarweisen Vergleich der besten Trefferzahl war V21-M in 448 Ziehungen besser, in 4.182 gleich und in 444 schlechter. Die vollständige Auswertung und Einschränkungen stehen im [Prüfbericht](reports/V21M_EXAKTBERICHT.md). Das ist eine rückblickende Beschreibung, keine Prognose.
+Der Backtest über 5.074 Kernziehungen zeigt ein gemischtes Bild: V21-M erreicht 3.466 Ziehungen mit 3+ Treffern gegenüber 3.481 bei V17, aber 236 mit 4+ gegenüber 220. In der erweiterten Reihe mit 6.588 6aus49-Sitzungen erreicht V21-M 4.498 Ziehungen mit 3+ gegenüber 4.487 bei V17 und 309 mit 4+ gegenüber 295. Im erweiterten paarweisen Vergleich war V21-M in 587 Sitzungen besser, in 5.444 gleich und in 557 schlechter. Die vollständige Auswertung und Einschränkungen stehen im [Prüfbericht](reports/V21M_EXAKTBERICHT.md). Das ist eine rückblickende Beschreibung, keine Prognose.
 
 
 ## Historische Daten: Zusatzzahl und Mittwoch A/B
