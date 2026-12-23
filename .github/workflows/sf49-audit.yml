@@ -7,6 +7,9 @@ on:
       - 'tools/**'
       - 'portfolio-v17.csv'
       - 'portfolio-v21m-exact.csv'
+      - 'historical-draws-1955-2026.csv'
+      - 'historical-draws-wednesday-legacy-1986-2000.csv'
+      - 'historical-draws-6aus49-complete-1955-2026.csv'
       - '.github/workflows/sf49-audit.yml'
   workflow_dispatch:
 
@@ -41,8 +44,10 @@ jobs:
         run: |
           ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-v21m.txt
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-v21m.txt
-      - name: Historical backtest against all 5,074 published draws
-        run: python3 tools/sf49_historical_backtest.py
+      - name: Historical backtest on the unified 5,074-draw series
+        run: python3 tools/sf49_historical_backtest.py --draw-file historical-draws-1955-2026.csv --out-file historical-backtest-v21m-core.json
+      - name: Extended historical backtest including legacy Wednesday A/B
+        run: python3 tools/sf49_historical_backtest.py --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file historical-backtest-v21m-complete.json
       - name: Require strict exact improvement over V17
         shell: bash
         run: |
@@ -58,6 +63,10 @@ jobs:
             portfolio-v21m-exact.csv
             exact-v17.txt
             exact-v21m.txt
-            historical-backtest-v21m.json
+            historical-backtest-v21m-core.json
+            historical-backtest-v21m-complete.json
+            historical-draws-1955-2026.csv
+            historical-draws-wednesday-legacy-1986-2000.csv
+            historical-draws-6aus49-complete-1955-2026.csv
           if-no-files-found: error
           retention-days: 90
