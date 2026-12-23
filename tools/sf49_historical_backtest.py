@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Descriptive historical backtest of V17 and active V21-M on main numbers."""
+"""Descriptive V17 vs active V21-M backtest on LOTTO 6aus49 draw histories."""
+from argparse import ArgumentParser
 from collections import Counter
 from datetime import date
 import csv
@@ -8,10 +9,10 @@ from pathlib import Path
 import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
-DRAW_FILE = ROOT / "historical-draws-1955-2026.csv"
+DEFAULT_DRAW_FILE = ROOT / "historical-draws-1955-2026.csv"
 V17_FILE = ROOT / "portfolio-v17.csv"
 V21M_FILE = ROOT / "portfolio-v21m-exact.csv"
-OUT_FILE = ROOT / "historical-backtest-v21m.json"
+DEFAULT_OUT_FILE = ROOT / "historical-backtest-v21m.json"
 
 
 def load_portfolio(path):
@@ -21,7 +22,7 @@ def load_portfolio(path):
         raise ValueError(f"{path.name}: expected 48 fields, got {len(rows)}")
     fields = []
     for row in rows:
-        values = [int(row[f"Zahl{i}"]) for i in range(1, 7)]
+        values = [int(row[f"Zahl_{i}"]) for i in range(1, 7)]
         if len(set(values)) != 6 or any(n < 1 or n > 49 for n in values):
             raise ValueError(f"{path.name}: invalid field {row}")
         fields.append(set(values))
@@ -30,33 +31,39 @@ def load_portfolio(path):
     return fields
 
 
-def load_draws():
-    with DRAW_FILE.open(encoding="utf-8-sig", newline="") as handle:
+def load_draws(path):
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle, delimiter=";"))
     if not rows:
-        raise ValueError("Historical draw file is empty")
-    dates = [date.fromisoformat(row["Datum"]) for row in rows]
-    if dates != sorted(dates) or len(set(dates)) != len(dates):
-        raise ValueError("Draw dates must be sorted and unique")
+        raise ValueError(f"{path.name}: historical draw file is empty")
+    keys = [(date.fromisoformat(row["Datum"]), row.get("DrawType", "")) for row in rows]
+    if keys != sorted(keys) or len(set(keys)) != len(keys):
+        raise ValueError(f"{path.name}: draw rows must be sorted by date/type and unique")
     draws = []
     superzahl_count = 0
+    zusatzzahl_count = 0
+    draw_type_counts = Counter()
     for row in rows:
         numbers = {int(row[f"Zahl_{i}"]) for i in range(1, 7)}
         if len(numbers) != 6 or any(n < 1 or n > 49 for n in numbers):
-            raise ValueError(f"Invalid draw row: {row}")
+            raise ValueError(f"{path.name}: invalid main numbers: {row}")
+        zz = row.get("Zusatzzahl", "")
+        if zz:
+            if not zz.isdigit() or not 1 <= int(zz) <= 49 or int(zz) in numbers:
+                raise ValueError(f"{path.name}: invalid Zusatzzahl: {row}")
+            zusatzzahl_count += 1
         sz = row.get("Superzahl", "")
         if sz:
             if not sz.isdigit() or not 0 <= int(sz) <= 9:
-                raise ValueError(f"Invalid Superzahl: {row}")
+                raise ValueError(f"{path.name}: invalid Superzahl: {row}")
             superzahl_count += 1
+        draw_type_counts[row.get("DrawType") or "Unspecified"] += 1
         draws.append((row["Datum"], numbers))
-    return draws, superzahl_count
+    return draws, zusatzzahl_count, superzahl_count, dict(sorted(draw_type_counts.items()))
 
 
 def evaluate(fields, draws):
-    maxima = []
-    for _, drawn in draws:
-        maxima.append(max(len(field & drawn) for field in fields))
+    maxima = [max(len(field & drawn) for field in fields) for _, drawn in draws]
     histogram = Counter(maxima)
     summary = {
         "max_hit_histogram": {str(n): histogram.get(n, 0) for n in range(7)},
@@ -70,19 +77,29 @@ def evaluate(fields, draws):
 
 
 def main():
-    draws, superzahl_count = load_draws()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--draw-file", type=Path, default=DEFAULT_DRAW_FILE)
+    parser.add_argument("--out-file", type=Path, default=DEFAULT_OUT_FILE)
+    args = parser.parse_args()
+
+    draws, zusatzzahl_count, superzahl_count, draw_type_counts = load_draws(args.draw_file)
     v17, v17_maxima = evaluate(load_portfolio(V17_FILE), draws)
     v21m, v21m_maxima = evaluate(load_portfolio(V21M_FILE), draws)
     paired_deltas = [new - old for old, new in zip(v17_maxima, v21m_maxima)]
     paired_histogram = Counter(paired_deltas)
     result = {
+        "dataset": args.draw_file.name,
         "scope": "descriptive historical backtest; six main numbers only",
         "draw_count": len(draws),
+        "unique_draw_dates": len({d for d, _ in draws}),
         "first_draw": draws[0][0],
         "last_draw": draws[-1][0],
+        "draw_type_counts": draw_type_counts,
+        "zusatzzahl_values_available": zusatzzahl_count,
         "superzahl_values_available": superzahl_count,
+        "zusatzzahl_scored": False,
         "superzahl_scored": False,
-        "superzahl_note": "Portfolio fields contain six main numbers only; Superzahl is not included in this comparison.",
+        "note": "The portfolios contain six main numbers only. Zusatzzahl and Superzahl are validated and counted as available data but are not scored in this six-number comparison.",
         "portfolio_fields": 48,
         "v17": v17,
         "v21m": v21m,
@@ -101,9 +118,10 @@ def main():
         },
         "interpretation": "Descriptive in-sample history only. It is not a forecast and does not change the probability of any future draw.",
     }
-    OUT_FILE.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.out_file.parent.mkdir(parents=True, exist_ok=True)
+    args.out_file.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    print(f"PASS: historical backtest complete; report={OUT_FILE.name}")
+    print(f"PASS: historical backtest complete; report={args.out_file.name}")
 
 
 if __name__ == "__main__":
