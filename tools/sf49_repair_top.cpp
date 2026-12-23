@@ -67,14 +67,14 @@ struct Solver {
  }
 };
 static void writePortfolio(const string&fn,const Portfolio&p){
- ofstream out(fn);out<<"Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6\\n";
- for(int i=0;i<48;i++){out<<i+1;for(int x:p[i])out<<';'<<x;out<<'\\n';}
+ ofstream out(fn);out<<"Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6\n";
+ for(int i=0;i<48;i++){out<<i+1;for(int x:p[i])out<<';'<<x;out<<'\n';}
 }
 int main(int argc,char**argv){
- if(argc<3){cerr<<"usage: sf49_repair_top portfolio.csv restarts [sample=80000] [seed=20270316] [node_limit=1500000] [top_k=20]\\n";return 2;}
- Portfolio base;if(!readP(argv[1],base)||!valid(base)){cerr<<"invalid input portfolio\\n";return 2;}
+ if(argc<3){cerr<<"usage: sf49_repair_top portfolio.csv restarts [sample=80000] [seed=20270316] [node_limit=1500000] [top_k=20]\n";return 2;}
+ Portfolio base;if(!readP(argv[1],base)||!valid(base)){cerr<<"invalid input portfolio\n";return 2;}
  int rest=stoi(argv[2]),ns=argc>3?stoi(argv[3]):80000;uint64_t seed=argc>4?stoull(argv[4]):20270316;long long limit=argc>5?stoll(argv[5]):1500000;int topK=argc>6?stoi(argv[6]):20;
- if(rest<1||ns<1||limit<1||topK<1){cerr<<"all search parameters must be positive\\n";return 2;}
+ if(rest<1||ns<1||limit<1||topK<1){cerr<<"all search parameters must be positive\n";return 2;}
  mt19937_64 rng(seed),dr(seed^0x9e3779b97f4a7c15ULL);vector<uint64_t>draws;draws.reserve(ns);for(int i=0;i<ns;i++)draws.push_back(drawMask(dr));
  int baseline=score(base,draws),validCount=0,solutions=0;long long totalNodes=0;
  vector<pair<int,Portfolio>> top;uniform_int_distribution<int>pick(0,47);
@@ -96,16 +96,16 @@ int main(int argc,char**argv){
   sort(top.begin(),top.end(),[](const auto&a,const auto&b){if(a.first!=b.first)return a.first>b.first;return a.second<b.second;});
   if((int)top.size()>topK)top.pop_back();
  }
- ofstream manifest("top-candidates.tsv");manifest<<"rank\\tsample_ge3\\tfilename\\n";
+ ofstream manifest("top-candidates.tsv");manifest<<"rank\tsample_ge3\tfilename\n";
  for(int i=0;i<(int)top.size();i++){
   stringstream name;name<<"sf49-candidate-"<<setw(3)<<setfill('0')<<(i+1)<<".csv";
   writePortfolio(name.str(),top[i].second);
-  manifest<<(i+1)<<"\\t"<<top[i].first<<"\\t"<<name.str()<<"\\n";
+  manifest<<(i+1)<<"\t"<<top[i].first<<"\t"<<name.str()<<"\n";
  }
  cout<<"seed="<<seed<<" restarts="<<rest<<" sample="<<ns<<" node_limit="<<limit<<" top_k="<<topK
      <<" baseline_ge3="<<baseline<<" solutions="<<solutions<<" valid_candidates="<<validCount
      <<" top_candidates="<<top.size()<<" best_sample_ge3="<<(top.empty()?-1:top.front().first)
-     <<" candidate_delta="<<(top.empty()?-baseline:top.front().first-baseline)<<" total_nodes="<<totalNodes<<"\\n";
- cout<<"Top candidates are ranked on a screening sample only; every retained candidate is exactly enumerated by CI.\\n";
+     <<" candidate_delta="<<(top.empty()?-baseline:top.front().first-baseline)<<" total_nodes="<<totalNodes<<"\n";
+ cout<<"Top candidates are ranked on a screening sample only; every retained candidate is exactly enumerated by CI.\n";
  return top.empty()?1:0;
 }
