@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Read-only release checks for SIX FACTOR 49."""
+from pathlib import Path
+import csv, re, subprocess, tempfile, json
+
+root = Path(__file__).resolve().parents[1]
+html = (root / "index.html").read_text(encoding="utf-8")
+scripts = re.findall(r"<script[^>]*>([\\s\\S]*?)</script>", html, re.I)
+assert scripts, "No inline JavaScript found"
+for index, script in enumerate(scripts):
+    with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as f:
+        f.write(script)
+        name = f.name
+    result = subprocess.run(["node", "--check", name], capture_output=True, text=True)
+    Path(name).unlink(missing_ok=True)
+    assert result.returncode == 0, f"JavaScript syntax error in script {index}: {result.stderr}"
+
+with (root / "historical-draws-1955-2026.csv").open(encoding="utf-8", newline="") as f:
+    draws = list(csv.DictReader(f, delimiter=";"))
+assert len(draws) == 5074, f"Expected 5074 draws, got {len(draws)}"
+dates = [r["Datum"] for r in draws]
+assert dates == sorted(dates) and len(dates) == len(set(dates)), "Draw dates are not strictly sorted and unique"
+for row in draws:
+    nums = [int(row[f"Zahl_{i}"]) for i in range(1, 7)]
+    assert len(set(nums)) == 6 and all(1 <= n <= 49 for n in nums), f"Invalid main numbers: {row}"
+    sz = row["Superzahl"]
+    assert sz == "" or (sz.isdigit() and 0 <= int(sz) <= 9), f"Invalid Superzahl: {row}"
+assert sum(bool(r["Superzahl"]) for r in draws) == 3188, "Unexpected Superzahl coverage"
+
+with (root / "portfolio-v17.csv").open(encoding="utf-8-sig", newline="") as f:
+    portfolio = list(csv.DictReader(f, delimiter=";"))
+assert len(portfolio) == 48, f"Expected 48 V17 fields, got {len(portfolio)}"
+fields = []
+for row in portfolio:
+    nums = [int(row[f"Zahl{i}"]) for i in range(1, 7)]
+    assert len(set(nums)) == 6 and all(1 <= n <= 49 for n in nums), f"Invalid V17 field: {row}"
+    fields.append(tuple(sorted(nums)))
+assert len(set(fields)) == 48, "Duplicate V17 fields"
+
+for asset in ["manifest.webmanifest", "sw.js", "icon.svg", "historical-draws-metadata.json", "historical-prizes.csv"]:
+    assert (root / asset).is_file(), f"Missing PWA/data asset: {asset}"
+manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
+assert manifest.get("start_url") == "./" and manifest.get("scope") == "./", "Unexpected PWA scope"
+assert "async function loadPortfolio()" in html, "Portfolio loader must be async"
+
+print("PASS: JavaScript syntax, 5,074 draws, 3,188 Superzahlen, 48 unique V17 fields, PWA assets.")
