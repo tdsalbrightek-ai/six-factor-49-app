@@ -5,7 +5,7 @@ import csv, re, subprocess, tempfile, json
 
 root = Path(__file__).resolve().parents[1]
 html = (root / "index.html").read_text(encoding="utf-8")
-scripts = re.findall(r"<script[^>]*>([\\s\\S]*?)</script>", html, re.I)
+scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, re.I | re.S)
 assert scripts, "No inline JavaScript found"
 for index, script in enumerate(scripts):
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as f:
