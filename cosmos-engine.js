@@ -30,10 +30,18 @@ function graphStats(draws){
  return {degree,edges:edges.sort((a,b)=>b.w-a.w).slice(0,10)};
 }
 function seeded(seed){let x=seed>>>0;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296;};}
-function monteCarlo(events,observed,iterations,seed){
- const rng=seeded(seed),n=events.length,ones=events.reduce((a,b)=>a+b,0);let ge=0;
- for(let r=0;r<iterations;r++){let hits=0;for(let i=0;i<n;i++)if(rng()<ones/n)hits++;if(Math.abs(hits-n*ones/n)>=Math.abs(observed-n*ones/n))ge++;}
- return (ge+1)/(iterations+1);
+function lagOne(events){
+ const mean=events.reduce((a,b)=>a+b,0)/events.length;let num=0,den=0;
+ for(let i=0;i<events.length;i++){const d=events[i]-mean;den+=d*d;if(i)num+=(events[i]-mean)*(events[i-1]-mean);}
+ return den?num/den:0;
+}
+function monteCarlo(events,iterations,seed){
+ const rng=seeded(seed),sample=[...events],observed=Math.abs(lagOne(events));let extreme=0;
+ for(let r=0;r<iterations;r++){
+  for(let i=sample.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[sample[i],sample[j]]=[sample[j],sample[i]];}
+  if(Math.abs(lagOne(sample))>=observed)extreme++;
+ }
+ return {p:(extreme+1)/(iterations+1),observed};
 }
 function run(){
  const status=$('#cosmosStatus'),out=$('#cosmosResult'),btn=$('#runCosmos');
@@ -52,7 +60,7 @@ function run(){
   const p=monteCarlo(events,observed,5000,490049);
   const topFreq=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>freq[b]-freq[a]||a-b).slice(0,10);
   const topGraph=graph.edges.slice(0,5).map(e=>e.a+'–'+e.b+' ('+e.w+'×)').join(', ');
-  out.innerHTML='<div class="result"><b>Datengrundlage</b><p>'+data.length.toLocaleString('de-DE')+' Ziehungen · '+data[0].date+' bis '+data[data.length-1].date+'</p><div class="tip"><span>Häufigste Zahlen (rein historisch)</span><b>'+topFreq.join(', ')+'</b></div><div class="tip"><span>Stärkste Zahlenpaare im Netzwerk</span><b>'+topGraph+'</b></div><div class="tip"><span>Stärkste DFT-Spektralpeaks</span><b>'+peaks.map(x=>x.n+': Periode '+fmt(x.peak.period)).join(' · ')+'</b></div><div class="tip"><span>Kalman-Schätzer – höchste geglättete Raten</span><b>'+kalman.slice(0,5).map(x=>x.n+' ('+fmt(x.rate*100)+' %)').join(' · ')+'</b></div><div class="tip"><span>Monte-Carlo-Nullmodell für Zahl 1</span><b>p≈'+fmt(p)+'</b></div><p class="small">Interpretation: Das Netzwerk zählt gemeinsame Vorkommen, die DFT sucht periodische Komponenten und der Kalman-Filter glättet eine zeitabhängige Trefferquote. Der Monte-Carlo-Wert ist ein vereinfachter Binomial-Referenztest für Zahl 1, kein Nachweis eines Musters. Bei 49 Zahlen und vielen getesteten Frequenzen wären Mehrfachtests und unabhängige Validierung zwingend.</p><p class="small">Wichtig: Diese erste COSMOS-Version ist ein Diagnose-Labor, noch keine freigegebene Tippstrategie. Die Methoden dürfen erst nach vorab festgelegter Walk-forward-Prüfung mit V17 und Zufallsportfolios bewertet werden.</p></div>';
+  out.innerHTML='<div class="result"><b>Datengrundlage</b><p>'+data.length.toLocaleString('de-DE')+' Ziehungen · '+data[0].date+' bis '+data[data.length-1].date+'</p><div class="tip"><span>Häufigste Zahlen (rein historisch)</span><b>'+topFreq.join(', ')+'</b></div><div class="tip"><span>Stärkste Zahlenpaare im Netzwerk</span><b>'+topGraph+'</b></div><div class="tip"><span>Stärkste DFT-Spektralpeaks</span><b>'+peaks.map(x=>x.n+': Periode '+fmt(x.peak.period)).join(' · ')+'</b></div><div class="tip"><span>Kalman-Schätzer – höchste geglättete Raten</span><b>'+kalman.slice(0,5).map(x=>x.n+' ('+fmt(x.rate*100)+' %)').join(' · ')+'</b></div><div class="tip"><span>Monte-Carlo-Nullmodell für Zahl 1</span><b>p≈'+fmt(p)+'</b></div><p class="small">Interpretation: Das Netzwerk zählt gemeinsame Vorkommen, die DFT sucht periodische Komponenten und der Kalman-Filter glättet eine zeitabhängige Trefferquote. Der Monte-Carlo-Wert ist ein Permutationstest auf serielle Abhängigkeit (Lag-1-Autokorrelation) der Zahl 1, kein Nachweis eines Musters. Bei 49 Zahlen und vielen getesteten Frequenzen wären Mehrfachtests und unabhängige Validierung zwingend.</p><p class="small">Wichtig: Diese erste COSMOS-Version ist ein Diagnose-Labor, noch keine freigegebene Tippstrategie. Die Methoden dürfen erst nach vorab festgelegter Walk-forward-Prüfung mit V17 und Zufallsportfolios bewertet werden.</p></div>';
   status.textContent='COSMOS-Analyse abgeschlossen. Keine Daten oder V17-Tippfelder wurden verändert.';
  }catch(e){status.textContent='COSMOS-Analyse fehlgeschlagen: '+e.message;}
  finally{btn.disabled=false;}
