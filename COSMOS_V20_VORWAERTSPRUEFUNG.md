@@ -8,11 +8,12 @@ Keine Freigabe als Spielstrategie. Keine Änderung an V17 oder an der öffentlic
 
 Dieses Dokument legt die Regeln fest, bevor die kommenden Ziehungsergebnisse ausgewertet werden. Die nächsten **20 offiziell veröffentlichten LOTTO-6aus49-Ziehungen nach dem Datenstichtag 19.12.2026** bilden den prospektiven Prüfzeitraum. Bereits bekannte oder nachträglich recherchierte Ergebnisse dürfen nicht zur Auswahl oder Veränderung der Tippfelder verwendet werden.
 
-Der historische Datensatz im Repository endet derzeit am 19.12.2026 (5.074 Ziehungen). Die vom Projektinhaber genannten Zahlen für den 23.12.2026 werden erst dann als Ziehung übernommen, wenn sie anhand einer offiziellen Quelle bestätigt und als Datensatz mit Quelle und Abrufdatum protokolliert sind.
+Der eingefrorene Trainingsdatensatz endet am 19.12.2026 (5.074 Ziehungen). Die vom Projektinhaber als legitim bestätigte Ziehung vom 23.12.2026 wird als erster prospektiver Testfall im separaten `forward-draw-log.csv` geführt. Sie wird ausdrücklich **nicht** rückwirkend zum Training verwendet, damit die vorab festgelegten Tippfelder unverändert und der Test frei von Datenleckage bleiben. Quelle/Provenienz: Nutzerangabe im Chat am 23.12.2026; keine unabhängige offizielle Quellenprüfung in diesem Protokoll dokumentiert.
 
 ## 2. Eingefrorene Daten- und Codebasis
 
-- Ziehungsdatei: `historical-draws-1955-2026.csv`
+- Eingefrorene Trainingsdatei: `historical-draws-1955-2026.csv`
+- Laufendes Vorwärtsprotokoll: `forward-draw-log.csv`
 - Letzter Datensatz: 19.12.2026
 - Anzahl: 5.074 Ziehungen
 - Datei-Blob-SHA: `9d2134dab45e2c2f762726f6fc0b91cfe4ec5159`
@@ -111,7 +112,8 @@ Bei einer fairen Ziehung hat jede gültige Sechserkombination dieselbe Ziehungsw
 - [x] Sechs V17-Referenzfelder eingefroren
 - [x] Sechs Zufallsreferenzfelder mit festem Seed eingefroren
 - [x] Auswertungskennzahlen und Entscheidungsregeln festgelegt
-- [ ] 20 offiziell bestätigte Ziehungen gesammelt
+- [x] 1. Testziehung aufgenommen: 23.12.2026 – 8, 16, 33, 36, 37, 45; Superzahl 5 (Nutzerangabe, vom Projektinhaber als legitim bestätigt)
+- [ ] Weitere 19 Testziehungen gesammelt
 - [ ] Gesamtauswertung nach Abschluss erstellt
 
-**Änderungssperre:** Nach Beginn der Vorwärtsprüfung bleiben die oben genannten Portfolios unverändert. V17 und die öffentliche App bleiben unangetastet.
+**Änderungssperre:** Nach Beginn der Vorwärtsprüfung bleiben die oben genannten Portfolios unverändert. Die Ziehung vom 23.12.2026 zählt als erster Testfall und wird nicht in den Trainingsdatensatz zurückgeführt. V17 und die öffentliche App bleiben unangetastet.
