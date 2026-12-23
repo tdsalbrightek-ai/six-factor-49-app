@@ -43,6 +43,7 @@ manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"
 assert manifest.get("start_url") == "./" and manifest.get("scope") == "./", "Unexpected PWA scope"
 assert "async function loadPortfolio()" in html, "Portfolio loader must be async"
 assert 'data-tab="labor"' in html and "function renderPortfolioScanner()" in html, "Portfolio scanner is missing"
+assert "function runStrategyComparison()" in html and "runStrategyCompare" in html, "Strategy comparison is missing"
 sw = (root / "sw.js").read_text(encoding="utf-8")
 assert "sf49-v18-5-app" in sw, "Service worker cache version was not bumped"
 assert all(asset in sw for asset in ["historical-draws-1955-2026.csv", "portfolio-v17.csv", "historical-prizes.csv"]), "Service worker core cache misses a data file"
