@@ -74,6 +74,7 @@
     }
   },
   "sources": [
+    "https://www.westlotto.de/wlinfo/WL_InfoService?gruppe=ErgebnisDownload&client=wldl&jahr_von=1955&jahr_bis=2026&spielart=LOTTO&format=csv",
     "https://www.lotto.de/lotto-6aus49/ueber/historie",
     "https://github.com/JohannesFriedrich/LottoNumberArchive/blob/master/lotto_api.json",
     "https://raw.githubusercontent.com/daowa89/lottery-archive/main/de/lotto_6aus49/results.csv",
