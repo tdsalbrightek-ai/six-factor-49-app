@@ -1,6 +1,6 @@
 # SIX FACTOR 49 — V21-M exact-audited candidate
 
-Status: frozen research candidate; V17 remains the prior reference and is unchanged.
+Status: active research record. Current best: 9,653,606 combinations with at least 3 hits (+2,493 vs V17). V17 remains the frozen reference and is unchanged.
 
 ## Reproducible exact comparison
 
@@ -50,7 +50,7 @@ V21-M is a research candidate, not a claim of increased draw probability or guar
 
 A larger screening run used seed 20261224, 1,000 restarts and 20,000 screening draws. Its best screening candidate scored 13,808 versus 13,790 for V17 on that sample (+18), but exact enumeration gave only 9,650,817 combinations with at least 3 matches. This is 296 below V17's 9,651,113. It therefore fails the exact improvement criterion and is explicitly rejected.
 
-The seed-20261224 portfolio in `portfolio-v21m-exact.csv` is the current accepted research candidate because its independent exact audit returned 9,651,720 (607 above V17). The earlier seed-20261223 portfolio is preserved at `archive/portfolio-v21m-seed20261223-exact.csv` with an exact result of 9,651,470 (+357). The larger run demonstrates that sample-screening gains can overfit and must never be treated as evidence of improvement. The CI workflow now requires the candidate's exact 3+ count to be strictly greater than V17 before archiving it.
+At this stage of the search, the seed-20261224 portfolio had returned 9,651,720 (+607 vs V17). It was later superseded by the iterative refinement rounds documented below. The earlier seed-20261223 portfolio is preserved at `archive/portfolio-v21m-seed20261223-exact.csv` with an exact result of 9,651,470 (+357). The larger run demonstrates that sample-screening gains can overfit and must never be treated as evidence of improvement. The CI workflow now requires the candidate's exact 3+ count to be strictly greater than V17 before archiving it.
 
 
 ## Independent seed comparison
@@ -274,3 +274,30 @@ Die Zusatzzahl ist im Kernbestand in 3.615 Datensätzen vorhanden (17.06.1956 bi
 Als ergänzende historische Quelle wurde `LottoNumberArchive/lotto_api.json` verwendet. 4.870 Datensätze des Kernbestands konnten anhand von Datum und sechs Hauptzahlen abgeglichen werden; zwei Datumsabweichungen wurden nur bei eindeutig übereinstimmender Zahlenfolge zugeordnet. Alle 2.984 überlappenden Superzahlwerte stimmten ohne Abweichung überein. Das ist ein sekundärer Archivabgleich; die offizielle LOTTO-Historie wurde für die Regel- und Zeitabschnittsdefinition verwendet.
 
 Die exakten kombinatorischen Portfoliozahlen bleiben davon unberührt. Für die historische Rückschau werden Kernserie und vollständige Serie getrennt ausgewertet, damit unterschiedliche historische Ziehungsformate transparent bleiben.
+
+
+## Offizieller Archivabgleich der Zusatzzahl und Superzahl (2026-12-23)
+
+Das offizielle historische WestLotto-Archiv wurde automatisiert gegen beide Projekt-Datensätze abgeglichen:
+- Kernserie: 5.074 von 5.074 Ziehungen eindeutig zugeordnet; keine fehlenden oder mehrdeutigen Treffer.
+- Vollständige 6aus49-Serie: 6.588 von 6.588 Ziehungssitzungen eindeutig zugeordnet; keine fehlenden oder mehrdeutigen Treffer.
+- Kernserie: 3.615 Zusatzzahlen und 3.188 Superzahlen; null Abweichungen gegenüber dem offiziellen Archiv.
+- Vollständige Serie: 5.129 Zusatzzahlen und 3.710 Superzahlen; nach Korrektur null Abweichungen.
+- Zwei historische Datumsabweichungen von jeweils einem Tag wurden ausschließlich bei eindeutig übereinstimmenden sechs Hauptzahlen zugeordnet; die Projekt-Ziehungsdaten wurden nicht geändert.
+- **262 Superzahl-Werte der historischen Mittwoch-A/B-Reihe wurden aus dem offiziellen Archiv korrigiert.** Die ursprünglichen Datensätze sind unter archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv erhalten.
+
+Die Superzahl von Mittwoch A und Mittwoch B kann unterschiedlich sein und wird deshalb pro Ziehungssitzung separat geführt. Die alte gemeinsame Zuordnung wurde nicht beibehalten.
+
+## Erweiterter historischer Backtest auf 6.588 Ziehungssitzungen
+
+Der Hauptzahlenvergleich wurde zusätzlich über die vollständige 6aus49-Reihe inklusive Mittwoch A/B ausgeführt. Die korrigierten Zusatzwerte beeinflussen diesen Sechszahlen-Backtest nicht.
+
+| Kennzahl | V17 | V21-M | Differenz |
+|---|---:|---:|---:|
+| Ziehungen mit mindestens 3 Treffern | 4.487 | 4.498 | +11 |
+| Ziehungen mit mindestens 4 Treffern | 295 | 309 | +14 |
+| Ziehungen mit mindestens 5 Treffern | 9 | 11 | +2 |
+| Ziehungen mit 6 Treffern | 0 | 0 | 0 |
+| Durchschnittliche beste Trefferzahl | 2,727231 | 2,731330 | +0,004099 |
+
+Paarweiser Vergleich: V21-M war in 587 Sitzungen besser, in 5.444 gleich und in 557 schlechter. Auch dies ist ein rein rückblickender Vergleich, keine Prognose.
