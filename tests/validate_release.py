@@ -86,7 +86,7 @@ assert len(pair_set) == 720, f"Expected 720 distinct V21-M pairs, got {len(pair_
 assert all(5 <= usage[n] <= 6 for n in range(1, 50)), "V21-M number usage is not balanced"
 assert "portfolio-v21m-exact.csv" in html, "App does not load the current V21-M portfolio"
 
-for asset in ["manifest.webmanifest", "sw.js", "icon.svg", "historical-draws-metadata.json", "historical-prizes.csv"]:
+for asset in ["manifest.webmanifest", "sw.js", "icon.svg", "historical-draws-metadata.json", "historical-draws-1955-2026.csv", "historical-draws-wednesday-legacy-1986-2000.csv", "historical-draws-6aus49-complete-1955-2026.csv", "historical-prizes.csv"]:
     assert (root / asset).is_file(), f"Missing PWA/data asset: {asset}"
 manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
 assert manifest.get("start_url") == "./" and manifest.get("scope") == "./", "Unexpected PWA scope"
