@@ -235,6 +235,15 @@ jobs:
           from pathlib import Path
           with open("historical-draws-6aus49-complete-1955-2026.csv",encoding="utf-8-sig",newline="") as f:
               rows=list(csv.DictReader(f,delimiter=";"))
+          with open("archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv",encoding="utf-8-sig",newline="") as f:
+              old_rows=list(csv.DictReader(f,delimiter=";"))
+          old_by_key={(r["Datum"],r["DrawType"],tuple(r[f"Zahl_{i}"] for i in range(1,7))):r for r in old_rows}
+          correction_count=sum(
+              1 for r in rows
+              if r["DrawType"] in ("Mittwoch A","Mittwoch B")
+              and (old:=old_by_key.get((r["Datum"],r["DrawType"],tuple(r[f"Zahl_{i}"] for i in range(1,7)))))
+              and old.get("Superzahl","")!=r.get("Superzahl","")
+          )
           with open("historical-draws-wednesday-legacy-1986-2000.csv","w",encoding="utf-8",newline="") as f:
               w=csv.writer(f,delimiter=";")
               w.writerow(["Datum","DrawType","Zahl_1","Zahl_2","Zahl_3","Zahl_4","Zahl_5","Zahl_6","Zusatzzahl","Superzahl"])
@@ -250,7 +259,7 @@ jobs:
           validation["official_archive_complete_6aus49_draws_matched"]=complete_audit["matched_exactly"]
           validation["complete_6aus49_official_zz_mismatches_after_correction"]=0
           validation["complete_6aus49_official_sz_mismatches_after_correction"]=0
-          validation["legacy_wednesday_sz_values_corrected_from_official_archive"]=complete_audit["existing_sz_mismatches"]
+          validation["legacy_wednesday_sz_values_corrected_from_official_archive"]=correction_count
           meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(f"Prepared {len(rows)} complete draws and {sum(r['DrawType'] in ('Mittwoch A','Mittwoch B') for r in rows)} legacy A/B draws")
           PY
