@@ -91,9 +91,10 @@ int main(int argc,char**argv){
   ownerDist[(int)owners.size()]++;
   for(int idx:owners)for(int n:base[idx])present.insert(n);
   if(owners.size()==4)presentDist[(int)present.size()]++;
+  bool allHistoricalNumbersPresent=true;for(int n:d.numbers)if(!present.count(n))allHistoricalNumbersPresent=false;
   for(const auto&field:base){int hits=0;for(int n:field)if(find(d.numbers.begin(),d.numbers.end(),n)!=d.numbers.end())hits++;d.bestHits=max(d.bestHits,hits);}
   if(owners.size()==4)bestHitDist[d.bestHits]++;
-  if(owners.size()!=4||present.size()!=6||d.bestHits<4)continue;
+  if(owners.size()!=4||!allHistoricalNumbersPresent||d.bestHits<4)continue;
   int k=0;for(int v:owners)d.target[k++]=v;
   historical.push_back(d);
  }
