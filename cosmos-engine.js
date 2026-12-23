@@ -79,28 +79,29 @@ function run(){
  finally{btn.disabled=false;}
 }
 
-function buildCosmosPortfolio(train){
- const freq=Array(50).fill(0),edge=Array.from({length:50},()=>Array(50).fill(0));
- for(const d of train){
-  const nums=d.numbers;
-  for(const n of nums)freq[n]++;
-  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){edge[nums[i]][nums[j]]++;edge[nums[j]][nums[i]]++;}
+function makeBalancedPortfolio(order){
+ const out=[];
+ for(let i=0;i<48;i++){
+  const numbers=Array.from({length:6},(_,j)=>order[(i*6+j*8)%49]).sort((a,b)=>a-b);
+  out.push({numbers});
  }
- const metrics=[];
- for(let n=1;n<=49;n++){
-  const events=train.map(d=>d.numbers.includes(n)?1:0);
-  const k=kalmanRate(events).rate;
-  const deg=edge[n].reduce((a,b)=>a+b,0);
-  const recent=events.slice(-256),recentMean=recent.reduce((a,b)=>a+b,0)/recent.length;
-  const centered=recent.map(v=>v-recentMean);
-  const peak=dftPower(centered).slice(0,1)[0]?.power||0;
-  metrics.push({n,f:freq[n]/(train.length*6),k,g:deg/(train.length*15),s:Math.log1p(peak)});
- }
- const z=key=>{const m=metrics.reduce((a,x)=>a+x[key],0)/49,sd=Math.sqrt(metrics.reduce((a,x)=>a+(x[key]-m)**2,0)/49)||1;return x=>(x[key]-m)/sd;};
- const score=metrics.map(x=>({n:x.n,v:.35*z('f')(x)+.30*z('g')(x)+.25*z('k')(x)+.10*z('s')(x)})).sort((a,b)=>b.v-a.v||a.n-b.n);
- const order=score.map(x=>x.n),out=[];
- for(let start=0;start<48;start++)out.push({numbers:Array.from({length:6},(_,k)=>order[(start+k)%49]).sort((a,b)=>a-b)});
  return out;
+}
+function buildCosmosPortfolios(train){
+ const freq=Array(50).fill(0),edge=Array.from({length:50},()=>Array(50).fill(0));
+ for(const d of train){const ns=d.numbers;for(const n of ns)freq[n]++;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){edge[ns[i]][ns[j]]++;edge[ns[j]][ns[i]]++;}}
+ const rows=[];
+ for(let n=1;n<=49;n++){
+  const events=train.map(d=>d.numbers.includes(n)?1:0),recent=events.slice(-256),mu=recent.reduce((a,b)=>a+b,0)/recent.length;
+  rows.push({n,f:freq[n],k:kalmanRate(events).rate,g:edge[n].reduce((a,b)=>a+b,0),s:dftPower(recent.map(v=>v-mu)).slice(0,1)[0]?.power||0});
+ }
+ const rank=key=>rows.slice().sort((a,b)=>b[key]-a[key]||a.n-b.n).map(x=>x.n);
+ return {
+  frequency:makeBalancedPortfolio(rank('f')),
+  network:makeBalancedPortfolio(rank('g')),
+  kalman:makeBalancedPortfolio(rank('k')),
+  spectral:makeBalancedPortfolio(rank('s'))
+ };
 }
 function runCosmosWalkForward(){
  const button=$('#runCosmosWalk'),status=$('#cosmosWalkStatus'),out=$('#cosmosWalkResult');
@@ -110,17 +111,22 @@ function runCosmosWalkForward(){
   const folds=[],startSize=1000,testSize=100,total=history.length;
   for(let start=startSize;start<total;start+=testSize){
    const train=history.slice(0,start),test=history.slice(start,Math.min(start+testSize,total));
-   const cosmic=scorePortfolioOn(buildCosmosPortfolio(train),test),v17=scorePortfolioOn(T,test);
+   const portfolios=buildCosmosPortfolios(train),v17=scorePortfolioOn(T,test);
+   const scores={};for(const key of Object.keys(portfolios))scores[key]=scorePortfolioOn(portfolios[key],test);
    const rng=seededRandom(490490+start),random=[];
    for(let i=0;i<10;i++)random.push(scorePortfolioOn(createRandomPortfolio(rng),test));
    const mean=k=>random.reduce((a,x)=>a+x[k],0)/random.length;
-   folds.push({from:test[0].date,to:test[test.length-1].date,n:test.length,c:cosmic,v:v17,r:{avg:mean('avg'),ge3:mean('ge3'),ge4:mean('ge4'),ge5:mean('ge5'),eq6:mean('eq6')}});
+   folds.push({from:test[0].date,to:test[test.length-1].date,n:test.length,scores,v17,random:{avg:mean('avg'),ge3:mean('ge3'),ge4:mean('ge4'),ge5:mean('ge5'),eq6:mean('eq6')}});
   }
-  const n=folds.reduce((a,f)=>a+f.n,0),avg=k=>folds.reduce((a,f)=>a+f[k].avg*f.n,0)/n,sum=(k,m)=>folds.reduce((a,f)=>a+f[k][m],0);
-  const randAvg=folds.reduce((a,f)=>a+f.r.avg*f.n,0)/n,rand=(m)=>folds.reduce((a,f)=>a+f.r[m],0);
-  const fnum=x=>fmt(x),fn=x=>Math.round(x).toLocaleString('de-DE');
-  const rows=[['Ø bester Treffer',avg('c'),avg('v'),randAvg],['Ziehungen ≥3',sum('c','ge3'),sum('v','ge3'),rand('ge3')],['Ziehungen ≥4',sum('c','ge4'),sum('v','ge4'),rand('ge4')],['Ziehungen ≥5',sum('c','ge5'),sum('v','ge5'),rand('ge5')],['Ziehungen mit 6',sum('c','eq6'),sum('v','eq6'),rand('eq6')]];
-  out.innerHTML='<div class="result"><b>'+n.toLocaleString('de-DE')+' Testziehungen · '+folds.length+' Zeitfenster</b><p class="small">Trainingsstart 1.000 Ziehungen, danach 100 neue Ziehungen je Fenster. COSMOS-Mix: 35 % Häufigkeit, 30 % Paar-Netzwerk, 25 % Kalman, 10 % Spektrum (standardisierte Merkmale).</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th align="left">Kennzahl</th><th align="right">COSMOS</th><th align="right">V17</th><th align="right">Zufall Ø</th></tr>'+rows.map((r,i)=>'<tr><td>'+r[0]+'</td><td align="right">'+(i===0?fnum(r[1]):fn(r[1]))+'</td><td align="right">'+(i===0?fnum(r[2]):fn(r[2]))+'</td><td align="right">'+(i===0?fnum(r[3]):fn(r[3]))+'</td></tr>').join('')+'</table></div><p class="small">Der Mix ist ein experimenteller Kandidat. Gewichte wurden nicht anhand eines separaten Validierungsdatensatzes optimiert; deshalb ist dies ein Entwicklungs-Backtest, kein unabhängiger Nachweis. Keine p-Wert- oder Gewinnversprechen.</p><details><summary>Testfenster anzeigen</summary>'+folds.map((f,i)=>'<div class="tip"><span>'+f.from+' bis '+f.to+'</span><span class="small">COSMOS ≥3: '+f.c.ge3+' · V17 ≥3: '+f.v.ge3+'</span></div>').join('')+'</details></div>';
+  const n=folds.reduce((a,f)=>a+f.n,0),avg=(key)=>folds.reduce((a,f)=>a+f.scores[key].avg*f.n,0)/n;
+  const sum=(key,metric)=>folds.reduce((a,f)=>a+f.scores[key][metric],0);
+  const vavg=folds.reduce((a,f)=>a+f.v17.avg*f.n,0)/n,rsavg=folds.reduce((a,f)=>a+f.random.avg*f.n,0)/n;
+  const vsum=metric=>folds.reduce((a,f)=>a+f.v17[metric],0),rsum=metric=>folds.reduce((a,f)=>a+f.random[metric],0);
+  const labels={frequency:'Häufigkeit',network:'Zahlen-Netzwerk',kalman:'Kalman',spectral:'Spektral'};
+  const fn=x=>Math.round(x).toLocaleString('de-DE'),fnum=x=>fmt(x);
+  const rows=['frequency','network','kalman','spectral'].map(key=>({key,label:labels[key],avg:avg(key),ge3:sum(key,'ge3'),ge4:sum(key,'ge4'),ge5:sum(key,'ge5'),eq6:sum(key,'eq6')}));
+
+  out.innerHTML='<div class="result"><b>'+n.toLocaleString('de-DE')+' Testziehungen · '+folds.length+' Zeitfenster</b><p class="small">Trainingsstart 1.000 Ziehungen, danach 100 neue Ziehungen je Fenster. Vier getrennte Experimente: Häufigkeit, Paar-Netzwerk, Kalman-Glättung und Spektralanalyse. Alle erzeugen gleich strukturierte Portfolios mit 48 Feldern und ausgewogener Zahlennutzung.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th align="left">Modell</th><th align="right">Ø Treffer</th><th align="right">≥3</th><th align="right">≥4</th><th align="right">≥5</th><th align="right">6</th></tr>'+rows.map(r=>'<tr><td>'+r.label+'</td><td align="right">'+fnum(r.avg)+'</td><td align="right">'+fn(r.ge3)+'</td><td align="right">'+fn(r.ge4)+'</td><td align="right">'+fn(r.ge5)+'</td><td align="right">'+fn(r.eq6)+'</td></tr>').join('')+'<tr><th>V17</th><th align="right">'+fnum(vavg)+'</th><th align="right">'+fn(vsum('ge3'))+'</th><th align="right">'+fn(vsum('ge4'))+'</th><th align="right">'+fn(vsum('ge5'))+'</th><th align="right">'+fn(vsum('eq6'))+'</th></tr><tr><th>Zufall Ø</th><th align="right">'+fnum(rsavg)+'</th><th align="right">'+fn(rsum('ge3'))+'</th><th align="right">'+fn(rsum('ge4'))+'</th><th align="right">'+fn(rsum('ge5'))+'</th><th align="right">'+fn(rsum('eq6'))+'</th></tr></table></div><p class="small">Alle Modelle sind vorläufige Diagnoseversuche. Die vier Varianten werden getrennt ausgewertet; es gibt keine nachträgliche Gewichtungsoptimierung. Ergebnisse sind historische Tests, keine Prognose künftiger Ziehungen.</p><details><summary>Testfenster anzeigen</summary>'+folds.map(f=>'<div class="tip"><span>'+f.from+' bis '+f.to+'</span><span class="small">Netzwerk ≥3: '+f.scores.network.ge3+' · Kalman ≥3: '+f.scores.kalman.ge3+' · V17 ≥3: '+f.v17.ge3+'</span></div>').join('')+'</details></div>';
   status.textContent='Abgeschlossen. V17 und Quelldaten blieben unverändert.';
  }catch(e){status.textContent='COSMOS-Walk-forward fehlgeschlagen: '+e.message;}
  finally{button.disabled=false;}
