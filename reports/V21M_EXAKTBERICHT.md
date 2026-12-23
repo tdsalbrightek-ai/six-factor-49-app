@@ -10,15 +10,15 @@ Universe: all 13,983,816 distinct six-number combinations from 1–49.
 |---|---:|---:|
 | 0 matches | 0 | 0 |
 | 1 match | 0 | 0 |
-| 2 matches | 4,332,703 | 4,330,746 |
-| 3 matches | 8,988,521 | 8,990,478 |
+| 2 matches | 4,332,703 | 4,330,508 |
+| 3 matches | 8,988,521 | 8,990,716 |
 | 4 matches | 650,160 | 650,160 |
 | 5 matches | 12,384 | 12,384 |
 | 6 matches | 48 | 48 |
 | Total | 13,983,816 | 13,983,816 |
-| At least 3 | 9,651,113 | 9,653,070 |
+| At least 3 | 9,651,113 | 9,653,308 |
 
-V21-M exact difference for at least 3 matches: +1,957 combinations versus V17.
+V21-M exact difference for at least 3 matches: +2,195 combinations versus V17.
 
 ## Structural checks
 
@@ -195,3 +195,27 @@ Maximaltreffer-Histogramm:
 - V21-M: 2 Treffer = 1.617; 3 Treffer = 3.214; 4 Treffer = 236; 5 Treffer = 7; 6 Treffer = 0.
 
 **Einordnung:** Im historischen Datensatz hat V21-M weniger Ziehungen mit mindestens 3 Treffern, aber mehr mit mindestens 4 bzw. 5 Treffern und einen minimal höheren Durchschnitt der besten Trefferzahl. Das ist ein gemischtes, rein rückblickendes Ergebnis. Es widerlegt jede Behauptung, V21-M sei bei allen historischen Ziehungen überlegen, und ist keine Prognose für zukünftige Ziehungen.
+
+
+## Vier-Felder-Verfeinerung Runde 5 (2026-12-23)
+
+Ausgangswert: 9.653.070; je Seed 400 Restarts, 30.000 Screening-Ziehungen, maximal 500.000 Suchknoten pro Restart.
+- Seed 20270219: 9.652.827 (−243)
+- Seed 20270220: 9.652.639 (−431)
+- Seed 20270221: 9.653.308 (**+238**)
+- Seed 20270222: 9.653.115 (+45)
+
+Seed 20270221 ist der beste Kandidat dieser Runde und wurde exakt enumeriert und übernommen. Der vorherige Stand mit 9.653.070 ist unter `archive/portfolio-v21m-k5-seed20270208-round4-exact.csv` gesichert.
+
+Aktueller exakter Histogrammstand:
+- 0 Treffer: 0
+- 1 Treffer: 0
+- 2 Treffer: 4.330.508
+- 3 Treffer: 8.990.716
+- 4 Treffer: 650.160
+- 5 Treffer: 12.384
+- 6 Treffer: 48
+- Gesamt: 13.983.816
+- Mindestens 3 Treffer: 9.653.308
+
+Das entspricht +2.195 gegenüber V17. Die lokale Suchstrategie beweist keine globale Optimalität.
