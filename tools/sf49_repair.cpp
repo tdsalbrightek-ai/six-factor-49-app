@@ -38,7 +38,7 @@ struct Solver {
   if(chosen.size()==6){
    Field f{};for(int i=0;i<6;i++)f[i]=chosen[i];sort(f.begin(),f.end());
    candidate[target[group]]=f;
-   return dfs(group+1,0,*new vector<int>());
+   vector<int> next;return dfs(group+1,0,next);
   }
   int need=6-(int)chosen.size();
   // Enumerate distinct slot-index combinations; equal values are skipped at each depth.
@@ -71,7 +71,6 @@ int main(int argc,char**argv){
  for(int t=0;t<rest;t++){
   array<int,4>ix;for(int j=0;j<4;j++){do{ix[j]=pick(rng);}while(find(ix.begin(),ix.begin()+j,ix[j])!=ix.begin()+j);}
   Solver s;s.target=ix;s.nodeLimit=limit;
-  for(int j=0;j<4;j++)for(int x:base[ix[j]])s.slots[j*6+(&x-&base[ix[j]][0])]=x;
   // Copy the four source fields' 24 values into a flat multiset, then sort for duplicate pruning.
   int pos=0;for(int j=0;j<4;j++)for(int x:base[ix[j]])s.slots[pos++]=x;sort(s.slots.begin(),s.slots.end());
   s.candidate=base;
