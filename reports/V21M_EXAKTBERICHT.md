@@ -89,3 +89,30 @@ The current portfolio's exact histogram is:
 - At least 3 matches: 9,651,917
 
 This is +804 compared with frozen V17. The iterative workflow is configured to repeat from the current best portfolio, with exact enumeration as the only acceptance criterion.
+
+
+## Iterative refinement round 2 (2026-12-23)
+
+The second refinement cycle started from seed 20261228 V21-M. Four further seeds used 150 restarts, 10,000 screening draws and a 300,000-node cap per restart. Exact enumeration determined acceptance.
+
+| Seed | Exact ≥3 count | Exact delta vs previous best |
+|---|---:|---:|
+| 20270101 | 9,651,201 | −716 |
+| 20270102 | 9,651,396 | −521 |
+| 20270103 | 9,651,918 | **+1** |
+| 20270104 | 9,651,201 | −716 |
+
+Seed 20270103 is the only strict exact improvement and is now the current portfolio in `portfolio-v21m-exact.csv`. The previous seed-20261228 portfolio is preserved at `archive/portfolio-v21m-seed20261228-exact.csv`.
+
+Current exact histogram:
+- 0 matches: 0
+- 1 match: 0
+- 2 matches: 4,331,898
+- 3 matches: 8,989,326
+- 4 matches: 650,160
+- 5 matches: 12,384
+- 6 matches: 48
+- Total: 13,983,816
+- At least 3 matches: 9,651,918
+
+This is +805 compared with frozen V17. The gain over the immediately preceding best is only one combination, so it is a mathematically real but very small improvement; it should not be exaggerated as a practical advantage.
