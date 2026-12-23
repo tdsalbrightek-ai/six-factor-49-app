@@ -8,13 +8,26 @@
 const $=s=>document.querySelector(s);
 const fmt=n=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:4});
 function dftPower(x){
- const n=x.length, out=[];
- if(n<8)return out;
- for(let k=1;k<=Math.floor(n/2);k++){
-  let re=0,im=0;
-  for(let t=0;t<n;t++){const a=2*Math.PI*k*t/n;re+=x[t]*Math.cos(a);im-=x[t]*Math.sin(a);}
-  out.push({k,period:n/k,power:(re*re+im*im)/n});
+ const n=x.length;if(n<8)return [];
+ let size=1;while(size<n)size<<=1;
+ const re=new Float64Array(size),im=new Float64Array(size);
+ for(let i=0;i<n;i++)re[i]=x[i];
+ for(let i=1,j=0;i<size;i++){
+  let bit=size>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
+  if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}
  }
+ for(let len=2;len<=size;len<<=1){
+  const angle=-2*Math.PI/len,wlenR=Math.cos(angle),wlenI=Math.sin(angle);
+  for(let i=0;i<size;i+=len){
+   let wr=1,wi=0,half=len>>1;
+   for(let j=0;j<half;j++){
+    const uR=re[i+j],uI=im[i+j],vR=re[i+j+half]*wr-im[i+j+half]*wi,vI=re[i+j+half]*wr+im[i+j+half]*wi;
+    re[i+j]=uR+vR;im[i+j]=uI+vI;re[i+j+half]=uR-vR;im[i+j+half]=uI-vI;
+    const next=wr*wlenR-wi*wlenI;wi=wr*wlenI+wi*wlenR;wr=next;
+   }
+  }
+ }
+ const out=[];for(let k=1;k<=Math.floor(size/2);k++)out.push({k,period:n/k,power:(re[k]*re[k]+im[k]*im[k])/n});
  return out.sort((a,b)=>b.power-a.power);
 }
 function kalmanRate(events){
