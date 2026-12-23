@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [20270211, 20270212]
+        seed: [20270213, 20270214]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           rm -f sf49-repair-candidate.csv
-          ./sf49_repair5 portfolio-v21m-exact.csv 300 40000 ${{ matrix.seed }} 1500000 | tee repair5.txt
+          ./sf49_repair5 portfolio-v21m-exact.csv 400 50000 ${{ matrix.seed }} 1500000 | tee repair5.txt
           if [ -s sf49-repair-candidate.csv ]; then
             echo "candidate_found=true" >> "$GITHUB_OUTPUT"
           else
