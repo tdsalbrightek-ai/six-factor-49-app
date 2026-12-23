@@ -47,6 +47,26 @@ for row in portfolio:
     fields.append(tuple(sorted(nums)))
 assert len(set(fields)) == 48, "Duplicate V17 fields"
 
+with (root / "portfolio-v21m-exact.csv").open(encoding="utf-8-sig", newline="") as f:
+    active = list(csv.DictReader(f, delimiter=";"))
+assert len(active) == 48, f"Expected 48 V21-M fields, got {len(active)}"
+active_fields = []
+pair_set = set()
+usage = [0] * 50
+for row in active:
+    nums = [int(row[f"Zahl{i}"]) for i in range(1, 7)]
+    assert len(set(nums)) == 6 and all(1 <= n <= 49 for n in nums), f"Invalid V21-M field: {row}"
+    active_fields.append(tuple(sorted(nums)))
+    for n in nums:
+        usage[n] += 1
+    for i, a in enumerate(nums):
+        for b in nums[:i]:
+            pair_set.add(tuple(sorted((a, b))))
+assert len(set(active_fields)) == 48, "Duplicate V21-M fields"
+assert len(pair_set) == 720, f"Expected 720 distinct V21-M pairs, got {len(pair_set)}"
+assert all(5 <= usage[n] <= 6 for n in range(1, 50)), "V21-M number usage is not balanced"
+assert "portfolio-v21m-exact.csv" in html, "App does not load the current V21-M portfolio"
+
 for asset in ["manifest.webmanifest", "sw.js", "icon.svg", "historical-draws-metadata.json", "historical-prizes.csv"]:
     assert (root / asset).is_file(), f"Missing PWA/data asset: {asset}"
 manifest = json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
@@ -59,13 +79,13 @@ assert 'id="ticketPreview"' in html and 'id="ticketApply"' in html, "Ticket phot
 assert "FileReader" in html and "ticketNumbers" in html, "Ticket photo preview or manual number confirmation is missing"
 sw = (root / "sw.js").read_text(encoding="utf-8")
 assert "sf49-v18-8-app" in sw, "Service worker cache version was not bumped"
-assert all(asset in sw for asset in ["historical-draws-1955-2026.csv", "portfolio-v17.csv", "historical-prizes.csv"]), "Service worker core cache misses a data file"
+assert all(asset in sw for asset in ["historical-draws-1955-2026.csv", "portfolio-v17.csv", "portfolio-v21m-exact.csv", "historical-prizes.csv"]), "Service worker core cache misses a data file"
 
-print("PASS: JavaScript syntax, 5,074 draws, 3,188 Superzahlen, 48 unique V17 fields, PWA assets.")
+print("PASS: JavaScript syntax, 5,074 draws, 3,188 Superzahlen, 48 unique V21-M fields and frozen V17 reference, PWA assets.")
 
 assert "dashboard-hero" in html and "data-go=\"labor\"" in html, "V18.7 dashboard hero or quick action is missing"
-assert "V18.8 TEST" in html, "V18.7 build label is missing"
+assert "V21-M TEST" in html, "V18.7 build label is missing"
 
 assert 'id="runWalkForward"' in html and "function runWalkForward()" in html, "V18.8 walk-forward runner is missing"
 assert "function buildFrequencyPortfolio(train)" in html and "history.slice(0,start)" in html, "Walk-forward training window is missing"
-assert "startSize=1000,testSize=100" in html and "scorePortfolioOn(T,test)" in html, "Walk-forward parameters or fixed V17 baseline are missing"
+assert "startSize=1000,testSize=100" in html and "scorePortfolioOn(T,test)" in html, "Walk-forward parameters or fixed V21-M baseline are missing"
