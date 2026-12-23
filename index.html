@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – transparente LOTTO-6aus49 Analyse- und Test-App">
-<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18.7 Testversion</title>
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18.8 Testversion</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -149,7 +149,7 @@ label{font-size:12px}
 @media(max-width:700px){.app-header{padding-top:calc(17px + env(safe-area-inset-top))}.brand-tag{font-size:9px}.dashboard-hero{padding:18px}.dashboard-hero p{font-size:14px}}
 </style></head>
 <body>
-<header class="app-header"><div class="brandline"><span class="brand-mark">49</span><span class="brand-tag">LOTTO 6aus49 · RESEARCH LAB</span><span class="build-pill">V18.7 TEST</span></div><h1>SIX FACTOR 49</h1><p>Forschung statt Zahlengenerator. Daten prüfen. Strategien vergleichen. Ergebnisse nachvollziehen.</p></header>
+<header class="app-header"><div class="brandline"><span class="brand-mark">49</span><span class="brand-tag">LOTTO 6aus49 · RESEARCH LAB</span><span class="build-pill">V18.8 TEST</span></div><h1>SIX FACTOR 49</h1><p>Forschung statt Zahlengenerator. Daten prüfen. Strategien vergleichen. Ergebnisse nachvollziehen.</p></header>
 <main>
 <div class="notice"><b>TESTVERSION – keine Spielvermittlung.</b> Keine Gewinnversprechen. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Chance. Statistische Auswertungen beschreiben nur die Vergangenheit.</div>
 <nav>
@@ -161,7 +161,7 @@ label{font-size:12px}
 <div class="card"><h2>Prüfprinzip</h2><p class="muted">Die App vergleicht sechs Gewinnzahlen mit jedem Tippfeld. Für eine offizielle Gewinnklassen- und Auszahlungsprüfung müssen zusätzlich die für den jeweiligen Ziehungstermin geltenden Spielregeln und – falls vorhanden – die echte Superzahl aus einer offiziellen Quelle vorliegen.</p></div>
 </section>
 <section id="tipps" class="hidden"><div class="card"><div class="row"><h2>Portfolio V17 Alpha</h2><span class="pill">48 × 6</span></div><div id="alltips" class="muted">Portfolio wird geladen …</div></div></section>
-<section id="labor" class="hidden"><div class="card"><h2>Tippschein-Scanner – Test</h2><p class="muted">Foto direkt aufnehmen oder aus der Galerie auswählen. In dieser Testversion wird das Bild angezeigt; die automatische OCR-Zahlenerkennung ist noch nicht aktiv. Bitte Zahlen anschließend kontrollieren und unten eingeben.</p><label for="ticketPhoto">Tippschein fotografieren / Bild auswählen</label><input id="ticketPhoto" type="file" accept="image/*" capture="environment"><div id="ticketPhotoStatus" class="muted">Noch kein Foto ausgewählt.</div><img id="ticketPreview" alt="Vorschau des fotografierten Tippscheins" class="hidden" style="display:none;max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin-top:12px"><label for="ticketNumbers" style="display:block;margin-top:14px">Erkannte Zahlen (vorläufig manuell eintragen)</label><input id="ticketNumbers" type="text" inputmode="numeric" placeholder="z. B. 3, 12, 18, 27, 34, 46"><button class="btn primary" id="ticketApply">Zahlen übernehmen und prüfen</button><div id="ticketApplyStatus" class="muted">Es werden genau sechs unterschiedliche Zahlen von 1 bis 49 benötigt.</div></div><div class="card"><h2>Portfolio-Scanner</h2><p class="muted">Strukturanalyse des geladenen 48er-Portfolios: Zahlenabdeckung, Häufigkeitsverteilung, wiederkehrende Paare und Überschneidungen. Keine Aussage über zukünftige Gewinnchancen.</p><div class="stats"><div class="stat"><b id="labUnique">–</b><span>Abgedeckte Zahlen von 49</span></div><div class="stat"><b id="labMissing">–</b><span>Nicht verwendete Zahlen</span></div><div class="stat"><b id="labPairDup">–</b><span>Mehrfach verwendete Paare</span></div><div class="stat"><b id="labMaxOverlap">–</b><span>Maximale Überschneidung zweier Felder</span></div></div><div id="portfolioScan" class="muted">Portfolio wird geladen …</div></div><div class="card"><h2>Strategie-Vergleich: V17 gegen Zufallsportfolios</h2><p class="muted">Verglichen werden 48 V17-Tippfelder und 20 unabhängig erzeugte Zufallsportfolios mit jeweils 48 unterschiedlichen Tippfeldern. Alle werden gegen dieselben geladenen historischen Ziehungen getestet. Der Zufallsvergleich ist ein reproduzierbarer Referenztest, keine Prognose und kein Beweis für einen künftigen Vorteil.</p><button class="btn primary" id="runStrategyCompare">Vergleich starten</button><div id="strategyCompareStatus" class="muted">Noch kein Vergleich in dieser Sitzung berechnet.</div><div id="strategyCompareResult"></div></div><div class="card"><h2>Einordnung</h2><p class="muted">Eine gleichmäßige Zahlenabdeckung oder wenige Überschneidungen sind Strukturmerkmale, kein Beleg für einen statistischen Vorteil. Dafür braucht es faire, vorab festgelegte Vergleichstests.</p></div></section>
+<section id="labor" class="hidden"><div class="card"><h2>Tippschein-Scanner – Test</h2><p class="muted">Foto direkt aufnehmen oder aus der Galerie auswählen. In dieser Testversion wird das Bild angezeigt; die automatische OCR-Zahlenerkennung ist noch nicht aktiv. Bitte Zahlen anschließend kontrollieren und unten eingeben.</p><label for="ticketPhoto">Tippschein fotografieren / Bild auswählen</label><input id="ticketPhoto" type="file" accept="image/*" capture="environment"><div id="ticketPhotoStatus" class="muted">Noch kein Foto ausgewählt.</div><img id="ticketPreview" alt="Vorschau des fotografierten Tippscheins" class="hidden" style="display:none;max-width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin-top:12px"><label for="ticketNumbers" style="display:block;margin-top:14px">Erkannte Zahlen (vorläufig manuell eintragen)</label><input id="ticketNumbers" type="text" inputmode="numeric" placeholder="z. B. 3, 12, 18, 27, 34, 46"><button class="btn primary" id="ticketApply">Zahlen übernehmen und prüfen</button><div id="ticketApplyStatus" class="muted">Es werden genau sechs unterschiedliche Zahlen von 1 bis 49 benötigt.</div></div><div class="card"><h2>Portfolio-Scanner</h2><p class="muted">Strukturanalyse des geladenen 48er-Portfolios: Zahlenabdeckung, Häufigkeitsverteilung, wiederkehrende Paare und Überschneidungen. Keine Aussage über zukünftige Gewinnchancen.</p><div class="stats"><div class="stat"><b id="labUnique">–</b><span>Abgedeckte Zahlen von 49</span></div><div class="stat"><b id="labMissing">–</b><span>Nicht verwendete Zahlen</span></div><div class="stat"><b id="labPairDup">–</b><span>Mehrfach verwendete Paare</span></div><div class="stat"><b id="labMaxOverlap">–</b><span>Maximale Überschneidung zweier Felder</span></div></div><div id="portfolioScan" class="muted">Portfolio wird geladen …</div></div><div class="card"><h2>Strategie-Vergleich: V17 gegen Zufallsportfolios</h2><p class="muted">Verglichen werden 48 V17-Tippfelder und 20 unabhängig erzeugte Zufallsportfolios mit jeweils 48 unterschiedlichen Tippfeldern. Alle werden gegen dieselben geladenen historischen Ziehungen getestet. Der Zufallsvergleich ist ein reproduzierbarer Referenztest, keine Prognose und kein Beweis für einen künftigen Vorteil.</p><button class="btn primary" id="runStrategyCompare">Vergleich starten</button><div id="strategyCompareStatus" class="muted">Noch kein Vergleich in dieser Sitzung berechnet.</div><div id="strategyCompareResult"></div></div><div class="card"><h2>V18.8 · Walk-forward-Labor</h2><p class="muted">Expanding-Window-Test: Die Strategie wird ausschließlich aus den jeweils vorherigen Ziehungen gebildet. Danach wird sie auf den nächsten 100 Ziehungen geprüft. Startfenster: 1.000 Ziehungen. V17 bleibt als feste Referenz unverändert. Zufallsvergleich: 10 Portfolios je Testfenster, reproduzierbarer Seed.</p><button class="btn primary" id="runWalkForward">Walk-forward-Test starten</button><div id="walkForwardStatus" class="muted">Noch kein Walk-forward-Lauf berechnet.</div><div id="walkForwardResult"></div></div><div class="card"><h2>Einordnung</h2><p class="muted">Eine gleichmäßige Zahlenabdeckung oder wenige Überschneidungen sind Strukturmerkmale, kein Beleg für einen statistischen Vorteil. Dafür braucht es faire, vorab festgelegte Vergleichstests.</p></div></section>
 <section id="generator" class="hidden"><div class="card"><h2>Neue Zufallstipps</h2><p class="muted">Erzeugt gültige, unterschiedliche 6er-Kombinationen aus 1–49. Keine Häufigkeitsgewichtung und keine Vorhersage. Die Kombinationen sind nicht als bessere Chancen zu verstehen.</p><label for="count">Anzahl Tippfelder</label><select id="count"><option>6</option><option selected>12</option><option>24</option><option>48</option></select><button class="btn primary" id="make">Zufallstipps erzeugen</button><div id="generated"></div><button class="btn secondary" id="export" disabled>CSV exportieren</button></div></section>
 <section id="pruefen" class="hidden"><div class="card"><h2>Ziehung vergleichen</h2><p class="muted">Wähle sechs Zahlen aus. Das Datum wird gespeichert. Superzahl und Auszahlungsstufen werden in dieser Version bewusst nicht bewertet.</p><label for="drawdate">Ziehungsdatum</label><input id="drawdate" type="date"><button class="btn secondary" id="loadDrawIntoCheck">Historische Ziehung übernehmen</button><div id="grid" class="grid"></div><button class="btn primary" id="check">Mit V17 vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
 <section id="statistik" class="hidden">
@@ -344,6 +344,57 @@ function runStrategyComparison(){
  }catch(e){$('#strategyCompareStatus').textContent='Vergleich fehlgeschlagen: '+e.message;}
  finally{button.disabled=false;}
 }
+
+function buildFrequencyPortfolio(train){
+ const freq=Array(50).fill(0);
+ for(const d of train)for(const n of d.numbers)freq[n]++;
+ const order=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>freq[b]-freq[a]||a-b);
+ const out=[];
+ for(let start=0;start<48;start++){
+  const nums=Array.from({length:6},(_,k)=>order[(start+k)%49]).sort((a,b)=>a-b);
+  out.push({numbers:nums});
+ }
+ return out;
+}
+function scorePortfolioOn(portfolio,draws){
+ const dist=Array(7).fill(0);let sum=0;
+ for(const d of draws){
+  const drawn=new Set(d.numbers);let best=0;
+  for(const t of portfolio){let hits=0;for(const n of t.numbers)if(drawn.has(n))hits++;if(hits>best)best=hits;if(best===6)break;}
+  dist[best]++;sum+=best;
+ }
+ return {dist,avg:draws.length?sum/draws.length:0,ge3:dist.slice(3).reduce((a,b)=>a+b,0),ge4:dist.slice(4).reduce((a,b)=>a+b,0),ge5:dist.slice(5).reduce((a,b)=>a+b,0),eq6:dist[6]};
+}
+function runWalkForward(){
+ const button=$('#runWalkForward');button.disabled=true;
+ $('#walkForwardStatus').textContent='Berechne chronologische Testfenster – keine zukünftigen Ziehungen im Training …';
+ try{
+  if(history.length!==5074||T.length!==48)throw new Error('Es werden 5.074 Ziehungen und 48 V17-Felder benötigt.');
+  const folds=[],startSize=1000,testSize=100,randomCount=10;
+  for(let start=startSize;start<history.length;start+=testSize){
+   const end=Math.min(start+testSize,history.length),train=history.slice(0,start),test=history.slice(start,end);
+   const adaptive=scorePortfolioOn(buildFrequencyPortfolio(train),test);
+   const baseline=scorePortfolioOn(T,test);
+   const rng=seededRandom(880000+start),random=[];
+   for(let i=0;i<randomCount;i++)random.push(scorePortfolioOn(createRandomPortfolio(rng),test));
+   const mean=k=>random.reduce((a,x)=>a+x[k],0)/random.length;
+   folds.push({from:test[0].date,to:test[test.length-1].date,n:test.length,adaptive,baseline,random:{avg:mean('avg'),ge3:mean('ge3'),ge4:mean('ge4'),ge5:mean('ge5'),eq6:mean('eq6')}});
+  }
+  const total=k=>folds.reduce((a,f)=>a+f[k],0);
+  const sumMetric=(which,key)=>folds.reduce((a,f)=>a+f[which][key],0);
+  const totalTest=folds.reduce((a,f)=>a+f.n,0);
+  const avg=(which)=>folds.reduce((a,f)=>a+f[which].avg*f.n,0)/totalTest;
+  const fmt=x=>x.toLocaleString('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3});
+  const fmtN=x=>Math.round(x).toLocaleString('de-DE');
+  const metrics=[['Ø bester Treffer',avg('adaptive'),avg('baseline'),folds.reduce((a,f)=>a+f.random.avg*f.n,0)/totalTest],['Ziehungen ≥3',sumMetric('adaptive','ge3'),sumMetric('baseline','ge3'),folds.reduce((a,f)=>a+f.random.ge3,0)],['Ziehungen ≥4',sumMetric('adaptive','ge4'),sumMetric('baseline','ge4'),folds.reduce((a,f)=>a+f.random.ge4,0)],['Ziehungen ≥5',sumMetric('adaptive','ge5'),sumMetric('baseline','ge5'),folds.reduce((a,f)=>a+f.random.ge5,0)],['Ziehungen mit 6',sumMetric('adaptive','eq6'),sumMetric('baseline','eq6'),folds.reduce((a,f)=>a+f.random.eq6,0)]];
+  const rows=metrics.map((m,i)=>'<tr><td>'+m[0]+'</td><td align="right">'+(i===0?fmt(m[1]):fmtN(m[1]))+'</td><td align="right">'+(i===0?fmt(m[2]):fmtN(m[2]))+'</td><td align="right">'+(i===0?fmt(m[3]):fmtN(m[3]))+'</td></tr>').join('');
+  const details=folds.map((f,i)=>'<div class="tip"><span>Fenster '+(i+1)+' · '+f.from+' bis '+f.to+'</span><span class="small">Train: '+(1000+i*100)+' · Test: '+f.n+' · ≥3: '+f.adaptive.ge3+' / V17 '+f.baseline.ge3+'</span></div>').join('');
+  $('#walkForwardResult').innerHTML='<div class="result"><b>Ergebnis über '+totalTest.toLocaleString('de-DE')+' Testziehungen in '+folds.length+' Zeitfenstern</b><p class="small">Training beginnt mit 1.000 Ziehungen; danach jeweils 100 neue Ziehungen pro Testfenster. Je Fenster werden Frequenzportfolio, festes V17 und 10 Zufallsportfolios auf exakt denselben Testziehungen verglichen.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th align="left">Kennzahl</th><th align="right">Frequenz</th><th align="right">V17</th><th align="right">Zufall Ø</th></tr>'+rows+'</table></div><p class="small">Die Frequenzstrategie wird für jedes Fenster neu und nur aus dem davorliegenden Trainingsabschnitt erzeugt. Das ist ein historischer Walk-forward-Test, aber kein Beleg für künftige Gewinnvorteile. Keine p-Werte oder Signifikanzbehauptung.</p><details><summary>Alle Testfenster anzeigen</summary>'+details+'</details></div>';
+  $('#walkForwardStatus').textContent='Abgeschlossen: '+folds.length+' Testfenster, '+totalTest.toLocaleString('de-DE')+' Testziehungen. V17 wurde nicht verändert.';
+ }catch(e){$('#walkForwardStatus').textContent='Walk-forward fehlgeschlagen: '+e.message;}
+ finally{button.disabled=false;}
+}
+
 function renderPortfolioScanner(){
  if(T.length!==48)return;
  const counts=Array(50).fill(0),pairs={};let maxOverlap=0;
@@ -365,7 +416,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySe
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['start','tipps','generator','labor','pruefen','statistik','gewinne','ziehung','hilfe','info'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));});
 $('#ticketPhoto').onchange=()=>{const file=$('#ticketPhoto').files&&$('#ticketPhoto').files[0];const preview=$('#ticketPreview');if(!file){preview.removeAttribute('src');preview.style.display='none';$('#ticketPhotoStatus').textContent='Noch kein Foto ausgewählt.';return;}if(!file.type.startsWith('image/')){$('#ticketPhotoStatus').textContent='Bitte eine Bilddatei auswählen.';return;}const reader=new FileReader();reader.onload=()=>{preview.src=reader.result;preview.style.display='block';$('#ticketPhotoStatus').textContent='Foto geladen: '+file.name+' ('+Math.round(file.size/1024)+' KB). Bitte prüfen, ob alle Kreuze gut erkennbar sind.';};reader.onerror=()=>{$('#ticketPhotoStatus').textContent='Das Bild konnte nicht gelesen werden.';};reader.readAsDataURL(file);};
 $('#ticketApply').onclick=()=>{const nums=($('#ticketNumbers').value.match(/\d+/g)||[]).map(Number);if(nums.length!==6||new Set(nums).size!==6||nums.some(n=>n<1||n>49)){$('#ticketApplyStatus').textContent='Ungültig: Bitte genau sechs unterschiedliche Zahlen von 1 bis 49 eingeben.';return;}chosen=[...nums].sort((a,b)=>a-b);renderGrid();$('#ticketApplyStatus').textContent='Sechs Zahlen übernommen. Im Bereich „Prüfen“ kannst du sie mit V17 vergleichen.';document.querySelector('[data-tab="pruefen"]').click();};
-$('#runStrategyCompare').onclick=runStrategyComparison;
+$('#runStrategyCompare').onclick=runStrategyComparison;$('#runWalkForward').onclick=runWalkForward;
 $('#findDraw').onclick=findHistoricalDraw;$('#comboCheck').onclick=checkHistoricalCombination;$('#loadDrawIntoCheck').onclick=loadDrawIntoCheck;$('#make').onclick=make;$('#export').onclick=exportCSV;$('#check').onclick=check;$('#reset').onclick=()=>{chosen=[];renderGrid();$('#checkres').innerHTML='';};renderGrid();showLast();renderDrawCountdown();setInterval(renderDrawCountdown,1000);loadPortfolio();loadHistory();loadPrizes();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
