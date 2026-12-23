@@ -57,6 +57,7 @@ def mask(nums):
 
 
 def best_hit_distribution(draw_masks, tip_masks):
+    # Primary implementation: integer bitmasks.
     dist = [0] * 7
     total_best = 0
     for dm in draw_masks:
@@ -64,6 +65,19 @@ def best_hit_distribution(draw_masks, tip_masks):
         dist[best] += 1
         total_best += best
     return {"best_hit_counts": dist, "mean_best_hits": total_best / len(draw_masks)}
+
+
+def independent_set_distribution(draws, tips):
+    # Independent reference implementation: Python set intersections.
+    dist = [0] * 7
+    total_best = 0
+    tip_sets = [set(t) for t in tips]
+    for draw in draws:
+        draw_set = set(draw["nums"])
+        best = max(len(draw_set & tip) for tip in tip_sets)
+        dist[best] += 1
+        total_best += best
+    return {"best_hit_counts": dist, "mean_best_hits": total_best / len(draws)}
 
 
 def main():
@@ -102,6 +116,23 @@ def main():
     draw_masks = [mask(d["nums"]) for d in draws]
     tip_masks = [mask(t) for t in tips]
     backtest = best_hit_distribution(draw_masks, tip_masks) if draws and tips else None
+    independent_backtest = independent_set_distribution(draws, tips) if draws and tips else None
+    independent_match = backtest == independent_backtest if backtest is not None else False
+    if backtest is not None and not independent_match:
+        raise RuntimeError("Independent set-based backtest does not match bitmask implementation")
+    # Five chronological blocks are descriptive stability checks, not prospective validation.
+    fold_results = []
+    if draws and tips:
+        block = max(1, len(draws) // 5)
+        for fold in range(5):
+            start = fold * block
+            end = len(draws) if fold == 4 else min(len(draws), (fold + 1) * block)
+            if start >= end:
+                continue
+            fold_result = best_hit_distribution(draw_masks[start:end], tip_masks)
+            fold_results.append({"fold": fold + 1, "from": date_text[start],
+                                 "to": date_text[end - 1], "draws": end - start,
+                                 **fold_result})
 
     report = {
         "project": "SIX FACTOR 49",
@@ -132,6 +163,15 @@ def main():
             "max_pair_reuse": max(pair_owner.values(), default=0),
         },
         "historical_backtest": backtest,
+        "independent_countercheck": {
+            "method": "set intersections, independent of integer bitmasks",
+            "matches_primary": independent_match,
+            "result": independent_backtest,
+        },
+        "chronological_five_block_check": {
+            "description": "Fixed V17 evaluated in five chronological blocks; descriptive only, not a true walk-forward optimizer.",
+            "folds": fold_results,
+        },
         "interpretation": [
             "Historical backtest is descriptive and is not an independent future test if this portfolio was selected using these same draws.",
             "A fair independent 6/49 draw gives every six-number combination the same probability.",
