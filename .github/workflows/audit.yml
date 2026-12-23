@@ -22,10 +22,15 @@ jobs:
           python-version: "3.12"
       - name: Run independent integrity and backtest audit
         run: |
-          python audit/audit_six_factor_49.py historical-draws-1955-2026.csv portfolio-v17.csv --random-portfolios 200 --seed 490049 > audit-report.json
+          python audit/audit_six_factor_49.py historical-draws-1955-2026.csv portfolio-v17.csv > audit-report.json
           cat audit-report.json
+      - name: Run 10000-portfolio Monte Carlo comparison
+        run: |
+          g++ -O3 -std=c++17 -o audit/monte_carlo_10000 audit/monte_carlo_10000.cpp
+          ./audit/monte_carlo_10000 historical-draws-1955-2026.csv portfolio-v17.csv 10000 490049 > monte-carlo-10000.json
+          cat monte-carlo-10000.json
       - name: Upload audit report
         uses: actions/upload-artifact@v4
         with:
           name: six-factor-49-audit-report
-          path: audit-report.json
+          path: |\n            audit-report.json\n            monte-carlo-10000.json
