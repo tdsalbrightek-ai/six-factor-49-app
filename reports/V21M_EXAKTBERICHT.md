@@ -140,3 +140,17 @@ Current exact histogram:
 - At least 3 matches: 9,652,101
 
 This is +988 versus frozen V17. The iterative process is a local four-field search, not a proof of global optimality.
+
+
+## Fünf-Felder-Nachbarschaft (K5) – unabhängiger Suchversuch
+
+Zusätzlich wurde ein eigener Backtracking-Sucher erstellt, der jeweils fünf statt vier Felder neu aufteilt und dabei die 30 enthaltenen Zahlenpositionen als Multimenge erhält. Die Kandidaten wurden wie alle anderen vollständig enumeriert.
+
+| Seed | Restarts | Screening-Stichprobe | Exaktes ≥3-Ergebnis | Differenz zum aktuellen Stand |
+|---|---:|---:|---:|---:|
+| 20270201 | 60 | 10.000 | 9.651.922 | −179 |
+| 20270202 | 60 | 10.000 | 9.651.508 | −593 |
+| 20270203 | 120 | 20.000 | 9.651.564 | −537 |
+| 20270204 | 120 | 20.000 | 9.651.612 | −489 |
+
+Der K5-Sucher fand strukturell gültige Kandidaten, aber keiner verbesserte die exakte Abdeckung von 9.652.101. Daher wurde kein K5-Kandidat übernommen. Der Versuch bleibt als reproduzierbarer Forschungszweig im Repository erhalten.
