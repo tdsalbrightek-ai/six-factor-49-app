@@ -20,6 +20,15 @@ static bool valid(const Portfolio&p){
  for(int n=1;n<=49;n++)if(use[n]<5||use[n]>6)return false;
  return true;
 }
+static bool validRelaxed(const Portfolio&p,int&distinctPairs){
+ bitset<2402> pairs;array<int,50> use{};
+ for(auto f:p){
+  for(int i=0;i<6;i++){if(f[i]<1||f[i]>49)return false;for(int j=0;j<i;j++)if(f[i]==f[j])return false;use[f[i]]++;}
+  for(int i=0;i<6;i++)for(int j=0;j<i;j++)pairs.set(pairId(f[i],f[j]));
+ }
+ for(int n=1;n<=49;n++)if(use[n]<5||use[n]>6)return false;
+ distinctPairs=(int)pairs.count();return true;
+}
 static bool readCsv(const string&path,Portfolio&p){
  ifstream in(path);if(!in)return false;string line;getline(in,line);
  for(int i=0;i<48;i++){if(!getline(in,line))return false;replace(line.begin(),line.end(),';',',');stringstream ss(line);string x;getline(ss,x,',');for(int j=0;j<6;j++){if(!getline(ss,x,','))return false;p[i][j]=stoi(x);}}
@@ -27,18 +36,24 @@ static bool readCsv(const string&path,Portfolio&p){
 }
 static int hits(const Field&a,const Field&b){int h=0;for(int x:a)for(int y:b)h+=(x==y);return h;}
 int main(int argc,char**argv){
- if(argc<2){cerr<<"usage: sf49_audit validate|exact|search portfolio.csv [restarts] [sample] [seed]\n";return 2;}
+ if(argc<2){cerr<<"usage: sf49_audit validate|exact|validate-relaxed|exact-relaxed|search portfolio.csv [restarts] [sample] [seed]\n";return 2;}
  string mode=argv[1];Portfolio p;
- if(mode=="validate"||mode=="exact"){
+ if(mode=="validate"||mode=="exact"||mode=="validate-relaxed"||mode=="exact-relaxed"){
   if(argc<3||!readCsv(argv[2],p)){cerr<<"cannot read portfolio\n";return 2;}
-  if(!valid(p)){cerr<<"portfolio violates structure constraints\n";return 1;}
+  bool relaxed=(mode=="validate-relaxed"||mode=="exact-relaxed");
+  int distinctPairs=0;
+  if(relaxed){if(!validRelaxed(p,distinctPairs)){cerr<<"portfolio violates relaxed field or number-balance constraints\n";return 1;}}
+  else if(!valid(p)){cerr<<"portfolio violates structure constraints\n";return 1;}
   if(mode=="validate"){cout<<"valid=true fields=48 numbers_per_field=6 distinct_pairs=720 balanced_usage=true\n";return 0;}
+  if(mode=="validate-relaxed"){cout<<"valid=true fields=48 numbers_per_field=6 distinct_pairs="<<distinctPairs<<" duplicate_pair_occurrences="<<(720-distinctPairs)<<" balanced_usage=true relaxed_pair_uniqueness=true\n";return 0;}
   array<uint64_t,7> hist{};
   for(int a=1;a<=44;a++)for(int b=a+1;b<=45;b++)for(int c=b+1;c<=46;c++)for(int d=c+1;d<=47;d++)for(int e=d+1;e<=48;e++)for(int f=e+1;f<=49;f++){
    Field draw={a,b,c,d,e,f};int best=0;for(auto q:p){int h=hits(draw,q);if(h>best)best=h;if(best==6)break;}hist[best]++;
   }
   uint64_t total=0;for(int i=0;i<=6;i++){total+=hist[i];cout<<i<<":"<<hist[i]<<"\n";}
-  cout<<"total="<<total<<" ge3="<<(hist[3]+hist[4]+hist[5]+hist[6])<<" ge4="<<(hist[4]+hist[5]+hist[6])<<" ge5="<<(hist[5]+hist[6])<<" six="<<hist[6]<<"\n";
+  cout<<"total="<<total<<" ge3="<<(hist[3]+hist[4]+hist[5]+hist[6])<<" ge4="<<(hist[4]+hist[5]+hist[6])<<" ge5="<<(hist[5]+hist[6])<<" six="<<hist[6];
+  if(relaxed)cout<<" distinct_pairs="<<distinctPairs<<" duplicate_pair_occurrences="<<(720-distinctPairs);
+  cout<<"\\n";
   return total==13983816?0:1;
  }
  if(mode=="search"){
