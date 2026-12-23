@@ -43,8 +43,8 @@ jobs:
         id: compare
         shell: bash
         run: |
-          v17_ge3=$(awk -F'ge3=| ' '/^total=/{print $2}' exact-v17.txt)
-          candidate_ge3=$(awk -F'ge3=| ' '/^total=/{print $2}' exact-candidate.txt)
+          v17_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\\1/p' exact-v17.txt)
+          candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\\1/p' exact-candidate.txt)
           echo "seed=${{ matrix.seed }} exact_v17_ge3=$v17_ge3 exact_candidate_ge3=$candidate_ge3"
           if [ "$candidate_ge3" -gt "$v17_ge3" ]; then
             echo "improved=true" >> "$GITHUB_OUTPUT"
