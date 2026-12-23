@@ -80,11 +80,13 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--draw-file", type=Path, default=DEFAULT_DRAW_FILE)
     parser.add_argument("--out-file", type=Path, default=DEFAULT_OUT_FILE)
+    parser.add_argument("--v17-portfolio", type=Path, default=V17_FILE)
+    parser.add_argument("--v21m-portfolio", type=Path, default=V21M_FILE)
     args = parser.parse_args()
 
     draws, zusatzzahl_count, superzahl_count, draw_type_counts = load_draws(args.draw_file)
-    v17, v17_maxima = evaluate(load_portfolio(V17_FILE), draws)
-    v21m, v21m_maxima = evaluate(load_portfolio(V21M_FILE), draws)
+    v17, v17_maxima = evaluate(load_portfolio(args.v17_portfolio), draws)
+    v21m, v21m_maxima = evaluate(load_portfolio(args.v21m_portfolio), draws)
     paired_deltas = [new - old for old, new in zip(v17_maxima, v21m_maxima)]
     paired_histogram = Counter(paired_deltas)
     result = {
@@ -101,6 +103,8 @@ def main():
         "superzahl_scored": False,
         "note": "The portfolios contain six main numbers only. Zusatzzahl and Superzahl are validated and counted as available data but are not scored in this six-number comparison.",
         "portfolio_fields": 48,
+        "v17_portfolio": args.v17_portfolio.name,
+        "v21m_portfolio": args.v21m_portfolio.name,
         "v17": v17,
         "v21m": v21m,
         "paired_draw_comparison": {
