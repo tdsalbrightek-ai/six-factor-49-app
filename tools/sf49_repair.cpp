@@ -26,12 +26,13 @@ static bool valid(const Portfolio&p){
   for(int i=0;i<6;i++)for(int j=0;j<i;j++){int k=pairId(f[i],f[j]);if(seen[k])return false;seen[k]=1;}}
  for(int n=1;n<=49;n++)if(u[n]<5||u[n]>6)return false;return true;
 }
+static bool sameSlots(const Portfolio&base,const Portfolio&cand,const array<int,4>&ix){array<int,50>a{},b{};for(int id:ix){for(int x:base[id])a[x]++;for(int x:cand[id])b[x]++;}return a==b;}
 static int score(const Portfolio&p,const vector<uint64_t>&draws){int s=0;for(uint64_t m:draws){int best=0;for(const auto&f:p){int h=0;for(int x:f)h+=(m>>(x-1))&1;best=max(best,h);}s+=(best>=3);}return s;}
 static uint64_t drawMask(mt19937_64&r){array<int,49>a;iota(a.begin(),a.end(),1);for(int i=0;i<6;i++){uniform_int_distribution<int>d(i,48);swap(a[i],a[d(r)]);}uint64_t m=0;for(int i=0;i<6;i++)m|=1ULL<<(a[i]-1);return m;}
 
 struct Solver {
  array<int,24> slots{}; array<int,4> target{}; Portfolio candidate{};
- bitset<2402> pairs; long long nodes=0; long long nodeLimit=0; bool found=false;
+ bitset<2402> pairs; bitset<24> usedSlots; long long nodes=0; long long nodeLimit=0; bool found=false;
  bool dfs(int group,int start,vector<int>&chosen){
   if(found||nodes++>=nodeLimit)return found;
   if(group==4){found=true;return true;}
@@ -46,16 +47,16 @@ struct Solver {
   // Enumerate distinct slot-index combinations; equal values are skipped at each depth.
   int prev=-1;
   for(int i=start;i<=24-need;i++){
-   int v=slots[i];if(v==prev)continue;prev=v;
+   if(usedSlots[i])continue;int v=slots[i];if(v==prev)continue;prev=v;
    bool duplicate=false;for(int x:chosen)if(x==v){duplicate=true;break;}if(duplicate)continue;
    vector<int> added;
    bool ok=true;
    for(int x:chosen){int k=pairId(x,v);if(pairs[k]){ok=false;break;}added.push_back(k);}
    if(!ok)continue;
    for(int k:added)pairs.set(k);
-   chosen.push_back(v);
+   usedSlots.set(i);chosen.push_back(v);
    if(dfs(group,i+1,chosen))return true;
-   chosen.pop_back();for(int k:added)pairs.reset(k);
+   chosen.pop_back();usedSlots.reset(i);for(int k:added)pairs.reset(k);
   }
   return false;
  }
@@ -78,7 +79,7 @@ int main(int argc,char**argv){
   s.candidate=base;
   for(int i=0;i<48;i++)if(find(ix.begin(),ix.end(),i)==ix.end())for(int a=0;a<6;a++)for(int b=0;b<a;b++)s.pairs.set(pairId(base[i][a],base[i][b]));
   if(!s.solve()){totalNodes+=s.nodes;continue;}
-  totalNodes+=s.nodes;solutions++;Portfolio cand=s.candidate;if(!valid(cand))continue;validCount++;
+  totalNodes+=s.nodes;solutions++;Portfolio cand=s.candidate;if(!valid(cand)||!sameSlots(base,cand,ix))continue;validCount++;
   int sc=score(cand,draws);if(sc>best){best=sc;bestP=cand;ofstream out("sf49-repair-candidate.csv");out<<"Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6\n";for(int i=0;i<48;i++){out<<i+1;for(int x:bestP[i])out<<';'<<x;out<<'\n';}}
  }
  cout<<"seed="<<seed<<" restarts="<<rest<<" sample="<<ns<<" node_limit="<<limit<<" baseline_ge3="<<baseline<<" solutions="<<solutions<<" valid_candidates="<<validCount<<" best_ge3="<<best<<" total_nodes="<<totalNodes<<"\n";
