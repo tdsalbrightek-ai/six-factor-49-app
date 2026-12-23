@@ -56,7 +56,7 @@ Datei: [portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-
 - Vollständige exakte Enumeration ist für den aktiven Standard und die genannten Alternativen dokumentiert.
 - Historische Backtests laufen getrennt auf Kern- und Vollserie.
 - Eine separate Sechser-Suche mit strenger Paar-Eindeutigkeit fand keine passende Ein-Feld- oder K4–K6-Reparatur; deshalb wurde die transparente, paarrelaxierte historische Sondervariante erzeugt.
-- Der nächste Top-K-Suchlauf (Seeds 20270320–20270323) läuft gegen den aktiven Standard.
+- Top-K-Runde 3 (Seeds 20270320–20270323) ist abgeschlossen: höchster exakter Wert erneut 9.654.093; kein neuer Bestwert gegenüber den archivierten 5+-Alternativen.
 - Gepaarte exakte Sign-/McNemar-Tests gegen V17 mit Benjamini-Hochberg-Korrektur sind abgeschlossen: alle q-Werte = 1,00; keine historischen Unterschiede sind statistisch signifikant.
 - Die wöchentliche Prüfung neu veröffentlichter offizieller Ziehungen ist aktiv.
 
