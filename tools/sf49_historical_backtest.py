@@ -58,7 +58,7 @@ def evaluate(fields, draws):
     for _, drawn in draws:
         maxima.append(max(len(field & drawn) for field in fields))
     histogram = Counter(maxima)
-    return {
+    summary = {
         "max_hit_histogram": {str(n): histogram.get(n, 0) for n in range(7)},
         "draws_with_at_least_3": sum(x >= 3 for x in maxima),
         "draws_with_at_least_4": sum(x >= 4 for x in maxima),
@@ -66,12 +66,15 @@ def evaluate(fields, draws):
         "draws_with_6": sum(x == 6 for x in maxima),
         "mean_best_hits_per_draw": round(statistics.mean(maxima), 6),
     }
+    return summary, maxima
 
 
 def main():
     draws, superzahl_count = load_draws()
-    v17 = evaluate(load_portfolio(V17_FILE), draws)
-    v21m = evaluate(load_portfolio(V21M_FILE), draws)
+    v17, v17_maxima = evaluate(load_portfolio(V17_FILE), draws)
+    v21m, v21m_maxima = evaluate(load_portfolio(V21M_FILE), draws)
+    paired_deltas = [new - old for old, new in zip(v17_maxima, v21m_maxima)]
+    paired_histogram = Counter(paired_deltas)
     result = {
         "scope": "descriptive historical backtest; six main numbers only",
         "draw_count": len(draws),
@@ -83,6 +86,12 @@ def main():
         "portfolio_fields": 48,
         "v17": v17,
         "v21m": v21m,
+        "paired_draw_comparison": {
+            "v21m_better_draws": sum(delta > 0 for delta in paired_deltas),
+            "equal_draws": sum(delta == 0 for delta in paired_deltas),
+            "v21m_worse_draws": sum(delta < 0 for delta in paired_deltas),
+            "best_hit_delta_histogram": {str(n): paired_histogram.get(n, 0) for n in range(-6, 7)},
+        },
         "v21m_minus_v17": {
             "draws_with_at_least_3": v21m["draws_with_at_least_3"] - v17["draws_with_at_least_3"],
             "draws_with_at_least_4": v21m["draws_with_at_least_4"] - v17["draws_with_at_least_4"],
