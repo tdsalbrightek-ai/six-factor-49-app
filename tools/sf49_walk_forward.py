@@ -16,9 +16,9 @@ MASK = 0xFFFFFFFF
 def load_draws(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f, delimiter=";"))
-    dates = [r["Datum"] for r in rows]
-    if len(rows) != 5074 or dates != sorted(dates) or len(set(dates)) != len(dates):
-        raise ValueError("Walk-forward core data must contain 5,074 chronologically sorted unique draws")
+    keys = [(r["Datum"], r.get("DrawType", "")) for r in rows]
+    if not rows or keys != sorted(keys) or len(set(keys)) != len(keys):
+        raise ValueError("Walk-forward data must be chronologically sorted with unique date/type keys")
     draws = []
     for row in rows:
         nums = [int(row[f"Zahl_{i}"]) for i in range(1, 7)]
@@ -149,6 +149,7 @@ def main():
         "dataset": args.draw_file.name,
         "method": "expanding window; first 1,000 draws train; then contiguous 100-draw test folds",
         "draw_count": len(history),
+        "unique_draw_dates": len({d["date"] for d in history}),
         "test_draw_count": total_test,
         "fold_count": len(folds),
         "random_portfolios_per_fold": random_count,
