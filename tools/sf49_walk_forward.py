@@ -53,19 +53,12 @@ def seeded_random(seed):
     return rng
 
 
-def create_random_portfolio(rng):
-    seen = set()
-    out = []
-    while len(out) < 48:
-        a = list(range(1, 50))
-        for i in range(6):
-            j = i + int(rng() * (49 - i))
-            a[i], a[j] = a[j], a[i]
-        nums = tuple(sorted(a[:6]))
-        if nums not in seen:
-            seen.add(nums)
-            out.append(set(nums))
-    return out
+def create_random_portfolio(rng, baseline):
+    labels = list(range(1, 50))
+    for i in range(48, 0, -1):
+        j = int(rng() * (i + 1))
+        labels[i], labels[j] = labels[j], labels[i]
+    return [{labels[n - 1] for n in field} for field in baseline]
 
 
 def build_frequency_portfolio(train):
@@ -117,7 +110,7 @@ def main():
         adaptive = score(build_frequency_portfolio(train), test)
         baseline = score(baseline_portfolio, test)
         rng = seeded_random(880000 + start)
-        random_scores = [score(create_random_portfolio(rng), test) for _ in range(random_count)]
+        random_scores = [score(create_random_portfolio(rng, baseline_portfolio), test) for _ in range(random_count)]
         random_mean = {
             key: sum(x[key] for x in random_scores) / random_count
             for key in ("mean_best_hits", "ge3", "ge4", "ge5", "eq6")
@@ -159,6 +152,7 @@ def main():
         "test_draw_count": total_test,
         "fold_count": len(folds),
         "random_portfolios_per_fold": random_count,
+        "random_control": "uniform random permutation of labels 1..49 applied to V21-M; preserves 48 fields, 720 distinct pairs and number usage",
         "metrics": {
             metric: {
                 "frequency_strategy": aggregate("frequency_strategy", metric),
