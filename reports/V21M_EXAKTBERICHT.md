@@ -18,7 +18,7 @@ Universe: all 13,983,816 distinct six-number combinations from 1–49.
 | Total | 13,983,816 | 13,983,816 |
 | At least 3 | 9,651,113 | 9,651,720 |
 
-V21-M exact difference for at least 3 matches: +607 combinations.
+V21-M exact difference for at least 3 matches: +804 combinations versus V17.
 
 ## Structural checks
 
@@ -62,3 +62,30 @@ Four further seeds were screened with 100 restarts and 5,000 screening draws eac
 - seed 20261227: 9,651,048 (−65).
 
 The 1,000-restart run for seed 20261224 is a separate, more heavily screened experiment and returned 9,650,817 (−296), despite a positive screening delta. This confirms that more screening iterations can overfit the sample and that exact enumeration must decide acceptance.
+
+
+## Iterative refinement round 1 (2026-12-23)
+
+The four-field local search was run directly from the seed-20261224 V21-M portfolio. Each seed used 150 restarts, a 10,000-draw screening sample and a 300,000-node cap per restart. Every selected candidate was then fully enumerated.
+
+| Seed | Screening delta | Exact ≥3 count | Exact delta vs V21-M |
+|---|---:|---:|---:|
+| 20261228 | +12 | 9,651,917 | **+197** |
+| 20261229 | +34 | 9,650,871 | −849 |
+| 20261230 | +11 | 9,651,713 | −7 |
+| 20261231 | +14 | 9,651,675 | −45 |
+
+Only seed 20261228 passed the strict exact-improvement gate. It is now the current portfolio in `portfolio-v21m-exact.csv`. The previous seed-20261224 portfolio is preserved at `archive/portfolio-v21m-seed20261224-exact.csv`.
+
+The current portfolio's exact histogram is:
+- 0 matches: 0
+- 1 match: 0
+- 2 matches: 4,331,899
+- 3 matches: 8,989,325
+- 4 matches: 650,160
+- 5 matches: 12,384
+- 6 matches: 48
+- Total: 13,983,816
+- At least 3 matches: 9,651,917
+
+This is +804 compared with frozen V17. The iterative workflow is configured to repeat from the current best portfolio, with exact enumeration as the only acceptance criterion.
