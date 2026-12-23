@@ -207,7 +207,7 @@ function renderDrawCountdown(){
  time.textContent='Ziehung um '+next.drawTime+' Uhr · Annahmeschluss in Baden-Württemberg: '+next.cutoff+' Uhr';
  upcoming.innerHTML=list.map((item,i)=>'<div class="tip"><div><b>'+(i+1)+'. '+item.dayName+'</b><div class="small">'+item.date.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+'</div></div><b>'+item.drawTime+' Uhr</b></div>').join('');
 }
-function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
+async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
  
 async function loadHistory(){
  try{
