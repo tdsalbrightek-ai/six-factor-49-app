@@ -53,7 +53,7 @@ int main(int argc,char**argv){
   uint64_t total=0;for(int i=0;i<=6;i++){total+=hist[i];cout<<i<<":"<<hist[i]<<"\n";}
   cout<<"total="<<total<<" ge3="<<(hist[3]+hist[4]+hist[5]+hist[6])<<" ge4="<<(hist[4]+hist[5]+hist[6])<<" ge5="<<(hist[5]+hist[6])<<" six="<<hist[6];
   if(relaxed)cout<<" distinct_pairs="<<distinctPairs<<" duplicate_pair_occurrences="<<(720-distinctPairs);
-  cout<<"\\n";
+  cout<<"\n";
   return total==13983816?0:1;
  }
  if(mode=="search"){
