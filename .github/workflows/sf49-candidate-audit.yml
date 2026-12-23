@@ -31,7 +31,7 @@ jobs:
           ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-active.txt
           ./sf49_audit exact candidates/portfolio-v21m-topk-seed20270318.csv | tee exact-candidate.txt
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-active.txt
-          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12384 six=48$' exact-candidate.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-candidate.txt
       - name: Require strict exact improvement over active best
         run: |
           active_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-active.txt)
