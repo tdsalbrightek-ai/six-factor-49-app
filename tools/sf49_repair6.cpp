@@ -1,6 +1,6 @@
 // V21-M6: constraint-guided six-field repartitioning by backtracking.
 // Search scores are screening-only; candidates must pass exhaustive 6/49 enumeration.
-// Preserves the 36-slot multiset of four source fields and all 44 untouched fields.
+// Preserves the 36-slot multiset of six source fields and all 42 untouched fields.
 // Every inserted field is checked against the already-used pair set immediately.
 #include <algorithm>
 #include <array>
@@ -78,7 +78,7 @@ int main(int argc,char**argv){
   // Copy the six source fields' 36 values into a flat multiset, then sort for duplicate pruning.
   int pos=0;for(int j=0;j<6;j++)for(int x:base[ix[j]])s.slots[pos++]=x;
   // Randomize the value order per restart while keeping equal values adjacent.
-  // This changes the first feasible partition explored without changing the 24-slot multiset.
+  // This changes the first feasible partition explored without changing the 36-slot multiset.
   array<int,49> valueOrder{};iota(valueOrder.begin(),valueOrder.end(),1);shuffle(valueOrder.begin(),valueOrder.end(),rng);
   array<int,50> rank{};for(int i=0;i<49;i++)rank[valueOrder[i]]=i;
   sort(s.slots.begin(),s.slots.end(),[&](int a,int b){return rank[a]<rank[b];});
