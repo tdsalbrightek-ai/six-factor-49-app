@@ -75,9 +75,9 @@ The four-field local search was run directly from the seed-20261224 V21-M portfo
 | 20261230 | +11 | 9,651,713 | −7 |
 | 20261231 | +14 | 9,651,675 | −45 |
 
-Only seed 20261228 passed the strict exact-improvement gate. It is now the current portfolio in `portfolio-v21m-exact.csv`. The previous seed-20261224 portfolio is preserved at `archive/portfolio-v21m-seed20261224-exact.csv`.
+Only seed 20261228 passed the strict exact-improvement gate in that round. It was promoted at the time and is preserved as an intermediate version; later rounds superseded it. The previous seed-20261224 portfolio is preserved at `archive/portfolio-v21m-seed20261224-exact.csv`.
 
-The current portfolio's exact histogram is:
+The exact histogram of this intermediate candidate was:
 - 0 matches: 0
 - 1 match: 0
 - 2 matches: 4,331,899
@@ -88,7 +88,7 @@ The current portfolio's exact histogram is:
 - Total: 13,983,816
 - At least 3 matches: 9,651,917
 
-This is +804 compared with frozen V17. The iterative workflow is configured to repeat from the current best portfolio, with exact enumeration as the only acceptance criterion.
+At that intermediate point this was +804 compared with frozen V17. Later candidates were required to pass the same strict exact-enumeration gate.
 
 
 ## Iterative refinement round 2 (2026-12-23)
@@ -162,9 +162,9 @@ Zusätzlich wurde ein eigener Backtracking-Sucher erstellt, der jeweils fünf st
 - Seed 20270207: 9.653.022 (+82)
 - Seed 20270208: 9.653.070 (**+130**)
 
-Der Kandidat aus Seed 20270208 ist der aktuelle Beststand und wurde nach vollständiger Enumeration übernommen. Er ist aktiv in `portfolio-v21m-exact.csv`. Die vorherige Version mit 9.652.940 ist im Archiv unter `archive/portfolio-v21m-k5-seed20270206-round3-exact.csv` gesichert.
+Der Kandidat aus Seed 20270208 war der Beststand nach Runde 4 und wurde nach vollständiger Enumeration übernommen; spätere Runden haben ihn übertroffen. Er ist aktiv in `portfolio-v21m-exact.csv`. Die vorherige Version mit 9.652.940 ist im Archiv unter `archive/portfolio-v21m-k5-seed20270206-round3-exact.csv` gesichert.
 
-Aktueller exakter Trefferhistogramm:
+Exakter Trefferhistogramm dieses Zwischenstands:
 - 0 Treffer: 0
 - 1 Treffer: 0
 - 2 Treffer: 4.330.746
@@ -175,7 +175,7 @@ Aktueller exakter Trefferhistogramm:
 - Gesamt: 13.983.816
 - Mindestens 3 Treffer: 9.653.070
 
-Das sind +1.957 gegenüber dem eingefrorenen V17-Referenzportfolio. Auch dies ist ein kombinatorischer Abdeckungsvergleich, kein Nachweis einer erhöhten Gewinnwahrscheinlichkeit. Eine globale Optimalität ist nicht bewiesen.
+Dieser Zwischenstand lag +1.957 gegenüber dem eingefrorenen V17-Referenzportfolio. Auch dies ist ein kombinatorischer Abdeckungsvergleich, kein Nachweis einer erhöhten Gewinnwahrscheinlichkeit. Eine globale Optimalität ist nicht bewiesen.
 
 
 ## Historischer Rückblick auf 5.074 Ziehungen (nur Hauptzahlen)
@@ -246,7 +246,7 @@ Ausgangswert: 9.653.070; je Seed 400 Restarts, 30.000 Screening-Ziehungen, maxim
 
 Seed 20270221 ist der beste Kandidat dieser Runde und wurde exakt enumeriert und übernommen. Der vorherige Stand mit 9.653.070 ist unter `archive/portfolio-v21m-k5-seed20270208-round4-exact.csv` gesichert.
 
-Aktueller exakter Histogrammstand:
+Exakter Histogrammstand nach Runde 5:
 - 0 Treffer: 0
 - 1 Treffer: 0
 - 2 Treffer: 4.330.508
@@ -257,7 +257,7 @@ Aktueller exakter Histogrammstand:
 - Gesamt: 13.983.816
 - Mindestens 3 Treffer: 9.653.308
 
-Das entspricht +2.195 gegenüber V17. Die lokale Suchstrategie beweist keine globale Optimalität.
+Dieser Zwischenstand lag +2.195 gegenüber V17. Die lokale Suchstrategie beweist keine globale Optimalität.
 
 
 ## Sechs-Felder-Nachbarschaft (K6) – Suchversuch
@@ -268,7 +268,7 @@ Ein zusätzlicher Backtracking-Sucher teilt sechs ausgewählte Felder mit 36 Zah
 - Seed 20270303: 9.652.646 (−662)
 - Seed 20270304: 9.653.063 (−245)
 
-Keiner dieser K6-Kandidaten verbessert den aktuellen Beststand von 9.653.308. Deshalb wurde kein K6-Kandidat übernommen. Der Sucher bleibt als reproduzierbarer Versuch im Repository.
+Keiner dieser K6-Kandidaten verbesserte den damaligen Beststand von 9.653.308. Deshalb wurde kein K6-Kandidat übernommen. Der Sucher bleibt als reproduzierbarer Versuch im Repository.
 
 
 ## Fünf-Felder-Verfeinerung Runde 6
@@ -279,7 +279,7 @@ Ausgangswert: 9.653.308; je Seed 300 Restarts, 40.000 Screening-Ziehungen, maxim
 
 Seed 20270212 wurde nach vollständiger Enumeration übernommen. Der vorherige Stand mit 9.653.308 ist unter `archive/portfolio-v21m-fourfield-seed20270221-round5-exact.csv` archiviert.
 
-Aktueller exakter Histogrammstand:
+Exakter Histogrammstand nach K5-Runde 6:
 - 0 Treffer: 0
 - 1 Treffer: 0
 - 2 Treffer: 4.330.210
@@ -290,7 +290,7 @@ Aktueller exakter Histogrammstand:
 - Gesamt: 13.983.816
 - Mindestens 3 Treffer: 9.653.606
 
-Das entspricht +2.493 gegenüber V17.
+Dieser Zwischenstand lag +2.493 gegenüber V17.
 
 
 ## Erweiterte historische Datenintegration: Zusatzzahl und Mittwoch A/B
