@@ -1,6 +1,6 @@
 # SIX FACTOR 49 — V21-M exact-audited candidate
 
-Status: active research record. Current best: 9,653,840 combinations with at least 3 hits (+2,727 vs V17). V17 remains the frozen reference and is unchanged.
+Status: active research record. Current best: 9,653,975 combinations with at least 3 hits (+2,862 vs V17). V17 remains the frozen reference and is unchanged.
 
 ## Reproducible exact comparison
 
@@ -10,15 +10,15 @@ Universe: all 13,983,816 distinct six-number combinations from 1–49.
 |---|---:|---:|
 | 0 matches | 0 | 0 |
 | 1 match | 0 | 0 |
-| 2 matches | 4,332,703 | 4,329,976 |
-| 3 matches | 8,988,521 | 8,991,248 |
+| 2 matches | 4,332,703 | 4,329,841 |
+| 3 matches | 8,988,521 | 8,991,383 |
 | 4 matches | 650,160 | 650,160 |
 | 5 matches | 12,384 | 12,384 |
 | 6 matches | 48 | 48 |
 | Total | 13,983,816 | 13,983,816 |
-| At least 3 | 9,651,113 | 9,653,840 |
+| At least 3 | 9,651,113 | 9,653,975 |
 
-V21-M exact difference for at least 3 matches: +2,727 combinations versus V17.
+V21-M exact difference for at least 3 matches: +2,862 combinations versus V17.
 
 ## Structural checks
 
@@ -212,7 +212,7 @@ Zusätzlich wurden die 1.514 historischen Mittwoch-A/B-Ziehungen aus 1986–2000
 | Sitzungen mit mindestens 4 Treffern | 295 | 309 | +14 |
 | Sitzungen mit mindestens 5 Treffern | 9 | 11 | +2 |
 | Sitzungen mit 6 Treffern | 0 | 0 | 0 |
-| Durchschnittliche beste Trefferzahl | 2,727231 | 2,732999 | +0,005768 |
+| Durchschnittliche beste Trefferzahl | 2,727231 | 2,733607 | +0,006376 |
 
 Maximaltreffer-Histogramm:
 - V17: 2 Treffer = 2.101; 3 Treffer = 4.192; 4 Treffer = 286; 5 Treffer = 9; 6 Treffer = 0.
@@ -327,13 +327,13 @@ Der Hauptzahlenvergleich wurde zusätzlich über die vollständige 6aus49-Reihe 
 
 | Kennzahl | V17 | V21-M | Differenz |
 |---|---:|---:|---:|
-| Ziehungen mit mindestens 3 Treffern | 4.487 | 4.519 | +32 |
-| Ziehungen mit mindestens 4 Treffern | 295 | 300 | +5 |
+| Ziehungen mit mindestens 3 Treffern | 4.487 | 4.522 | +35 |
+| Ziehungen mit mindestens 4 Treffern | 295 | 302 | +7 |
 | Ziehungen mit mindestens 5 Treffern | 9 | 10 | +1 |
 | Ziehungen mit 6 Treffern | 0 | 0 | 0 |
 | Durchschnittliche beste Trefferzahl | 2,727231 | 2,731330 | +0,004099 |
 
-Paarweiser Vergleich: V21-M war in 658 Sitzungen besser, in 5.314 gleich und in 616 schlechter. Auch dies ist ein rein rückblickender Vergleich, keine Prognose.
+Paarweiser Vergleich: V21-M war in 675 Sitzungen besser, in 5.284 gleich und in 629 schlechter. Auch dies ist ein rein rückblickender Vergleich, keine Prognose.
 
 
 ## Expanding-window-Walk-forward (41 Fenster, 4.074 Testziehungen)
@@ -423,3 +423,50 @@ Eine separate unabhängige CI-Prüfung bestätigte Struktur, exakte Enumeration 
 Gegenüber dem vorherigen aktiven Portfolio verbessert der neue Kandidat die Zahl der 3+-Ziehungen um 25 in der Kernserie und um 21 in der Vollserie. Die Zahl der 4+-Treffer sinkt gegenüber dem vorherigen Stand um 8 beziehungsweise 9; in der Vollserie gibt es einen 5+-Treffer weniger. Gegenüber V17 bleibt der neue Kandidat in allen drei Trefferklassen 3+, 4+ und 5+ besser.
 
 **Wichtig:** Auch der neue Kandidat erzielt in keiner der 6.588 historischen Ziehungssitzungen einen Sechser. Das historische Sechser-Ziel bleibt daher ein eigener Optimierungszweig. Ein absichtlich eingebauter historischer Sechser wäre kein Nachweis besserer Zukunftschancen und muss getrennt vom exakten Abdeckungs-Beststand bewertet werden.
+
+
+
+## Top-K-Verfeinerung Runde 2 – neuer strikter Beststand
+
+Ausgangswert war 9.653.840. Vier Seeds mit jeweils 1.200 Restarts, 80.000 Screening-Ziehungen und Top-20-Kandidaten wurden erneut vollständig geprüft:
+
+| Seed | Bester exakter Wert | Differenz zum Ausgangswert |
+|---|---:|---:|
+| 20270316 | **9.653.975** | **+135** |
+| 20270317 | 9.653.894 | +54 |
+| 20270318 | 9.653.840 | 0 |
+| 20270319 | 9.653.826 | −14 |
+
+Der neue aktive strikte Beststand ist portfolio-v21m-exact.csv. Er hat weiterhin 48 Felder, 720 verschiedene Zahlenpaare und eine ausgeglichene Zahlennutzung von 5–6 je Zahl. Die unabhängige exakte Prüfung und die historischen Backtests wurden erfolgreich abgeschlossen.
+
+### Historische Werte des neuen strikten Beststands
+
+| Datensatz / Kennzahl | V17 | Neuer V21-M | Differenz |
+|---|---:|---:|---:|
+| Kernserie: mindestens 3 | 3.481 | 3.501 | +20 |
+| Kernserie: mindestens 4 | 220 | 229 | +9 |
+| Kernserie: mindestens 5 | 5 | 6 | +1 |
+| Kernserie: Sechser | 0 | 0 | 0 |
+| Vollserie: mindestens 3 | 4.487 | 4.522 | +35 |
+| Vollserie: mindestens 4 | 295 | 302 | +7 |
+| Vollserie: mindestens 5 | 9 | 9 | 0 |
+| Vollserie: Sechser | 0 | 0 | 0 |
+
+## Separate historische-Sechser-Variante
+
+Die strikte Suche mit 720 verschiedenen Paaren fand keine Ein-Feld- oder K4–K6-Reparatur, die einen historischen Sechser enthält. Deshalb wurde eine klar getrennte Variante mit gelockerter Paar-Eindeutigkeit geprüft.
+
+Die beste Ein-Feld-Variante ist portfolio-v21m-historical-sixer.csv:
+- Enthält die historische Ziehung vom 22.01.2011: 3, 7, 14, 19, 23, 35.
+- Erzielt damit genau einen Sechser in der vollständigen historischen Serie mit 6.588 Ziehungssitzungen.
+- 48 Felder, sechs verschiedene Zahlen je Feld und Zahlennutzung 5–6 bleiben erhalten.
+- 717 statt 720 verschiedene Zahlenpaare; drei Paarwiederholungen.
+- Exakte Abdeckung mit mindestens 3 Treffern: 9.635.939, also 18.036 weniger als beim strikten Beststand.
+
+Historischer Backtest dieser Sondervariante über 6.588 Sitzungen:
+- mindestens 3 Treffer: 4.502 (V17: 4.487)
+- mindestens 4 Treffer: 300 (V17: 295)
+- mindestens 5 Treffer: 10 (V17: 9)
+- sechs Treffer: 1 (V17: 0)
+
+Die Sondervariante erfüllt damit das historische Sechser-Ziel, hat aber eine geringere exakte Abdeckung und drei wiederholte Zahlenpaare. Sie bleibt eine separate Alternative; das strikte Portfolio bleibt der Standard-Beststand. Keine der beiden Varianten erhöht die Wahrscheinlichkeit einer zukünftigen Ziehung.
