@@ -1,0 +1,77 @@
+name: SIX FACTOR 49 independent top-K candidate verification
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'candidates/portfolio-v21m-topk-seed20270318.csv'
+      - 'portfolio-v21m-exact.csv'
+      - 'portfolio-v17.csv'
+      - 'tools/sf49_audit.cpp'
+      - 'tools/sf49_historical_backtest.py'
+      - '.github/workflows/sf49-candidate-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile exact audit
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+      - name: Validate active and candidate portfolios
+        run: |
+          ./sf49_audit validate portfolio-v21m-exact.csv | tee active-validation.txt
+          ./sf49_audit validate candidates/portfolio-v21m-topk-seed20270318.csv | tee candidate-validation.txt
+      - name: Independently enumerate active and candidate portfolios
+        run: |
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-active.txt
+          ./sf49_audit exact candidates/portfolio-v21m-topk-seed20270318.csv | tee exact-candidate.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-active.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12384 six=48$' exact-candidate.txt
+      - name: Require strict exact improvement over active best
+        run: |
+          active_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-active.txt)
+          candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-candidate.txt)
+          echo "active_ge3=$active_ge3 candidate_ge3=$candidate_ge3 delta=$((candidate_ge3-active_ge3))"
+          test "$candidate_ge3" -gt "$active_ge3"
+      - name: Historical backtest active and candidate on both datasets
+        run: |
+          python tools/sf49_historical_backtest.py --portfolio portfolio-v21m-exact.csv --draw-file historical-draws-1955-2026.csv --out-file backtest-active-core.json
+          python tools/sf49_historical_backtest.py --portfolio candidates/portfolio-v21m-topk-seed20270318.csv --draw-file historical-draws-1955-2026.csv --out-file backtest-candidate-core.json
+          python tools/sf49_historical_backtest.py --portfolio portfolio-v21m-exact.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-active-complete.json
+          python tools/sf49_historical_backtest.py --portfolio candidates/portfolio-v21m-topk-seed20270318.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-candidate-complete.json
+      - name: Compare historical backtests
+        run: |
+          python - <<'PY'
+          import json
+          summary={}
+          for scope in ("core","complete"):
+              active=json.load(open(f"backtest-active-{scope}.json",encoding="utf-8"))["v21m"]
+              candidate=json.load(open(f"backtest-candidate-{scope}.json",encoding="utf-8"))["v21m"]
+              keys=("draws_with_at_least_3","draws_with_at_least_4","draws_with_at_least_5","draws_with_6","mean_best_hits_per_draw")
+              summary[scope]={k:{"active":active[k],"candidate":candidate[k],"delta":candidate[k]-active[k]} for k in keys}
+              print(scope,json.dumps(summary[scope],ensure_ascii=False))
+          json.dump(summary,open("historical-comparison.json","w",encoding="utf-8"),indent=2,ensure_ascii=False)
+          PY
+      - name: Upload independent verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-candidate-20270318-independent-verification
+          path: |
+            candidates/portfolio-v21m-topk-seed20270318.csv
+            active-validation.txt
+            candidate-validation.txt
+            exact-active.txt
+            exact-candidate.txt
+            backtest-active-core.json
+            backtest-candidate-core.json
+            backtest-active-complete.json
+            backtest-candidate-complete.json
+            historical-comparison.json
+          if-no-files-found: warn
+          retention-days: 90
