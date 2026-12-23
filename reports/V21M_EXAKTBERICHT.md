@@ -154,17 +154,21 @@ Zusätzlich wurde ein eigener Backtracking-Sucher erstellt, der jeweils fünf st
 - Seed 20270203: 9.651.809 (−540)
 - Seed 20270204: 9.652.825 (**+476**)
 
-Der Kandidat aus Seed 20270204 ist der bisher beste Stand und wurde nach vollständiger Enumeration übernommen. Er ist jetzt aktiv in `portfolio-v21m-exact.csv`. Die vorherige Version mit 9.652.349 ist im Archiv unter `archive/portfolio-v21m-seed20270213-round4-exact.csv` gesichert.
+**K5-Runde 3** (Basis: 9.652.825; 150 Restarts, 20.000 Screening-Ziehungen):
+- Seed 20270205: 9.651.986 (−839)
+- Seed 20270206: 9.652.940 (**+115**)
+
+Der Kandidat aus Seed 20270206 ist der aktuelle Beststand und wurde nach vollständiger Enumeration übernommen. Er ist aktiv in `portfolio-v21m-exact.csv`. Die vorherige Version mit 9.652.825 ist im Archiv unter `archive/portfolio-v21m-k5-seed20270204-round1-exact.csv` gesichert.
 
 Aktueller exakter Trefferhistogramm:
 - 0 Treffer: 0
 - 1 Treffer: 0
-- 2 Treffer: 4.330.991
-- 3 Treffer: 8.990.233
+- 2 Treffer: 4.330.876
+- 3 Treffer: 8.990.348
 - 4 Treffer: 650.160
 - 5 Treffer: 12.384
 - 6 Treffer: 48
 - Gesamt: 13.983.816
-- Mindestens 3 Treffer: 9.652.825
+- Mindestens 3 Treffer: 9.652.940
 
-Das sind +1.712 gegenüber dem eingefrorenen V17-Referenzportfolio. Auch dies ist ein kombinatorischer Abdeckungsvergleich, kein Nachweis einer erhöhten Gewinnwahrscheinlichkeit. Eine globale Optimalität ist nicht bewiesen.
+Das sind +1.827 gegenüber dem eingefrorenen V17-Referenzportfolio. Auch dies ist ein kombinatorischer Abdeckungsvergleich, kein Nachweis einer erhöhten Gewinnwahrscheinlichkeit. Eine globale Optimalität ist nicht bewiesen.
