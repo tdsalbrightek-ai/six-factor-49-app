@@ -1,4 +1,4 @@
-name: SIX FACTOR 49 multi-seed exact candidate search
+name: SIX FACTOR 49 V21-M iterative exact refinement
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
     paths:
       - 'tools/sf49_audit.cpp'
       - 'tools/sf49_repair.cpp'
-      - 'portfolio-v17.csv'
+      - 'portfolio-v21m-exact.csv'
       - '.github/workflows/sf49-multiseed.yml'
   workflow_dispatch:
 
@@ -14,52 +14,56 @@ permissions:
   contents: read
 
 jobs:
-  multiseed:
-    name: Exact candidate seed ${{ matrix.seed }}
+  refine:
+    name: Refine V21-M seed ${{ matrix.seed }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        seed: [20261224, 20261225, 20261226, 20261227]
+        seed: [20270101, 20270102, 20270103, 20270104]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Compile audit and repair tools
+      - name: Compile C++ tools
         run: |
-          g++ -O3 -std=c++17 -o sf49_audit tools/sf49_audit.cpp
-          g++ -O3 -std=c++17 -o sf49_repair tools/sf49_repair.cpp
-      - name: Exact V17 baseline
-        run: ./sf49_audit exact portfolio-v17.csv | tee exact-v17.txt
-      - name: Search candidate
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_repair tools/sf49_repair.cpp
+      - name: Validate and exactly score current best V21-M
         run: |
-          ./sf49_repair portfolio-v17.csv 100 5000 ${{ matrix.seed }} 200000 | tee repair-seed.txt
+          ./sf49_audit validate portfolio-v21m-exact.csv
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-baseline.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-baseline.txt
+      - name: Search four-field refinements
+        run: |
+          ./sf49_repair portfolio-v21m-exact.csv 150 10000 ${{ matrix.seed }} 300000 | tee repair-refinement.txt
+          grep -E 'valid_candidates=[1-9][0-9]*' repair-refinement.txt
           test -s sf49-repair-candidate.csv
       - name: Validate and exactly enumerate candidate
         run: |
           ./sf49_audit validate sf49-repair-candidate.csv
           ./sf49_audit exact sf49-repair-candidate.csv | tee exact-candidate.txt
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-candidate.txt
-      - name: Compare exact candidate with V17
+      - name: Compare candidate with current best
         id: compare
         shell: bash
         run: |
-          v17_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-v17.txt)
+          baseline_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-baseline.txt)
           candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-candidate.txt)
-          echo "seed=${{ matrix.seed }} exact_v17_ge3=$v17_ge3 exact_candidate_ge3=$candidate_ge3"
-          if [ "$candidate_ge3" -gt "$v17_ge3" ]; then
+          echo "seed=${{ matrix.seed }} baseline_ge3=$baseline_ge3 candidate_ge3=$candidate_ge3"
+          if [ "$candidate_ge3" -gt "$baseline_ge3" ]; then
             echo "improved=true" >> "$GITHUB_OUTPUT"
           else
             echo "improved=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Archive only exact improvements
+      - name: Archive only strict exact improvements
         if: steps.compare.outputs.improved == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: SIX-FACTOR-49-exact-improvement-seed-${{ matrix.seed }}
+          name: SIX-FACTOR-49-V21M-refinement-seed-${{ matrix.seed }}
           path: |
             sf49-repair-candidate.csv
-            repair-seed.txt
-            exact-v17.txt
+            repair-refinement.txt
+            exact-baseline.txt
             exact-candidate.txt
           if-no-files-found: error
           retention-days: 90
