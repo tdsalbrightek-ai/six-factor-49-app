@@ -12,7 +12,7 @@ using namespace std;
 using Field=array<int,6>; using Portfolio=array<Field,48>;
 static int pairId(int a,int b){ if(a>b) swap(a,b); return a*49+b; }
 static bool valid(const Portfolio&p){
- bitset<2401> pairs; array<int,50> use{};
+ bitset<2402> pairs; array<int,50> use{};
  for(auto f:p){
   for(int i=0;i<6;i++){if(f[i]<1||f[i]>49)return false;for(int j=0;j<i;j++)if(f[i]==f[j])return false;use[f[i]]++;}
   for(int i=0;i<6;i++)for(int j=0;j<i;j++){int k=pairId(f[i],f[j]);if(pairs[k])return false;pairs[k]=1;}
@@ -47,7 +47,7 @@ int main(int argc,char**argv){
   // Randomized greedy construction prototype. It is intentionally not treated as an optimizer
   // unless it finds a complete portfolio that passes the validator.
   for(int trial=0;trial<rest;trial++){
-   Portfolio cand{};bitset<2401> pairs;array<int,50> use{};bool ok=true;
+   Portfolio cand{};bitset<2402> pairs;array<int,50> use{};bool ok=true;
    for(int fi=0;fi<48&&ok;fi++){bool placed=false;
     for(int attempt=0;attempt<20000&&!placed;attempt++){vector<int> pool;for(int n=1;n<=49;n++)if(use[n]<6)pool.push_back(n);shuffle(pool.begin(),pool.end(),rng);if(pool.size()<6)break;Field f;copy_n(pool.begin(),6,f.begin());sort(f.begin(),f.end());bool good=true;for(int i=0;i<6&&good;i++)for(int j=0;j<i;j++)if(pairs[pairId(f[i],f[j])])good=false;if(!good)continue;for(int n:f)use[n]++;for(int i=0;i<6;i++)for(int j=0;j<i;j++)pairs[pairId(f[i],f[j])]=1;cand[fi]=f;placed=true;
     }if(!placed)ok=false;
