@@ -47,9 +47,9 @@ Datei: [portfolio-v21m-historical-sixer.csv](portfolio-v21m-historical-sixer.csv
 
 Datei: [portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv)
 
-- Exakte 3+-Abdeckung: 9.654.017 (+42 zum Standard).
-- Historisch etwas mehr 4+, aber weniger 3+ und 5+ als der Standard.
-- Deshalb nicht als Standard übernommen.
+- Früherer K6-Kandidat: 9.654.017 (+42 zum Standard), inzwischen übertroffen.
+- Der aktuelle Exact-Max-Kandidat ist [Seed 20270326 / Kandidat 001](candidates/portfolio-v21m-deep-seed20270326-candidate001.csv) mit 9.654.386 (+411 zum Standard).
+- Historisch 4+ etwas schwächer und mittlere beste Trefferzahl leicht niedriger; daher nicht als Standard übernommen.
 
 ## Prüf- und Entwicklungsstatus
 
