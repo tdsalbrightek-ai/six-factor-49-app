@@ -1,0 +1,31 @@
+name: SIX FACTOR 49 – Audit
+on:
+  push:
+    branches: [audit-lab]
+    paths:
+      - "audit/**"
+      - "historical-draws-1955-2026.csv"
+      - "portfolio-v17.csv"
+      - ".github/workflows/audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent integrity and backtest audit
+        run: |
+          python audit/audit_six_factor_49.py historical-draws-1955-2026.csv portfolio-v17.csv > audit-report.json
+          cat audit-report.json
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: six-factor-49-audit-report
+          path: audit-report.json
