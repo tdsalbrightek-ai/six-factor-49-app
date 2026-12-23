@@ -9,7 +9,7 @@
 - [x] Automatisierte Prüfung auf GitHub Actions erfolgreich durchlaufen
 - [ ] Browser-/Android-Laufzeittest aller Menüpunkte und Interaktionen
 - [ ] Trefferprüfung inkl. Gewinnklassenlogik anhand offizieller Regeln testen
-- [ ] Historische Regeländerungen und Superzahl-Einführung berücksichtigen
+- [x] Offizielle Regelhistorie recherchiert und als zeitabhängige Voraussetzung dokumentiert\n- [ ] Historische Regeländerungen und Superzahl-Einführung vollständig in die Gewinnklassenlogik integrieren
 - [ ] Offizielle historische Gewinnquoten je Ziehung importieren und gegenprüfen
 - [ ] PWA-Installation, Update-Verhalten, Offline-Modus und Icons auf Android testen
 - [ ] Datenschutz/Impressum/AGB rechtlich prüfen
