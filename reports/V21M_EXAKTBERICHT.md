@@ -116,3 +116,27 @@ Current exact histogram:
 - At least 3 matches: 9,651,918
 
 This is +805 compared with frozen V17. The gain over the immediately preceding best is only one combination, so it is a mathematically real but very small improvement; it should not be exaggerated as a practical advantage.
+
+
+## Iterative refinement round 3 (2026-12-23)
+
+The third refinement cycle started from seed 20270103 round 1. Four seeds were evaluated against the current exact baseline of 9,651,918. Only seed 20270103 improved it:
+- seed 20270101: 9,651,201 (−717)
+- seed 20270102: 9,651,396 (−522)
+- seed 20270103: 9,652,101 (**+183**)
+- seed 20270104: 9,651,201 (−717)
+
+The seed-20270103 round-2 candidate is now current in `portfolio-v21m-exact.csv`; the previous portfolio is preserved at `archive/portfolio-v21m-seed20270103-round2-exact.csv`.
+
+Current exact histogram:
+- 0 matches: 0
+- 1 match: 0
+- 2 matches: 4,331,715
+- 3 matches: 8,989,509
+- 4 matches: 650,160
+- 5 matches: 12,384
+- 6 matches: 48
+- Total: 13,983,816
+- At least 3 matches: 9,652,101
+
+This is +988 versus frozen V17. The iterative process is a local four-field search, not a proof of global optimality.
