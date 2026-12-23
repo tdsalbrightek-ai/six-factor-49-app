@@ -1,0 +1,59 @@
+name: SIX FACTOR 49 historical sixer structure search
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'tools/sf49_historical_sixer_search.py'
+      - 'portfolio-v21m-exact.csv'
+      - 'historical-draws-6aus49-complete-1955-2026.csv'
+      - '.github/workflows/sf49-historical-sixer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  historical-sixer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile exact audit
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+      - name: Search historical draws for a strict one-field replacement
+        run: python tools/sf49_historical_sixer_search.py | tee historical-sixer-search.txt
+      - name: Exactly enumerate and backtest every strict candidate
+        if: hashFiles('historical-sixer-candidates/*.csv') != ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline_ge3=$(./sf49_audit exact portfolio-v21m-exact.csv | sed -nE 's/.*ge3=([0-9]+).*/\1/p')
+          : > historical-sixer-exact-scores.tsv
+          for f in historical-sixer-candidates/*.csv; do
+            ./sf49_audit validate "$f" > "${f%.csv}.validate.txt"
+            ./sf49_audit exact "$f" > "${f%.csv}.exact.txt"
+            grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' "${f%.csv}.exact.txt"
+            candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' "${f%.csv}.exact.txt")
+            python tools/sf49_historical_backtest.py --v21m-portfolio "$f" --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file "${f%.csv}.backtest.json"
+            python - "$f" "${f%.csv}.backtest.json" <<'PY'
+          import json,sys
+          p=json.load(open(sys.argv[2],encoding="utf-8"))
+          six=p["v21m"]["draws_with_6"]
+          if six < 1: raise SystemExit(f"Historical sixer requirement failed for {sys.argv[1]}: {six}")
+          print(f"PASS historical sixer: {sys.argv[1]} -> {six}")
+          PY
+            echo "$f;$candidate_ge3;$((candidate_ge3-baseline_ge3))" >> historical-sixer-exact-scores.tsv
+          done
+      - name: Upload historical sixer search
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-historical-sixer-search
+          path: |
+            historical-sixer-search.txt
+            historical-sixer-search.json
+            historical-sixer-candidates/
+            historical-sixer-exact-scores.tsv
+          if-no-files-found: warn
+          retention-days: 90
