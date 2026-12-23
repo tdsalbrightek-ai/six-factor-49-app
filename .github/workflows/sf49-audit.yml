@@ -6,9 +6,12 @@ on:
     paths:
       - 'tools/**'
       - 'portfolio-v17.csv'
-      - 'experiments/V21N_candidate_seed20261223.csv'
+      - 'portfolio-v21m-exact.csv'
       - '.github/workflows/sf49-audit.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   compile-and-audit:
@@ -16,13 +19,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Compile C++ tools
+      - name: Compile C++ audit tools
         run: |
           g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
-          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_repair tools/sf49_repair.cpp
-      - name: Validate frozen V17
+      - name: Validate frozen V17 reference
         run: ./sf49_audit validate portfolio-v17.csv
-      - name: Exact enumeration of all 6/49 combinations
+      - name: Exhaustively enumerate V17 reference
         run: |
           ./sf49_audit exact portfolio-v17.csv | tee exact-v17.txt
           grep -Fx '0:0' exact-v17.txt
@@ -33,29 +35,26 @@ jobs:
           grep -Fx '5:12384' exact-v17.txt
           grep -Fx '6:48' exact-v17.txt
           grep -Fx 'total=13983816 ge3=9651113 ge4=662592 ge5=12432 six=48' exact-v17.txt
-      - name: V21-M randomized repartition screening
+      - name: Validate active V21-M portfolio
+        run: ./sf49_audit validate portfolio-v21m-exact.csv
+      - name: Exhaustively enumerate active V21-M portfolio
         run: |
-          rm -f sf49-repair-candidate.csv
-          ./sf49_repair portfolio-v17.csv 100 5000 20261224 200000 | tee repair-smoke.txt
-          grep -E 'valid_candidates=[1-9][0-9]*' repair-smoke.txt
-          test -s sf49-repair-candidate.csv
-      - name: Independently validate and exactly enumerate V21-M candidate
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-v21m.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-v21m.txt
+      - name: Require strict exact improvement over V17
+        shell: bash
         run: |
-          ./sf49_audit validate sf49-repair-candidate.csv
-          ./sf49_audit exact sf49-repair-candidate.csv | tee exact-v21m-candidate.txt
-          grep -E "^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$" exact-v21m-candidate.txt
           v17_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-v17.txt)
-          candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-v21m-candidate.txt)
-          echo "exact_v17_ge3=$v17_ge3 exact_candidate_ge3=$candidate_ge3"
-          test "$candidate_ge3" -gt "$v17_ge3"
-      - name: Preserve exact-audited V21-M candidate and reports
+          v21m_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-v21m.txt)
+          echo "V17_exact_ge3=$v17_ge3 V21M_exact_ge3=$v21m_ge3 delta=$((v21m_ge3-v17_ge3))"
+          test "$v21m_ge3" -gt "$v17_ge3"
+      - name: Archive exact active portfolio and reports
         uses: actions/upload-artifact@v4
         with:
-          name: SIX-FACTOR-49-V21M-exact-audited-${{ github.sha }}
+          name: SIX-FACTOR-49-active-V21M-${{ github.sha }}
           path: |
-            sf49-repair-candidate.csv
-            repair-smoke.txt
+            portfolio-v21m-exact.csv
             exact-v17.txt
-            exact-v21m-candidate.txt
+            exact-v21m.txt
           if-no-files-found: error
           retention-days: 90
