@@ -10,7 +10,8 @@ Installierbare Android-Web-App (PWA) für die transparente Analyse von LOTTO 6au
 - Vergleichsreferenz V17: 9.651.113 Kombinationen mit mindestens 3 Treffern.
 - V17 und frühere V21-M-Stände bleiben im Repository archiviert und nachvollziehbar.
 - Historische Datenbank: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026.
-- Die historische Quelldatei enthält sechs Hauptzahlen und eine Superzahl-Spalte; fehlende historische Werte bleiben leer.
+- Die Kernserie enthält sechs Hauptzahlen sowie 3.615 verifizierte Zusatzzahlen und 3.188 Superzahlen; fehlende historische Werte bleiben leer.
+- Zusätzlich umfasst die vollständige 6aus49-Historie 6.588 Ziehungssitzungen einschließlich der Mittwoch-A/B-Ziehungen von 1986–2000.
 
 ## Prüfregeln
 
