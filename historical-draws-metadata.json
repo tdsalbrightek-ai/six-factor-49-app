@@ -1,39 +1,105 @@
 {
   "project": "SIX FACTOR 49",
-  "dataset": "historical-draws-1955-2026.csv",
+  "datasets": {
+    "core": {
+      "file": "historical-draws-1955-2026.csv",
+      "description": "Unified main 6aus49 series: Sunday/Saturday draws and the unified Wednesday/Saturday product from 2000 onward.",
+      "date_range": {
+        "from": "1955-10-09",
+        "to": "2026-12-19"
+      },
+      "draw_count": 5074,
+      "draw_type_counts": {
+        "Sonntag": 499,
+        "Samstag": 3216,
+        "Mittwoch": 1359
+      },
+      "columns": [
+        "Datum",
+        "DrawType",
+        "Zahl_1",
+        "Zahl_2",
+        "Zahl_3",
+        "Zahl_4",
+        "Zahl_5",
+        "Zahl_6",
+        "Zusatzzahl",
+        "Superzahl"
+      ],
+      "zusatzzahl": {
+        "available_draw_count": 3615,
+        "first_available_date": "1956-06-17",
+        "last_available_date": "2013-05-01",
+        "missing_values_left_blank": true
+      },
+      "superzahl": {
+        "available_draw_count": 3188,
+        "first_available_date": "1991-12-07",
+        "last_available_date": "2026-12-19",
+        "missing_values_left_blank": true
+      }
+    },
+    "legacy_wednesday": {
+      "file": "historical-draws-wednesday-legacy-1986-2000.csv",
+      "description": "Separate Wednesday A and B draws under the 6aus49 formula before the unified product began.",
+      "date_range": {
+        "from": "1986-06-04",
+        "to": "2000-11-29"
+      },
+      "draw_count": 1514,
+      "draw_type_counts": {
+        "Mittwoch A": 757,
+        "Mittwoch B": 757
+      },
+      "zusatzzahl_available": 1514,
+      "superzahl_available": 522
+    },
+    "complete": {
+      "file": "historical-draws-6aus49-complete-1955-2026.csv",
+      "description": "Core series plus all legacy Wednesday A/B 6aus49 draw sessions; 7aus38 draws are excluded.",
+      "date_range": {
+        "from": "1955-10-09",
+        "to": "2026-12-19"
+      },
+      "draw_count": 6588,
+      "draw_type_counts": {
+        "Sonntag": 499,
+        "Samstag": 3216,
+        "Mittwoch A": 757,
+        "Mittwoch B": 757,
+        "Mittwoch": 1359
+      },
+      "zusatzzahl_available": 5129,
+      "superzahl_available": 3710
+    }
+  },
   "sources": [
+    "https://www.lotto.de/lotto-6aus49/ueber/historie",
+    "https://github.com/JohannesFriedrich/LottoNumberArchive/blob/master/lotto_api.json",
     "https://raw.githubusercontent.com/daowa89/lottery-archive/main/de/lotto_6aus49/results.csv",
     "SIX_FACTOR_49_Datenintegration_1955-2026_V11.xlsx / Bereinigte Ziehungen (cross-check of six main numbers)"
   ],
-  "date_range": {
-    "from": "1955-10-09",
-    "to": "2026-12-19"
+  "matching_and_validation": {
+    "core_rows_matched_to_secondary_archive": 4870,
+    "unique_number_set_fallbacks_for_legacy_date_offsets": 2,
+    "superzahl_values_crosschecked_with_no_mismatches": 2984,
+    "core_duplicate_dates": 0,
+    "missing_main_numbers": 0,
+    "all_main_numbers_valid_1_to_49": true,
+    "six_distinct_main_numbers_per_draw": true,
+    "zusatzzahl_valid_and_distinct_from_main_numbers": true,
+    "dates_sorted": true,
+    "complete_draw_type_date_keys_unique": true
   },
-  "draw_count": 5074,
-  "columns": [
-    "Datum",
-    "Zahl_1",
-    "Zahl_2",
-    "Zahl_3",
-    "Zahl_4",
-    "Zahl_5",
-    "Zahl_6",
-    "Superzahl"
-  ],
+  "historical_rules": {
+    "zusatzzahl_introduced": "1956-06-17",
+    "superzahl_saturday_introduced": "1991-12-07",
+    "superzahl_wednesday_introduced": "1995",
+    "wednesday_6aus49_a_b_started": "1986-06-04",
+    "unified_wednesday_saturday_product_started": "2000-12-02",
+    "seven_aus_38_excluded": true
+  },
   "separator": ";",
   "encoding": "UTF-8",
-  "superzahl": {
-    "available_draw_count": 3188,
-    "first_available_date": "1991-12-07",
-    "last_available_date": "2026-12-19",
-    "missing_values_left_blank": true
-  },
-  "validation": {
-    "duplicate_dates": 0,
-    "missing_main_numbers": 0,
-    "numbers_in_range_1_49": true,
-    "six_distinct_main_numbers_per_draw": true,
-    "dates_sorted": true
-  },
-  "caveat": "Descriptive historical data only. No predictive advantage. Superzahl is shown only when supplied by the source; missing values were not imputed."
+  "caveat": "Descriptive historical data only. Zusatzzahl and Superzahl are retained as source values but are not scored in six-main-number portfolio comparisons. Legacy Wednesday A/B sessions are included separately in the complete dataset because their draw mechanics used 6aus49, while their separate draw type and product rules are preserved."
 }
