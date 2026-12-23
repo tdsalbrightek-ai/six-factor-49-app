@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – transparente LOTTO-6aus49 Analyse- und Test-App">
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18 Testversion</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header,main{max-width:850px;margin:auto}header{padding:22px 16px 10px}h1{font-size:25px;letter-spacing:.08em;margin:0}header p{font-size:12px;color:var(--muted);margin:5px 0}
+main{padding:0 13px 70px}.notice{border:1px solid #80662f;background:#382d18;color:#ffe1a0;border-radius:12px;padding:11px;font-size:12px;line-height:1.45;margin:10px 0}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;position:sticky;top:0;padding:8px 0;background:#0a1220ed;z-index:3}
+button,input,select{font:inherit}.tab,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:10px 7px;cursor:pointer}.tab{font-size:11px}.tab.active{background:var(--green);color:#082019;font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}h2{font-size:17px;margin:0 0 10px}.muted,.small{color:var(--muted);font-size:12px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--panel2);padding:11px;border-radius:10px}.stat b{display:block;color:var(--green);font-size:21px}.stat span{font-size:10px;color:var(--muted)}
+.ballrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.ball{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e8edf5;color:#142033;font-weight:800;font-size:13px}.sz{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#33230a;font-weight:900}
+.tip{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:8px}.tip:last-child{border:0}
+.btn.primary{background:var(--green);color:#082019;border:0;font-weight:800;width:100%;margin-top:9px}.btn.secondary{width:100%;margin-top:8px}
+input,select{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}.numbtn{aspect-ratio:1;border-radius:50%;padding:0;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-weight:800}.numbtn.sel{background:var(--green);color:#082019}
+.hidden{display:none!important}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted);font-size:11px}.result{background:var(--panel2);border-radius:10px;padding:11px;margin:8px 0}.good{color:var(--green);font-weight:800}.warn{color:var(--gold)}.footer{font-size:11px;color:var(--muted);padding:14px 3px}.link{color:var(--green)}
+@media(min-width:560px){.grid{grid-template-columns:repeat(10,1fr)}}
+
+/* V18.1 – mobile-first visual redesign */
+:root{--bg:#08111f;--panel:#111e30;--panel2:#1a2b42;--line:#30445f;--green:#73e0bb;--gold:#ffd27a;--muted:#aebbd0}
+body{background:radial-gradient(ellipse at 50% -18%,#203b59 0%,#0b1728 42%,var(--bg) 78%);line-height:1.5}
+header{padding:26px 16px 15px}
+header h1{font-size:clamp(23px,5vw,32px);letter-spacing:.11em;background:linear-gradient(90deg,#f7fbff,#83e7c5);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{font-size:13px;letter-spacing:.02em;margin-top:7px}
+main{max-width:920px;padding:0 14px 90px}
+nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#45617e transparent;padding:9px 2px 12px;margin:0 -2px;background:rgba(8,17,31,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(89,119,153,.22)}
+nav .tab{flex:0 0 auto;min-width:76px;padding:10px 13px;font-size:12px;white-space:nowrap;border-radius:999px;background:#14243a}
+nav .tab.active{background:var(--green);color:#06241b;box-shadow:0 4px 16px #73e0bb35}
+.card{background:linear-gradient(145deg,rgba(23,39,60,.98),rgba(15,28,45,.98));border:1px solid rgba(112,145,181,.25);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 26px rgba(0,0,0,.13)}
+h2{font-size:17px;letter-spacing:.01em}
+.notice{border-color:#9c793a;background:linear-gradient(120deg,#392d19,#2a251d);border-radius:14px;padding:13px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{border:1px solid rgba(112,145,181,.13);background:linear-gradient(145deg,#1d3049,#17273c);padding:12px;border-radius:13px;min-width:0}
+.stat b{font-size:clamp(19px,4vw,24px)}
+.stat span{font-size:11px;line-height:1.35;display:block;margin-top:3px}
+input,select{min-height:44px;border-radius:12px;border-color:#3a506d}
+.btn,.tab,.numbtn{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.btn{min-height:44px;border-radius:12px}
+.btn.primary{box-shadow:0 5px 16px #73e0bb25}
+.btn:active,.tab:active{transform:translateY(1px)}
+.numbtn{border-radius:12px;aspect-ratio:1}
+.numbtn.sel{box-shadow:0 0 0 2px #b5f6df}
+.ball,.sz{box-shadow:0 2px 7px #0003}
+a.link{font-weight:650;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.footer{line-height:1.6}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}nav{justify-content:center}.card{padding:20px}}
+@media(max-width:380px){main{padding-left:10px;padding-right:10px}.card{padding:13px}.stats{gap:7px}.stat{padding:10px}nav .tab{min-width:70px;padding:9px 11px}}
+
+</style></head>
+<body>
+<header><h1>SIX FACTOR 49</h1><p>V18-Testzweig · erweiterte Statistik & nachvollziehbare Analysen</p></header>
+<main>
+<div class="notice"><b>TESTVERSION – keine Spielvermittlung.</b> Keine Gewinnversprechen. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Chance. Statistische Auswertungen beschreiben nur die Vergangenheit.</div>
+<nav>
+<button class="tab active" data-tab="start">Start</button><button class="tab" data-tab="tipps">V17 Tipps</button><button class="tab" data-tab="generator">Generator</button><button class="tab" data-tab="pruefen">Prüfen</button><button class="tab" data-tab="statistik">Statistik</button><button class="tab" data-tab="gewinne">Gewinne</button><button class="tab" data-tab="hilfe">Hilfe</button><button class="tab" data-tab="info">Info</button>
+</nav>
+<section id="start">
+<div class="card"><h2>Projektstatus</h2><div class="stats"><div class="stat"><b>48</b><span>V17-Tippfelder</span></div><div class="stat"><b>49</b><span>mögliche Zahlen</span></div><div class="stat"><b>5.074</b><span>historische Ziehungen in Quelldatei</span></div></div><p class="muted">V17 Alpha ist als festes Portfolio hinterlegt. Die historische Datenbank ist eingebunden: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026. Häufigkeiten, letzte Ziehungen und Datumssuche werden lokal aus der CSV berechnet.</p></div>
+<div class="card"><h2>Letzter lokaler Vergleich</h2><div id="last" class="muted">Noch kein Vergleich auf diesem Gerät gespeichert.</div></div>
+<div class="card"><h2>Prüfprinzip</h2><p class="muted">Die App vergleicht sechs Gewinnzahlen mit jedem Tippfeld. Für eine offizielle Gewinnklassen- und Auszahlungsprüfung müssen zusätzlich die für den jeweiligen Ziehungstermin geltenden Spielregeln und – falls vorhanden – die echte Superzahl aus einer offiziellen Quelle vorliegen.</p></div>
+</section>
+<section id="tipps" class="hidden"><div class="card"><div class="row"><h2>Portfolio V17 Alpha</h2><span class="pill">48 × 6</span></div><div id="alltips" class="muted">Portfolio wird geladen …</div></div></section>
+<section id="generator" class="hidden"><div class="card"><h2>Neue Zufallstipps</h2><p class="muted">Erzeugt gültige, unterschiedliche 6er-Kombinationen aus 1–49. Keine Häufigkeitsgewichtung und keine Vorhersage. Die Kombinationen sind nicht als bessere Chancen zu verstehen.</p><label for="count">Anzahl Tippfelder</label><select id="count"><option>6</option><option selected>12</option><option>24</option><option>48</option></select><button class="btn primary" id="make">Zufallstipps erzeugen</button><div id="generated"></div><button class="btn secondary" id="export" disabled>CSV exportieren</button></div></section>
+<section id="pruefen" class="hidden"><div class="card"><h2>Ziehung vergleichen</h2><p class="muted">Wähle sechs Zahlen aus. Das Datum wird gespeichert. Superzahl und Auszahlungsstufen werden in dieser Version bewusst nicht bewertet.</p><label for="drawdate">Ziehungsdatum</label><input id="drawdate" type="date"><button class="btn secondary" id="loadDrawIntoCheck">Historische Ziehung übernehmen</button><div id="grid" class="grid"></div><button class="btn primary" id="check">Mit V17 vergleichen</button><button class="btn secondary" id="reset">Zurücksetzen</button><div id="checkres"></div></div></section>
+<section id="statistik" class="hidden">
+<div class="card"><h2>Historische Datenbank 1955–2026</h2><div class="stats"><div class="stat"><b id="drawcount">–</b><span>Ziehungen</span></div><div class="stat"><b id="datefrom">–</b><span>Erste Ziehung</span></div><div class="stat"><b id="dateto">–</b><span>Letzte Ziehung</span></div><div class="stat"><b id="supercount">–</b><span>Ziehungen mit Superzahl</span></div></div><p id="historyStatus" class="muted">Historische Daten werden geladen …</p></div>
+<div class="card"><h2>V17-Rückblick auf historische Ziehungen</h2><p class="muted">Vergleich des festen 48er-Portfolios mit jeder gespeicherten Ziehung. Gezählt wird pro Ziehung nur der beste Treffer eines der 48 Tippfelder. Dies ist ein rückblickender Test, keine Prognose und keine tatsächliche Gewinnauszahlung.</p><div class="stats"><div class="stat"><b id="bt3">–</b><span>Ziehungen mit mindestens 3 Treffern</span></div><div class="stat"><b id="bt4">–</b><span>Ziehungen mit mindestens 4 Treffern</span></div><div class="stat"><b id="bt5">–</b><span>Ziehungen mit mindestens 5 Treffern</span></div><div class="stat"><b id="bt6">–</b><span>Ziehungen mit 6 Treffern</span></div><div class="stat"><b id="btavg">–</b><span>Ø beste Treffer je Ziehung</span></div></div><div id="backtestStatus" class="muted">Wird berechnet, sobald Portfolio und Ziehungsdaten geladen sind.</div></div>
+<div class="card"><h2>Analysefilter</h2><p class="muted">Die folgenden Auswertungen beziehen sich auf die ausgewählten historischen Ziehungen. Filter verändern keine Quelldaten.</p><div class="stats" style="grid-template-columns:repeat(2,1fr)"><div><label for="statYear">Zeitraum</label><select id="statYear"><option value="all">Gesamter Zeitraum</option></select></div><div><label for="statDay">Ziehungstag</label><select id="statDay"><option value="all">Alle Ziehungen</option><option value="3">Mittwoch</option><option value="6">Samstag</option><option value="0">Sonntag (historisch)</option></select></div></div><div id="filterCount" class="small">Alle geladenen Ziehungen.</div></div>
+<div class="card"><h2>Zahlenhäufigkeit</h2><p class="muted">Anzahl der Erscheinungen jeder Hauptzahl im gewählten Zeitraum. Reine Rückschau, keine Prognose.</p><div id="freq" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Häufigste Zahlenpaare</h2><p class="muted">Wie oft zwei Hauptzahlen gemeinsam in einer Ziehung vorkamen. Es werden nur die häufigsten Paare im gewählten Zeitraum gezeigt.</p><div id="pairs" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Ziehungsstruktur</h2><p class="muted">Verteilung von geraden/ungeraden Zahlen und Zahlen von 1–24 bzw. 25–49. Das sind Beschreibungen der Vergangenheit, keine Auswahlregeln.</p><div id="structure" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Eigene Kombination historisch prüfen</h2><p class="muted">Gib sechs Zahlen ein. Die App sucht, ob genau diese Kombination in der gewählten Datenbasis bereits vorgekommen ist und zeigt die Anzahl gemeinsamer Treffer mit den historischen Ziehungen.</p><label for="comboInput">Sechs Zahlen (z. B. 4, 12, 19, 27, 35, 44)</label><input id="comboInput" placeholder="4, 12, 19, 27, 35, 44"><button class="btn secondary" id="comboCheck">Kombination prüfen</button><div id="comboResult"></div></div>
+<div class="card"><h2>Letzte gespeicherte Ziehungen</h2><div id="recent" class="muted">Noch nicht geladen.</div></div>
+<div class="card"><h2>Ziehung nach Datum suchen</h2><label for="historyDate">Datum</label><input id="historyDate" type="date"><button class="btn secondary" id="findDraw">Ziehung anzeigen</button><div id="foundDraw"></div></div>
+</section>
+<section id="gewinne" class="hidden">
+<div class="card"><h2>Historische Gewinnquoten</h2><p class="muted">Hier entsteht eine unabhängige Auswertung der tatsächlich veröffentlichten LOTTO-6aus49-Gewinnquoten. Erfasst werden je Ziehung die Anzahl der Gewinner und die Quote pro Gewinner – getrennt nach Gewinnklasse und Superzahl.</p><div class="notice">Wichtig: Der Datenimport läuft schrittweise. Aktuell ist die offizielle Ziehung vom 12.12.2026 mit allen neun Gewinnklassen erfasst. Eine vollständige historische Gesamtauswertung ist das noch nicht. Die 5.074 Ziehungen mit Gewinnzahlen sind nicht automatisch 5.074 Datensätze mit offiziellen Gewinnquoten.</div><div id="prizeStatus" class="muted">Gewinnquoten-Datenbestand wird geprüft …</div></div>
+<div class="card"><h2>Gewinnklassen im Überblick</h2><div id="prizeTable" class="muted">Noch keine geprüften Quoten eingetragen.</div><p class="small">Die Klassen werden getrennt geführt: 6+SZ, 6, 5+SZ, 5, 4+SZ, 4, 3+SZ, 3 und 2+SZ. Historische Regeländerungen werden bei der späteren Auswertung berücksichtigt.</p></div>
+<div class="card"><h2>Offizielle historische Quellen</h2><p><a class="link" href="https://www.lotto-rlp.de/lotto6aus49/quoten?gbn=6" target="_blank" rel="noopener">LOTTO Rheinland-Pfalz – Quotenarchiv</a></p><p class="muted">Der Anbieter beschreibt sein Quotenarchiv als rückwirkend bis 1955 durchsuchbar. Die bereits importierte Stichprobe vom 12.12.2026 wurde gegen die offizielle Seite abgeglichen. Der Import weiterer Ziehungen erfolgt schrittweise.</p><p><a class="link" href="https://www.westlotto.de/service/downloads/downloads.html" target="_blank" rel="noopener">WestLotto – offizielle Download-Archive</a></p><p class="muted">WestLotto stellt historische Gewinnzahlen als Download bereit. Gewinnzahlen allein ersetzen jedoch keine Gewinnquoten.</p></div>
+</section>
+<section id="hilfe" class="hidden">
+<div class="card"><h2>Willkommen bei SIX FACTOR 49</h2><p class="muted">Diese Anleitung erklärt Schritt für Schritt, was die einzelnen Bereiche machen. Du kannst nichts kaputtmachen: Generator und Vergleiche verändern nicht das feste V17-Portfolio.</p></div>
+<div class="card"><h2>1. Start – Überblick</h2><p>Hier siehst du den Projektstand, die Anzahl der V17-Tippfelder und den letzten Vergleich, den du auf diesem Gerät durchgeführt hast.</p><p class="small">Der letzte Vergleich wird nur lokal auf deinem Gerät gespeichert.</p></div>
+<div class="card"><h2>2. V17 Tipps – unsere 48 festen Felder</h2><p>Hier findest du alle 48 Tippfelder unseres V17-Alpha-Portfolios. Jedes Feld enthält sechs Zahlen zwischen 1 und 49.</p><p class="small">Diese Felder sind fest hinterlegt. Der Zufallsgenerator ändert sie nicht.</p></div>
+<div class="card"><h2>3. Generator – neue Zufallstipps</h2><p>Wähle die gewünschte Anzahl aus und tippe auf „Zufallstipps erzeugen“. Die App erstellt neue, unterschiedliche 6er-Kombinationen.</p><p>Mit „CSV exportieren“ kannst du die erzeugten Tipps als Datei speichern.</p><p class="small">Zufallstipps sind keine Prognose und haben keine höhere Gewinnchance als andere gültige Kombinationen.</p></div>
+<div class="card"><h2>4. Prüfen – Zahlen vergleichen</h2><p>Wähle ein Ziehungsdatum und tippe die sechs gezogenen Hauptzahlen an. Danach „Mit V17 vergleichen“ drücken.</p><p>Die App vergleicht deine sechs Zahlen mit allen 48 festen V17-Feldern und zeigt die Treffer je Feld sowie den besten Treffer.</p><p class="small">In der aktuellen Testversion ist dies ein Vergleich der Hauptzahlen. Eine offizielle Gewinnprüfung einschließlich Superzahl, Spielregeln und Auszahlung ist damit nicht verbunden.</p></div>
+<div class="card"><h2>5. Statistik – historische Ziehungen</h2><p>Hier kannst du die Zahlenhäufigkeit in der gespeicherten Datenbank ansehen, die letzten Ziehungen prüfen und nach einem konkreten Datum suchen.</p><p>Der V17-Rückblick zeigt außerdem, wie oft das beste der 48 Tippfelder bei den gespeicherten Ziehungen mindestens drei, vier, fünf oder sechs Zahlen getroffen hätte.</p><p class="small">Das ist eine rückblickende Auswertung. Häufigkeiten und frühere Treffer sagen nicht voraus, welche Zahlen als Nächstes gezogen werden.</p></div>
+<div class="card"><h2>6. Gewinne – offizielle Gewinnquoten</h2><p>Dieser Bereich sammelt veröffentlichte Gewinnerzahlen und Quoten je Gewinnklasse und Ziehung. Die Daten sollen unabhängig von unseren V17-Tipps ausgewertet werden.</p><p class="small">Der Datenbestand ist noch nicht vollständig. Prüfe deshalb immer den angezeigten Datenstand. Fehlende historische Werte werden nicht geschätzt.</p></div>
+<div class="card"><h2>Neue Funktionen in V18 – erweiterte Statistik</h2><p>Im Statistikbereich kannst du jetzt nach Jahr und Ziehungstag filtern. Die Zahlenhäufigkeit wird für diese Auswahl neu berechnet. Zusätzlich zeigt die App die 15 häufigsten Zahlenpaare und die Verteilung gerade/ungerade sowie 1–24/25–49.</p><p>Unter „Eigene Kombination historisch prüfen“ kannst du sechs Zahlen eingeben. Die App prüft exakte frühere Vorkommen und zählt, wie oft die Kombination 0 bis 6 Zahlen mit den historischen Ziehungen gemeinsam hatte.</p><p>Im Bereich „Prüfen“ kannst du ein historisches Ziehungsdatum auswählen und die sechs Hauptzahlen direkt übernehmen. Danach lässt sich die Ziehung mit dem V17-Portfolio vergleichen.</p><p class="small">Alle Werte sind rückblickende Beschreibungen. Häufigkeiten, Paare und Trefferverteilungen sind keine Vorhersage.</p></div>
+<div class="card"><h2>7. Info – Quellen und Rechtliches</h2><p>Hier stehen der Datenstand, die Projektdateien und der AGB-Entwurf. Die AGB sind noch nicht rechtlich freigegeben.</p></div>
+<div class="card"><h2>Was bedeuten die wichtigsten Begriffe?</h2><p><b>Tippfeld:</b> Eine Kombination aus sechs Zahlen.</p><p><b>Treffer / Richtige:</b> Wie viele Zahlen deines Tippfeldes mit den gezogenen Hauptzahlen übereinstimmen.</p><p><b>Gewinnklasse:</b> Eine offizielle Kategorie des LOTTO-Spiels, die auch von der Superzahl abhängen kann.</p><p><b>Quote:</b> Der veröffentlichte Betrag pro Gewinner in einer Gewinnklasse.</p><p><b>Rückblick / Backtest:</b> Eine Prüfung mit bereits vergangenen Ziehungen, keine Vorhersage.</p></div>
+<div class="card"><h2>Wichtig zu wissen</h2><p class="muted">SIX FACTOR 49 ist eine Analyse- und Test-App. Sie nimmt keine Einsätze an, vermittelt keine Spielverträge und garantiert keine Gewinne. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Wahrscheinlichkeit.</p></div>
+</section>
+<section id="info" class="hidden">
+<div class="card"><h2>Datenstand & Quellen</h2><p class="muted">Das V17-Portfolio stammt aus der korrigierten Projektdatei und umfasst 48 Felder. Die historische Quelldatei enthält 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026 mit sechs Hauptzahlen und einer Superzahl-Spalte. Die Superzahl wird nur dort angezeigt und ausgewertet, wo die Quelldatei einen Wert enthält; fehlende historische Werte bleiben leer.</p><p class="muted">Portfolio-Datei: <a class="link" href="portfolio-v17.csv">portfolio-v17.csv</a></p></div>
+<div class="card"><h2>Rechtliches</h2><p class="muted">Diese Testfassung nimmt keine Einsätze an, vermittelt keine Spielverträge und organisiert keine Auszahlung oder Gewinnbeteiligung.</p><p><a class="link" href="AGB-ENTWURF.md">AGB-Entwurf (Prüffassung)</a></p><p><a class="link" href="RELEASE-CHECKLIST.md">Release-Checkliste</a></p><p class="muted">Der AGB-Text ist ein unverbindlicher Entwurf und nicht zur ungeprüften Veröffentlichung bestimmt. Impressum und Datenschutzerklärung müssen mit den tatsächlichen Betreiber- und Hostingangaben ergänzt werden.</p></div>
+</section>
+<div class="footer">Lokale Testfunktionen · keine Konten · keine Zahlungen · keine automatische offizielle Ziehungsübernahme. Bitte Ergebnisse immer anhand offizieller LOTTO-Quellen prüfen.</div>
+</main>
+<script>
+let T=[],chosen=[],generated=[],history=[],prizes=[];
+const $=s=>document.querySelector(s);
+const balls=a=>a.map(n=>'<span class="ball">'+n+'</span>').join('');
+async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
+ 
+async function loadHistory(){
+ try{
+  const res=await fetch('./historical-draws-1955-2026.csv',{cache:'no-store'});if(!res.ok)throw Error('CSV konnte nicht geladen werden');
+  const lines=(await res.text()).trim().split(/\r?\n/);const parsed=lines.slice(1).map(line=>line.split(';'));
+  history=parsed.map(row=>({date:row[0],numbers:row.slice(1,7).map(Number),superzahl:row[7]===''?null:Number(row[7])}));
+  const valid=history.length===5074&&history.every(d=>d.numbers.length===6&&new Set(d.numbers).size===6&&d.numbers.every(n=>n>=1&&n<=49));
+  if(!valid)throw Error('Datenprüfung fehlgeschlagen: Anzahl oder Zahlenformat stimmt nicht');
+  $('#drawcount').textContent=history.length.toLocaleString('de-DE');$('#datefrom').textContent=history[0].date;$('#dateto').textContent=history[history.length-1].date;$('#supercount').textContent=history.filter(d=>d.superzahl!==null&&!Number.isNaN(d.superzahl)).length.toLocaleString('de-DE');
+  $('#historyStatus').innerHTML='<span class="good">Datenprüfung bestanden:</span> 5.074 Ziehungen, keine fehlenden Hauptzahlen, keine ungültigen Zahlen oder doppelten Ziehungsdaten laut Quelldatenprüfung. Superzahl wird nur bei Datensätzen angezeigt, in denen die Quelldatei einen Wert enthält.';
+  const freq=Array(50).fill(0);history.forEach(d=>d.numbers.forEach(n=>freq[n]++));
+  const max=Math.max(...freq.slice(1));
+  $('#freq').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<div style="display:grid;grid-template-columns:28px 1fr 48px;gap:8px;align-items:center;margin:5px 0"><b>'+n+'</b><div style="height:9px;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="height:9px;width:'+(freq[n]/max*100)+'%;background:var(--green)"></div></div><span class="small">'+freq[n]+'</span></div>').join('');
+  calculateBacktest();populateStatFilters();renderAdvancedStats();$('#recent').innerHTML=history.slice(-10).reverse().map(d=>'<div class="tip"><span class="small">'+d.date+'</span><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">'+d.superzahl+'</span>':'')+'</div></div>').join('');
+ }catch(e){$('#historyStatus').textContent='Fehler beim Laden: '+e.message;}
+}
+async function loadPrizes(){
+ try{
+  const r=await fetch('./historical-prizes.csv',{cache:'no-store'});
+  if(!r.ok)throw Error('Gewinnquoten-Datei nicht verfügbar');
+  const lines=(await r.text()).trim().split(/\r?\n/);
+  prizes=lines.slice(1).filter(x=>x.trim()).map(line=>line.split(';'));
+  $('#prizeStatus').textContent=prizes.length+' geprüfte Gewinnklassen-Datensätze geladen.';
+  if(!prizes.length){$('#prizeTable').innerHTML='<p class="muted">Noch keine verifizierten historischen Gewinnquoten hinterlegt.</p>';return;}
+  const labels={'1':'6 Richtige + Superzahl','2':'6 Richtige','3':'5 Richtige + Superzahl','4':'5 Richtige','5':'4 Richtige + Superzahl','6':'4 Richtige','7':'3 Richtige + Superzahl','8':'3 Richtige','9':'2 Richtige + Superzahl'};
+  const agg={};prizes.forEach(row=>{const c=row[1];if(!agg[c])agg[c]={draws:0,winners:0,sum:0};agg[c].draws++;agg[c].winners+=Number(row[2]||0);agg[c].sum+=Number(row[3]||0)*Number(row[2]||0);});
+  $('#prizeTable').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Klasse</th><th align="right">Ziehungen</th><th align="right">Gewinner</th><th align="right">Ausschüttung*</th></tr>'+Object.keys(labels).map(c=>'<tr><td>'+labels[c]+'</td><td align="right">'+(agg[c]?.draws||0)+'</td><td align="right">'+(agg[c]?.winners||0).toLocaleString('de-DE')+'</td><td align="right">'+(agg[c]?.sum||0).toLocaleString('de-DE',{style:'currency',currency:'EUR'})+'</td></tr>').join('')+'</table><p class="small">* Rechnerische Summe aus Gewinnerzahl × Quote je Gewinner; nur soweit die Quelle Werte enthält.</p>';
+ }catch(e){$('#prizeStatus').textContent='Gewinnquoten konnten nicht geladen werden: '+e.message;}
+}
+function calculateBacktest(){
+ if(!history.length||T.length!==48)return;
+ const counts=Array(7).fill(0);let total=0;
+ for(const d of history){let best=0;for(const t of T){let hits=0;for(const n of t.numbers)if(d.numbers.includes(n))hits++;if(hits>best)best=hits;}counts[best]++;total+=best;}
+ const fmt=n=>n.toLocaleString('de-DE');
+ $('#bt3').textContent=fmt(counts.slice(3).reduce((a,b)=>a+b,0));
+ $('#bt4').textContent=fmt(counts.slice(4).reduce((a,b)=>a+b,0));
+ $('#bt5').textContent=fmt(counts.slice(5).reduce((a,b)=>a+b,0));
+ $('#bt6').textContent=fmt(counts[6]);
+ $('#btavg').textContent=(total/history.length).toLocaleString('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3});
+ $('#backtestStatus').textContent='Ausgewertet: '+fmt(history.length)+' Ziehungen und 48 Tippfelder je Ziehung. Trefferverteilung (bester Tipp): 0='+fmt(counts[0])+', 1='+fmt(counts[1])+', 2='+fmt(counts[2])+', 3='+fmt(counts[3])+', 4='+fmt(counts[4])+', 5='+fmt(counts[5])+', 6='+fmt(counts[6])+'.';
+}
+function filteredHistory(){
+ const year=$('#statYear')?.value||'all',day=$('#statDay')?.value||'all';
+ return history.filter(d=>{
+  if(year!=='all'&&d.date.slice(0,4)!==year)return false;
+  if(day!=='all'&&String(new Date(d.date+'T00:00:00Z').getUTCDay())!==day)return false;
+  return true;
+ });
+}
+function populateStatFilters(){
+ const sel=$('#statYear');if(!sel)return;
+ const years=[...new Set(history.map(d=>d.date.slice(0,4)))].sort();
+ sel.innerHTML='<option value="all">Gesamter Zeitraum</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+ $('#statYear').onchange=renderAdvancedStats;$('#statDay').onchange=renderAdvancedStats;
+}
+function renderAdvancedStats(){
+ if(!history.length)return;
+ const data=filteredHistory();$('#filterCount').textContent=data.length.toLocaleString('de-DE')+' von '+history.length.toLocaleString('de-DE')+' Ziehungen im Filter.';
+ if(!data.length){['freq','pairs','structure'].forEach(id=>$('#'+id).textContent='Keine Ziehungen für diese Filterauswahl.');return;}
+ const freq=Array(50).fill(0);data.forEach(d=>d.numbers.forEach(n=>freq[n]++));
+ const max=Math.max(...freq.slice(1));
+ $('#freq').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<div style="display:grid;grid-template-columns:28px 1fr 52px;gap:8px;align-items:center;margin:5px 0"><b>'+n+'</b><div style="height:9px;background:var(--panel2);border-radius:8px;overflow:hidden"><div style="height:9px;width:'+(freq[n]/max*100)+'%;background:var(--green)"></div></div><span class="small">'+freq[n]+'</span></div>').join('');
+ const pairs={};data.forEach(d=>{const a=[...d.numbers].sort((x,y)=>x-y);for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const k=a[i]+' + '+a[j];pairs[k]=(pairs[k]||0)+1;}});
+ const top=Object.entries(pairs).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'de')).slice(0,15);
+ $('#pairs').innerHTML=top.map(([p,n],i)=>'<div class="tip"><span><b>'+(i+1)+'.</b> '+p+'</span><b>'+n.toLocaleString('de-DE')+'×</b></div>').join('');
+ let even=0,odd=0,low=0,high=0;
+ data.forEach(d=>d.numbers.forEach(n=>{if(n%2===0)even++;else odd++;if(n<=24)low++;else high++;}));
+ const total=data.length*6;
+ const metric=(label,n)=>'<div class="tip"><span>'+label+'</span><b>'+n.toLocaleString('de-DE')+' ('+(n/total*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %)</b></div>';
+ $('#structure').innerHTML=metric('Gerade Zahlen',even)+metric('Ungerade Zahlen',odd)+metric('Zahlen 1–24',low)+metric('Zahlen 25–49',high);
+}
+function checkHistoricalCombination(){
+ const nums=($('#comboInput').value.match(/\d+/g)||[]).map(Number);
+ if(nums.length!==6||new Set(nums).size!==6||nums.some(n=>n<1||n>49)){
+  $('#comboResult').innerHTML='<p class="warn">Bitte genau sechs unterschiedliche Zahlen von 1 bis 49 eingeben.</p>';return;
+ }
+ const sorted=[...nums].sort((a,b)=>a-b),data=filteredHistory();
+ const exact=data.filter(d=>d.numbers.every(n=>sorted.includes(n)));
+ const dist=Array(7).fill(0);
+ data.forEach(d=>{const hits=d.numbers.filter(n=>sorted.includes(n)).length;dist[hits]++;});
+ $('#comboResult').innerHTML='<div class="result"><b>'+sorted.join(' · ')+'</b><p>Exakt gleiche Kombination: <b>'+exact.length+'×</b></p><p>Historisch gemeinsame Treffer:</p>'+dist.map((n,i)=>'<div class="tip"><span>'+i+' Richtige</span><b>'+n.toLocaleString('de-DE')+'</b></div>').join('')+'<p class="small">Die Häufigkeit vergangener Treffer verändert nicht die Wahrscheinlichkeit einer zukünftigen Ziehung.</p></div>';
+}
+function loadDrawIntoCheck(){
+ const d=history.find(x=>x.date===$('#drawdate').value);
+ if(!d){$('#checkres').innerHTML='<p class="warn">Für dieses Datum ist keine historische Ziehung vorhanden.</p>';return;}
+ chosen=[...d.numbers].sort((a,b)=>a-b);renderGrid();
+ $('#checkres').innerHTML='<div class="result">Historische Hauptzahlen vom '+d.date+' übernommen. Klicke jetzt auf „Mit V17 vergleichen“.</div>';
+}
+function findHistoricalDraw(){const date=$('#historyDate').value;const d=history.find(x=>x.date===date);$('#foundDraw').innerHTML=d?'<div class="result"><b>'+d.date+'</b><div class="ballrow">'+balls(d.numbers)+(d.superzahl!==null&&!Number.isNaN(d.superzahl)?'<span class="sz">SZ '+d.superzahl+'</span>':'<span class="small">Keine Superzahl in Quelldaten</span>')+'</div></div>':'<p class="muted">Für dieses Datum ist in der Datenbank keine Ziehung enthalten.</p>';}
+
+function renderTips(){$('#alltips').innerHTML=T.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+String(t.tip).padStart(2,'0')+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div><span class="pill">V17</span></div>').join('');}
+function renderGrid(){$('#grid').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>'<button class="numbtn '+(chosen.includes(n)?'sel':'')+'" data-n="'+n+'">'+n+'</button>').join('');document.querySelectorAll('.numbtn').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(chosen.includes(n))chosen=chosen.filter(x=>x!==n);else if(chosen.length<6)chosen.push(n);chosen.sort((a,b)=>a-b);renderGrid();});}
+function saveLast(v){localStorage.setItem('sf49_last',JSON.stringify(v));showLast();}
+function showLast(){const x=localStorage.getItem('sf49_last');$('#last').textContent=x?(()=>{const d=JSON.parse(x);return d.date+' · '+d.numbers.join(', ')+' · bester Tipp: '+d.best+' Richtige';})():'Noch kein Vergleich auf diesem Gerät gespeichert.';}
+function make(){const count=+$('#count').value;const seen=new Set();generated=[];while(generated.length<count){const a=Array.from({length:49},(_,i)=>i+1);for(let i=0;i<6;i++){const j=i+Math.floor(Math.random()*(49-i));[a[i],a[j]]=[a[j],a[i]];}const nums=a.slice(0,6).sort((x,y)=>x-y);const k=nums.join('-');if(!seen.has(k)){seen.add(k);generated.push({tip:generated.length+1,numbers:nums});}}
+$('#generated').innerHTML='<div class="result"><b>'+generated.length+' gültige Zufallstipps erstellt.</b><p class="muted">Alle Kombinationen sind gleich wahrscheinlich.</p></div>'+generated.map(t=>'<div class="tip"><div><div class="small">Neuer Tipp '+t.tip+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div></div>').join('');$('#export').disabled=false;}
+function exportCSV(){const rows=['Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6',...generated.map(t=>[t.tip,...t.numbers].join(';'))];const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SIX_FACTOR_49_Zufallstipps.csv';a.click();URL.revokeObjectURL(a.href);}
+function check(){if(T.length!==48){$('#checkres').innerHTML='<p class="warn">Portfolio noch nicht geladen.</p>';return;}if(chosen.length!==6){$('#checkres').innerHTML='<p class="warn">Bitte genau sechs Zahlen auswählen.</p>';return;}const r=T.map(t=>({...t,hits:t.numbers.filter(x=>chosen.includes(x)).length})).sort((a,b)=>b.hits-a.hits||a.tip-b.tip);const date=$('#drawdate').value||new Date().toISOString().slice(0,10);saveLast({date,numbers:[...chosen],best:r[0].hits});$('#checkres').innerHTML='<div class="result"><b>Vergleich abgeschlossen</b><br><span class="good">Bester Treffer: '+r[0].hits+' Richtige</span></div>'+r.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+t.tip+'</div><div class="ballrow">'+t.numbers.map(x=>'<span class="ball" style="'+(chosen.includes(x)?'background:var(--green)':'')+'">'+x+'</span>').join('')+'</div></div><b>'+t.hits+' Richtige</b></div>').join('');}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['start','tipps','generator','pruefen','statistik','gewinne','hilfe','info'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('#findDraw').onclick=findHistoricalDraw;$('#comboCheck').onclick=checkHistoricalCombination;$('#loadDrawIntoCheck').onclick=loadDrawIntoCheck;$('#make').onclick=make;$('#export').onclick=exportCSV;$('#check').onclick=check;$('#reset').onclick=()=>{chosen=[];renderGrid();$('#checkres').innerHTML='';};renderGrid();showLast();loadPortfolio();loadHistory();loadPrizes();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
