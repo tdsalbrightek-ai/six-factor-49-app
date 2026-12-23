@@ -1,0 +1,34 @@
+name: SIX FACTOR 49 paired statistical validation
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'tools/sf49_statistical_validation.py'
+      - 'portfolio-v17.csv'
+      - 'portfolio-v21m-exact.csv'
+      - 'historical-draws-1955-2026.csv'
+      - 'historical-draws-6aus49-complete-1955-2026.csv'
+      - '.github/workflows/sf49-statistical-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paired-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run exact paired tests and BH correction
+        run: python tools/sf49_statistical_validation.py --out paired-statistical-validation.json | tee paired-statistical-validation.txt
+      - name: Upload statistical validation
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-paired-statistical-validation
+          path: |
+            paired-statistical-validation.json
+            paired-statistical-validation.txt
+          if-no-files-found: error
+          retention-days: 90
