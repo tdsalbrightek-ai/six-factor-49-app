@@ -131,6 +131,9 @@ int main(int argc,char**argv){
   manifest<<"\t"<<name.str()<<"\n";
  }
  cout<<"unique_historical_draws="<<seen.size()<<" candidate_draws="<<historical.size()<<" restarts_per_draw="<<restarts<<" sample="<<ns<<" node_limit="<<nodeLimit<<" attempts="<<attempts<<" solutions="<<solutions<<" valid_candidates="<<validCount<<" top_candidates="<<top.size()<<" total_nodes="<<totalNodes<<"\n";
+ cout<<"owner_size_distribution";for(auto [k,v]:ownerDist)cout<<" "<<k<<":"<<v;cout<<"\n";
+ cout<<"owner4_present_distribution";for(auto [k,v]:presentDist)cout<<" "<<k<<":"<<v;cout<<"\n";
+ cout<<"owner4_best_hit_distribution";for(auto [k,v]:bestHitDist)cout<<" "<<k<<":"<<v;cout<<"\n";
  cout<<"Each saved candidate contains one historical six-number draw as a field and preserves 48 fields, 720 distinct pairs and 5-6 number balance.\n";
  return 0;
 }
