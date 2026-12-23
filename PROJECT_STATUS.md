@@ -57,6 +57,7 @@ Datei: [portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-
 - Historische Backtests laufen getrennt auf Kern- und Vollserie.
 - Eine separate Sechser-Suche mit strenger Paar-Eindeutigkeit fand keine passende Ein-Feld- oder K4–K6-Reparatur; deshalb wurde die transparente, paarrelaxierte historische Sondervariante erzeugt.
 - Der nächste Top-K-Suchlauf (Seeds 20270320–20270323) läuft gegen den aktiven Standard.
+- Gepaarte exakte Sign-/McNemar-Tests gegen V17 mit Benjamini-Hochberg-Korrektur sind abgeschlossen: alle q-Werte = 1,00; keine historischen Unterschiede sind statistisch signifikant.
 - Die wöchentliche Prüfung neu veröffentlichter offizieller Ziehungen ist aktiv.
 
 ## Wichtige Einordnung
