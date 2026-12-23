@@ -487,3 +487,26 @@ Der kleine exakte Vorteil geht mit einem historischen Tausch einher:
 | Sechser | 0 | 0 |
 
 In der Kernserie erreicht der K6-Kandidat 3.489 Ziehungen mit 3+ Treffern, 231 mit 4+ und 5 mit 5+; der aktive Standard erreicht 3.501, 229 und 6. Der K6-Kandidat ist somit bei 4+ historisch leicht besser, aber bei 3+ und 5+ schlechter. Da der exakte Vorsprung nur 42 von 13.983.816 Kombinationen beträgt, bleibt der historisch ausgewogenere Kandidat 9.653.975 der aktive Standard. Der K6-Kandidat bleibt als exakte Alternative archiviert.
+
+
+
+## Top-K-Paarprüfung – 9.654.093-Alternative
+
+Eine weitere Vier-Felder-Top-K-Runde ab dem aktiven Standard 9.653.975 fand zwei verschiedene Portfolios mit demselben exakten Wert von 9.654.093 (+118). Beide sind strukturell gültig und behalten 720 verschiedene Paare sowie die 5–6-Balance. Sie liegen unter:
+- candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv
+- candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv
+
+Beide Kandidaten haben identische historische Kennzahlen:
+
+| Datensatz / Kennzahl | Aktiver Standard | 9.654.093-Alternativen |
+|---|---:|---:|
+| Kernserie: mindestens 3 | 3.501 | 3.494 |
+| Kernserie: mindestens 4 | 229 | 230 |
+| Kernserie: mindestens 5 | 6 | 6 |
+| Vollserie: mindestens 3 | 4.522 | 4.512 |
+| Vollserie: mindestens 4 | 302 | 301 |
+| Vollserie: mindestens 5 | 9 | 10 |
+| Vollserie: Sechser | 0 | 0 |
+| Mittlere beste Trefferzahl, Vollserie | 2,733607 | 2,732089 |
+
+Die Alternativen haben in der Vollserie einen historischen 5+-Treffer mehr, aber zehn 3+-Sitzungen und eine 4+-Sitzung weniger; die mittlere beste Trefferzahl ist geringfügig niedriger. Sie sind deshalb als 5+-gewichtete Alternativen archiviert, nicht als Standard übernommen. Der aktive Standard bleibt die ausgewogenere Variante mit 9.653.975 exakter 3+-Abdeckung und den besseren historischen 3+/4+-Werten.
