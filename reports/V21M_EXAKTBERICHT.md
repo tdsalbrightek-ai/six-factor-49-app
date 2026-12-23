@@ -10,15 +10,15 @@ Universe: all 13,983,816 distinct six-number combinations from 1–49.
 |---|---:|---:|
 | 0 matches | 0 | 0 |
 | 1 match | 0 | 0 |
-| 2 matches | 4,332,703 | 4,330,508 |
-| 3 matches | 8,988,521 | 8,990,716 |
+| 2 matches | 4,332,703 | 4,330,210 |
+| 3 matches | 8,988,521 | 8,991,014 |
 | 4 matches | 650,160 | 650,160 |
 | 5 matches | 12,384 | 12,384 |
 | 6 matches | 48 | 48 |
 | Total | 13,983,816 | 13,983,816 |
-| At least 3 | 9,651,113 | 9,653,308 |
+| At least 3 | 9,651,113 | 9,653,606 |
 
-V21-M exact difference for at least 3 matches: +2,195 combinations versus V17.
+V21-M exact difference for at least 3 matches: +2,493 combinations versus V17.
 
 ## Structural checks
 
@@ -236,3 +236,25 @@ Ein zusätzlicher Backtracking-Sucher teilt sechs ausgewählte Felder mit 36 Zah
 - Seed 20270304: 9.653.063 (−245)
 
 Keiner dieser K6-Kandidaten verbessert den aktuellen Beststand von 9.653.308. Deshalb wurde kein K6-Kandidat übernommen. Der Sucher bleibt als reproduzierbarer Versuch im Repository.
+
+
+## Fünf-Felder-Verfeinerung Runde 6
+
+Ausgangswert: 9.653.308; je Seed 300 Restarts, 40.000 Screening-Ziehungen, maximal 1.500.000 Suchknoten pro Restart.
+- Seed 20270211: 9.652.646 (−662)
+- Seed 20270212: 9.653.606 (**+298**)
+
+Seed 20270212 wurde nach vollständiger Enumeration übernommen. Der vorherige Stand mit 9.653.308 ist unter `archive/portfolio-v21m-fourfield-seed20270221-round5-exact.csv` archiviert.
+
+Aktueller exakter Histogrammstand:
+- 0 Treffer: 0
+- 1 Treffer: 0
+- 2 Treffer: 4.330.210
+- 3 Treffer: 8.991.014
+- 4 Treffer: 650.160
+- 5 Treffer: 12.384
+- 6 Treffer: 48
+- Gesamt: 13.983.816
+- Mindestens 3 Treffer: 9.653.606
+
+Das entspricht +2.493 gegenüber V17.
