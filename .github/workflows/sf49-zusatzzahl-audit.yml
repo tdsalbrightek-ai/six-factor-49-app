@@ -226,7 +226,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p archive
-          cp historical-draws-6aus49-complete-1955-2026.csv archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv
+          if [ ! -f archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv ]; then
+            cp historical-draws-6aus49-complete-1955-2026.csv archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv
+          fi
           cp historical-draws-6aus49-complete-enriched.csv historical-draws-6aus49-complete-1955-2026.csv
           python - <<'PY'
           import csv, json
