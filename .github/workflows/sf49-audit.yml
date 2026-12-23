@@ -44,3 +44,14 @@ jobs:
           ./sf49_audit validate sf49-repair-candidate.csv
           ./sf49_audit exact sf49-repair-candidate.csv | tee exact-v21m-candidate.txt
           grep -E "^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$" exact-v21m-candidate.txt
+      - name: Preserve exact-audited V21-M candidate and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-V21M-exact-audited-${{ github.sha }}
+          path: |
+            sf49-repair-candidate.csv
+            repair-smoke.txt
+            exact-v17.txt
+            exact-v21m-candidate.txt
+          if-no-files-found: error
+          retention-days: 90
