@@ -33,4 +33,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: six-factor-49-audit-report
-          path: |\n            audit-report.json\n            monte-carlo-10000.json
+          path: |
+            audit-report.json
+            monte-carlo-10000.json
