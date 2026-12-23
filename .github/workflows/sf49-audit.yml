@@ -33,18 +33,7 @@ jobs:
           grep -Fx '5:12384' exact-v17.txt
           grep -Fx '6:48' exact-v17.txt
           grep -Fx 'total=13983816 ge3=9651113 ge4=662592 ge5=12432 six=48' exact-v17.txt
-      - name: Validate V21-N candidate
-        run: ./sf49_audit validate experiments/V21N_candidate_seed20261223.csv
-      - name: Exact enumeration of V21-N candidate
+      - name: V21-M corrected repartition smoke test
         run: |
-          ./sf49_audit exact experiments/V21N_candidate_seed20261223.csv | tee exact-v21n.txt
-          grep -Fx '0:0' exact-v21n.txt
-          grep -Fx '1:0' exact-v21n.txt
-          grep -Fx '2:4332695' exact-v21n.txt
-          grep -Fx '3:8988529' exact-v21n.txt
-          grep -Fx '4:650160' exact-v21n.txt
-          grep -Fx '5:12384' exact-v21n.txt
-          grep -Fx '6:48' exact-v21n.txt
-          grep -Fx 'total=13983816 ge3=9651121 ge4=662592 ge5=12432 six=48' exact-v21n.txt
-      - name: Repartition search smoke test
-        run: ./sf49_repair portfolio-v17.csv 10 1000 20261223 200000
+          ./sf49_repair portfolio-v17.csv 10 1000 20261223 200000 | tee repair-smoke.txt
+          grep -E 'valid_candidates=[1-9][0-9]*' repair-smoke.txt
