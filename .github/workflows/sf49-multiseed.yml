@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [20270219, 20270220, 20270221, 20270222]
+        seed: [20270223, 20270224, 20270225, 20270226]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-baseline.txt
       - name: Search four-field refinements
         run: |
-          ./sf49_repair portfolio-v21m-exact.csv 400 30000 ${{ matrix.seed }} 500000 | tee repair-refinement.txt
+          ./sf49_repair portfolio-v21m-exact.csv 500 40000 ${{ matrix.seed }} 500000 | tee repair-refinement.txt
           grep -E 'valid_candidates=[1-9][0-9]*' repair-refinement.txt
           test -s sf49-repair-candidate.csv
       - name: Validate and exactly enumerate candidate
