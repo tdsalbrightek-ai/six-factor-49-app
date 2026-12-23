@@ -258,3 +258,19 @@ Aktueller exakter Histogrammstand:
 - Mindestens 3 Treffer: 9.653.606
 
 Das entspricht +2.493 gegenüber V17.
+
+
+## Erweiterte historische Datenintegration: Zusatzzahl und Mittwoch A/B
+
+Die offizielle LOTTO-Historie bestätigt: Die Zusatzzahl wurde am 17.06.1956 eingeführt; die Mittwoch-6aus49-Veranstaltung mit Ziehung A und B begann am 04.06.1986; beide Mittwochziehungen wurden mit dem einheitlichen Produkt am 02.12.2000 zusammengeführt. LOTTO 7aus38 aus der Zeit davor wurde bewusst ausgeschlossen. Quelle: https://www.lotto.de/lotto-6aus49/ueber/historie
+
+Die Datenbestände sind jetzt getrennt:
+- Kernserie: 5.074 Ziehungen, 09.10.1955 bis 19.12.2026.
+- Legacy Mittwoch A/B: 1.514 zusätzliche 6aus49-Ziehungssitzungen, 04.06.1986 bis 29.11.2000.
+- Vollständige 6aus49-Sitzungsreihe: 6.588 Datensätze.
+
+Die Zusatzzahl ist im Kernbestand in 3.615 Datensätzen vorhanden (17.06.1956 bis 01.05.2013); im vollständigen Bestand in 5.129 Datensätzen. Die Superzahl ist im Kernbestand 3.188-mal und im vollständigen Bestand 3.710-mal vorhanden. Nicht vorhandene Werte bleiben leer. Die zusätzlichen Mittwoch-A/B-Ziehungen sind als eigene Ziehungstypen gekennzeichnet und nicht stillschweigend in die Kernserie eingemischt.
+
+Als ergänzende historische Quelle wurde `LottoNumberArchive/lotto_api.json` verwendet. 4.870 Datensätze des Kernbestands konnten anhand von Datum und sechs Hauptzahlen abgeglichen werden; zwei Datumsabweichungen wurden nur bei eindeutig übereinstimmender Zahlenfolge zugeordnet. Alle 2.984 überlappenden Superzahlwerte stimmten ohne Abweichung überein. Das ist ein sekundärer Archivabgleich; die offizielle LOTTO-Historie wurde für die Regel- und Zeitabschnittsdefinition verwendet.
+
+Die exakten kombinatorischen Portfoliozahlen bleiben davon unberührt. Für die historische Rückschau werden Kernserie und vollständige Serie getrennt ausgewertet, damit unterschiedliche historische Ziehungsformate transparent bleiben.
