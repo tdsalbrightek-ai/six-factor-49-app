@@ -1,0 +1,83 @@
+name: SIX FACTOR 49 V21-M top-K exact refinement round 2
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'tools/sf49_repair_top.cpp'
+      - 'tools/sf49_audit.cpp'
+      - 'portfolio-v21m-exact.csv'
+      - '.github/workflows/sf49-k4-top-exact-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refine:
+    name: Top-K four-field search seed ${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [20270320, 20270321, 20270322, 20270323]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile audit and top-K search
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_repair_top tools/sf49_repair_top.cpp
+      - name: Validate and exactly score current best
+        run: |
+          ./sf49_audit validate portfolio-v21m-exact.csv
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-baseline.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-baseline.txt
+      - name: Generate diverse top-K candidates
+        run: |
+          ./sf49_repair_top portfolio-v21m-exact.csv 1200 80000 ${{ matrix.seed }} 1500000 20 | tee search-topk.txt
+          test -s top-candidates.tsv
+          test -n "$(find . -maxdepth 1 -name 'sf49-candidate-*.csv' -print -quit)"
+      - name: Exactly enumerate every retained candidate
+        id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-baseline.txt)
+          best_exact_ge3=-1
+          best_file=""
+          : > exact-scores.tsv
+          for f in sf49-candidate-*.csv; do
+            ./sf49_audit validate "$f" > "${f%.csv}.validate.txt"
+            ./sf49_audit exact "$f" > "${f%.csv}.exact.txt"
+            grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' "${f%.csv}.exact.txt"
+            candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' "${f%.csv}.exact.txt")
+            echo "$f;$candidate_ge3;$((candidate_ge3-baseline_ge3))" >> exact-scores.tsv
+            if [ "$candidate_ge3" -gt "$best_exact_ge3" ]; then
+              best_exact_ge3=$candidate_ge3
+              best_file=$f
+            fi
+          done
+          echo "baseline_ge3=$baseline_ge3 best_exact_ge3=$best_exact_ge3 delta=$((best_exact_ge3-baseline_ge3)) best_file=$best_file"
+          if [ "$best_exact_ge3" -gt "$baseline_ge3" ]; then
+            cp "$best_file" best-improvement.csv
+            echo "strict_improvement=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "strict_improvement=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Archive full candidate pool and exact scores
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-topK-round2-exact-seed-${{ matrix.seed }}
+          path: |
+            sf49-candidate-*.csv
+            sf49-candidate-*.validate.txt
+            sf49-candidate-*.exact.txt
+            top-candidates.tsv
+            search-topk.txt
+            exact-baseline.txt
+            exact-scores.tsv
+            best-improvement.csv
+          if-no-files-found: warn
+          retention-days: 90
