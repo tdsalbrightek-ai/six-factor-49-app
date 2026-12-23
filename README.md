@@ -80,3 +80,6 @@ Zwei weitere Top-K-Kandidaten mit 9.654.093 exakten 3+-Kombinationen sind als 5+
 
 
 Die gepaarten statistischen Tests gegen V17 (Best-Hit-Sign-Test und McNemar-Tests für 3+/4+/5+/6+, jeweils mit Benjamini-Hochberg-Korrektur) ergaben keine statistisch signifikanten historischen Unterschiede; alle korrigierten q-Werte lagen bei 1,00. Die exakten Kombinationszahlen sind reproduzierbare Portfolio-Abdeckungswerte, keine Prognose zukünftiger Ziehungen.
+
+
+Aktueller Arbeitsstand und Portfolio-Entscheidungen: [PROJECT_STATUS.md](PROJECT_STATUS.md).
