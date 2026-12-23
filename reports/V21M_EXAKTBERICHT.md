@@ -184,17 +184,17 @@ Der reproduzierbare Backtest `tools/sf49_historical_backtest.py` vergleicht pro 
 
 | Historische Kennzahl | V17 | aktuelles V21-M | Differenz |
 |---|---:|---:|---:|
-| Ziehungen mit mindestens 3 Treffern | 3.481 | 3.457 | −24 |
-| Ziehungen mit mindestens 4 Treffern | 220 | 243 | +23 |
-| Ziehungen mit mindestens 5 Treffern | 5 | 7 | +2 |
+| Ziehungen mit mindestens 3 Treffern | 3.481 | 3.477 | −4 |
+| Ziehungen mit mindestens 4 Treffern | 220 | 236 | +16 |
+| Ziehungen mit mindestens 5 Treffern | 5 | 6 | +1 |
 | Ziehungen mit 6 Treffern | 0 | 0 | 0 |
-| Durchschnittliche beste Trefferzahl je Ziehung | 2,730390 | 2,730587 | +0,000197 |
+| Durchschnittliche beste Trefferzahl je Ziehung | 2,730390 | 2,732952 | +0,002562 |
 
 Maximaltreffer-Histogramm:
 - V17: 2 Treffer = 1.593; 3 Treffer = 3.261; 4 Treffer = 215; 5 Treffer = 5; 6 Treffer = 0.
-- V21-M: 2 Treffer = 1.617; 3 Treffer = 3.214; 4 Treffer = 236; 5 Treffer = 7; 6 Treffer = 0.
+- V21-M: 2 Treffer = 1.597; 3 Treffer = 3.241; 4 Treffer = 230; 5 Treffer = 6; 6 Treffer = 0.
 
-**Einordnung:** Im historischen Datensatz hat V21-M weniger Ziehungen mit mindestens 3 Treffern, aber mehr mit mindestens 4 bzw. 5 Treffern und einen minimal höheren Durchschnitt der besten Trefferzahl. Das ist ein gemischtes, rein rückblickendes Ergebnis. Es widerlegt jede Behauptung, V21-M sei bei allen historischen Ziehungen überlegen, und ist keine Prognose für zukünftige Ziehungen.
+**Einordnung:** Im historischen Datensatz hat V21-M vier Ziehungen weniger mit mindestens 3 Treffern, aber 16 mehr mit mindestens 4 Treffern und eine mehr mit mindestens 5 Treffern; der Durchschnitt der besten Trefferzahl liegt um 0,002562 höher. Das ist ein gemischtes, rein rückblickendes Ergebnis. Es widerlegt jede Behauptung, V21-M sei bei allen historischen Ziehungen überlegen, und ist keine Prognose für zukünftige Ziehungen.
 
 
 ## Vier-Felder-Verfeinerung Runde 5 (2026-12-23)
