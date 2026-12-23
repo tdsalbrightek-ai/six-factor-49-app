@@ -85,9 +85,10 @@ int main(int argc,char**argv){
   for(int i=0;i<6;i++)d.numbers[i]=stoi(f[i+2]);sort(d.numbers.begin(),d.numbers.end());
   if(!seen.insert(d.numbers).second)continue;
   set<int> owners;set<int> present;
-  for(int n:d.numbers)for(int j=0;j<48;j++)if(find(base[j].begin(),base[j].end(),n)!=base[j].end())present.insert(n);
   for(int a=0;a<6;a++)for(int b=0;b<a;b++)if(owner[d.numbers[a]][d.numbers[b]]>=0)owners.insert(owner[d.numbers[a]][d.numbers[b]]);
-  if(owners.size()!=4||present.size()!=6)continue;
+  if(owners.size()!=4)continue;
+  for(int idx:owners)for(int n:base[idx])present.insert(n);
+  if(present.size()!=6)continue;
   int k=0;for(int v:owners)d.target[k++]=v;
   for(const auto&field:base){int hits=0;for(int n:field)if(find(d.numbers.begin(),d.numbers.end(),n)!=d.numbers.end())hits++;d.bestHits=max(d.bestHits,hits);}
   if(d.bestHits>=4)historical.push_back(d);
