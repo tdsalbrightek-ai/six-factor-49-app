@@ -6,7 +6,7 @@ Installierbare Android-Web-App (PWA) für die transparente Analyse von LOTTO 6au
 
 - Aktives Portfolio in der App: **V21-M**, 48 Tippfelder × 6 Zahlen.
 - V21-M wurde vollständig über alle 13.983.816 möglichen 6-aus-49-Kombinationen enumeriert.
-- Aktuelle exakte Kennzahl: 9.653.308 Kombinationen mit mindestens 3 Treffern.
+- Aktuelle exakte Kennzahl: 9.653.606 Kombinationen mit mindestens 3 Treffern.
 - Vergleichsreferenz V17: 9.651.113 Kombinationen mit mindestens 3 Treffern.
 - V17 und frühere V21-M-Stände bleiben im Repository archiviert und nachvollziehbar.
 - Historische Datenbank: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026.
