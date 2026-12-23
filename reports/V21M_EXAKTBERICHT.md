@@ -154,3 +154,27 @@ Zusätzlich wurde ein eigener Backtracking-Sucher erstellt, der jeweils fünf st
 | 20270204 | 120 | 20.000 | 9.651.612 | −489 |
 
 Der K5-Sucher fand strukturell gültige Kandidaten, aber keiner verbesserte die exakte Abdeckung von 9.652.101. Daher wurde kein K5-Kandidat übernommen. Der Versuch bleibt als reproduzierbarer Forschungszweig im Repository erhalten.
+
+
+## Iterative refinement round 4 (2026-12-23)
+
+The four-field search was expanded to 250 restarts, 20,000 screening draws and a 500,000-node cap per restart. The exact results were:
+- seed 20270211: 9,652,101 (no improvement)
+- seed 20270212: 9,651,695 (−406)
+- seed 20270213: 9,652,349 (**+248**)
+- seed 20270214: 9,651,562 (−539)
+
+Only seed 20270213 passed the strict exact gate. It is now the active portfolio in `portfolio-v21m-exact.csv`; the previous 9,652,101 portfolio is preserved at `archive/portfolio-v21m-seed20270213-round4-exact.csv`.
+
+Current exact histogram:
+- 0 matches: 0
+- 1 match: 0
+- 2 matches: 4,331,467
+- 3 matches: 8,989,757
+- 4 matches: 650,160
+- 5 matches: 12,384
+- 6 matches: 48
+- Total: 13,983,816
+- At least 3 matches: 9,652,349
+
+This is +1,236 compared with V17. The local search is still not a proof of global optimality.
