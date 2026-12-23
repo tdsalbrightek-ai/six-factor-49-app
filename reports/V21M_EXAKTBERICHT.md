@@ -225,3 +225,14 @@ Aktueller exakter Histogrammstand:
 - Mindestens 3 Treffer: 9.653.308
 
 Das entspricht +2.195 gegenüber V17. Die lokale Suchstrategie beweist keine globale Optimalität.
+
+
+## Sechs-Felder-Nachbarschaft (K6) – Suchversuch
+
+Ein zusätzlicher Backtracking-Sucher teilt sechs ausgewählte Felder mit 36 Zahlenpositionen neu auf. Vier unabhängige Seeds wurden mit vollständiger Enumeration geprüft:
+- Seed 20270301: 9.652.421 (−887 gegenüber dem aktuellen Beststand)
+- Seed 20270302: 9.653.308 (Gleichstand)
+- Seed 20270303: 9.652.646 (−662)
+- Seed 20270304: 9.653.063 (−245)
+
+Keiner dieser K6-Kandidaten verbessert den aktuellen Beststand von 9.653.308. Deshalb wurde kein K6-Kandidat übernommen. Der Sucher bleibt als reproduzierbarer Versuch im Repository.
