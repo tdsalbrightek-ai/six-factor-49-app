@@ -6,7 +6,7 @@ Installierbare Android-Web-App (PWA) für die transparente Analyse von LOTTO 6au
 
 - Aktives Portfolio in der App: **V21-M**, 48 Tippfelder × 6 Zahlen.
 - V21-M wurde vollständig über alle 13.983.816 möglichen 6-aus-49-Kombinationen enumeriert.
-- Aktuelle exakte Kennzahl: 9.653.840 Kombinationen mit mindestens 3 Treffern (+2.727 gegenüber V17).
+- Aktuelle exakte Kennzahl: 9.653.975 Kombinationen mit mindestens 3 Treffern (+2.862 gegenüber V17).
 - Vergleichsreferenz V17: 9.651.113 Kombinationen mit mindestens 3 Treffern.
 - V17 und frühere V21-M-Stände bleiben im Repository archiviert und nachvollziehbar.
 - Historische Datenbank: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026.
@@ -53,7 +53,7 @@ Die historischen Spalten `Zusatzzahl` und `Superzahl` sind ergänzt. Im Kernbest
 
 Die Datierung der historischen Zusatzregeln und die Mittwoch-A/B-Phase sind anhand der [offiziellen LOTTO-Historie](https://www.lotto.de/lotto-6aus49/ueber/historie) abgeglichen. Die Zahlenwerte der Legacy-Reihe stammen aus dem ergänzenden [LottoNumberArchive](https://github.com/JohannesFriedrich/LottoNumberArchive/blob/master/lotto_api.json); 4.870 Kernziehungen wurden anhand Datum und Zahlenfolge abgeglichen, und 2.984 überlappende Superzahlwerte stimmten ohne Abweichung überein. Zusätzlich wurden alle 5.074 Kernziehungen und alle 6.588 vollständigen 6aus49-Sitzungen gegen das offizielle [WestLotto-Gewinnzahlenarchiv](https://www.westlotto.de/wlinfo/WL_InfoService?gruppe=ErgebnisDownload&client=wldl&jahr_von=1955&jahr_bis=2026&spielart=LOTTO&format=csv) abgeglichen. Dabei wurden 262 Superzahlwerte der Mittwoch-A/B-Reihe korrigiert; der erneute Abgleich meldete danach keine Abweichungen.
 
-Der App-Kernvergleich nutzt weiterhin den 5.074er-Kernbestand. Die erweiterte 6.588er-Reihe wird separat und zusätzlich automatisiert ausgewertet, damit die historische Mittwoch-A/B-Sonderphase nicht unbemerkt mit der später vereinheitlichten Ziehungsserie vermischt wird. Im erweiterten Backtest erreicht der neue V21-M-Stand 4.519 Ziehungen mit mindestens 3 Treffern gegenüber 4.487 bei V17, 300 mit mindestens 4 gegenüber 295 und 10 mit mindestens 5 gegenüber 9. Die 6.588er-Serie enthält für keines der beiden Portfolios einen historischen Sechser.
+Der App-Kernvergleich nutzt weiterhin den 5.074er-Kernbestand. Die erweiterte 6.588er-Reihe wird separat und zusätzlich automatisiert ausgewertet, damit die historische Mittwoch-A/B-Sonderphase nicht unbemerkt mit der später vereinheitlichten Ziehungsserie vermischt wird. Im erweiterten Backtest erreicht der neue V21-M-Stand 4.522 Ziehungen mit mindestens 3 Treffern gegenüber 4.487 bei V17, 302 mit mindestens 4 gegenüber 295 und 9 mit mindestens 5 gegenüber 9. Die 6.588er-Serie enthält für keines der beiden Portfolios einen historischen Sechser.
 
 
 ## Walk-forward-Prüfung
@@ -62,3 +62,9 @@ Ein reproduzierbarer Expanding-Window-Test prüft 4.074 spätere Ziehungen in 41
 
 
 Der gleiche Walk-forward-Test auf der erweiterten 6.588er-Reihe ergibt ein gemischtes Bild: V21-M liegt beim 3+-Trefferwert und beim Durchschnitt leicht unter dem strukturgleichen Zufallsdurchschnitt, aber bei 4+ und 5+ darüber. Es gibt keine Signifikanzbehauptung und keine Prognose.
+
+
+
+### Separate historische Sechser-Variante
+
+Die Datei [portfolio-v21m-historical-sixer.csv](portfolio-v21m-historical-sixer.csv) enthält die historische Ziehung vom 22.01.2011 (3, 7, 14, 19, 23, 35) als Tippfeld und erzielt damit einen historischen Sechser. Dafür hat sie 717 statt 720 verschiedene Zahlenpaare und eine exakte 3+-Abdeckung von 9.635.939. Sie ist eine bewusst getrennte Alternative, nicht der aktive Standard. Die strikte Hauptversion bleibt bei 9.653.975 und 720 verschiedenen Paaren.
