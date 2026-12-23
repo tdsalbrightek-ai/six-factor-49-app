@@ -89,7 +89,12 @@
     "six_distinct_main_numbers_per_draw": true,
     "zusatzzahl_valid_and_distinct_from_main_numbers": true,
     "dates_sorted": true,
-    "complete_draw_type_date_keys_unique": true
+    "complete_draw_type_date_keys_unique": true,
+    "official_archive_core_draws_matched": 5074,
+    "official_archive_complete_6aus49_draws_matched": 6588,
+    "complete_6aus49_official_zz_mismatches_after_correction": 0,
+    "complete_6aus49_official_sz_mismatches_after_correction": 0,
+    "legacy_wednesday_sz_values_corrected_from_official_archive": 262
   },
   "historical_rules": {
     "zusatzzahl_introduced": "1956-06-17",
