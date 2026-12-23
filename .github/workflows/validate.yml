@@ -1,4 +1,4 @@
-name: SIX FACTOR 49 – Release validation
+name: SIX FACTOR 49 – Release validation v2
 on:
   push:
     branches: [finalization]
