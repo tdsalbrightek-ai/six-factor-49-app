@@ -101,7 +101,7 @@ jobs:
                   nums,shift,gi=number_values(row,header)
                   def optional(i):
                       if i is not None and shift and gi>=0 and i>gi:i+=shift
-                      if i is None or i>=len(row) or not row[i].strip():return ""
+                      if i is None or i>=len(row) or row[i].strip().lower() in ("","--","-","null","n/a"):return ""
                       v=int(row[i])
                       return str(v) if 0<=v<=49 else ""
                   zz=optional(zz_i); sz=optional(sz_i)
