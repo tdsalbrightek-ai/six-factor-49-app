@@ -1,4 +1,4 @@
-const CACHE='sf49-v18-3-app';
+const CACHE='sf49-v18-4-app';
 const CORE=['./','./index.html','./manifest.webmanifest','./portfolio-v17.csv','./historical-draws-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
