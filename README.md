@@ -71,7 +71,7 @@ Die Datei [portfolio-v21m-historical-sixer.csv](portfolio-v21m-historical-sixer.
 
 
 
-Ein weiterer K6-Exact-Max-Kandidat mit 9.654.017 ist unter [candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv) archiviert. Sein historischer Rückblick ist bei 4+ etwas besser, bei 3+ und 5+ aber schlechter als der aktive Standard; deshalb wurde er nicht übernommen.
+Ein früherer K6-Exact-Max-Kandidat mit 9.654.017 ist unter [candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv) archiviert. Er wurde inzwischen von einer tieferen Suche übertroffen.
 
 
 
@@ -83,3 +83,6 @@ Die gepaarten statistischen Tests gegen V17 (Best-Hit-Sign-Test und McNemar-Test
 
 
 Aktueller Arbeitsstand und Portfolio-Entscheidungen: [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+
+Die tiefere Top-K-Runde fand außerdem einen exakt geprüften Exact-Max-Kandidaten mit 9.654.386: [Seed 20270326 / Kandidat 001](candidates/portfolio-v21m-deep-seed20270326-candidate001.csv). Er liegt exakt 411 über dem aktiven Standard, hat im vollständigen historischen Rückblick aber 2 weniger 4+-Sitzungen und eine leicht niedrigere mittlere beste Trefferzahl. Er bleibt daher eine separate Exact-Max-Alternative; der aktive Standard bleibt die historisch ausgewogenere Variante.
