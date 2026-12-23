@@ -44,3 +44,10 @@ The frozen candidate was selected by V21-M randomized four-field repartition scr
 This is an exact combinatorial coverage comparison for a fixed 48-field portfolio, not a prediction of future draws. Every individual six-number combination remains equally likely in a fair 6/49 draw. The portfolio's 48 six-match cases are exactly its 48 distinct fields; no method can produce a six-match outcome unless the drawn combination is one of those fields.
 
 V21-M is a research candidate, not a claim of increased draw probability or guaranteed winnings. Further independent search, holdout testing and reproducibility checks should precede any promotion.
+
+
+## Follow-up robustness check (2026-12-23)
+
+A larger screening run used seed 20261224, 1,000 restarts and 20,000 screening draws. Its best screening candidate scored 13,808 versus 13,790 for V17 on that sample (+18), but exact enumeration gave only 9,650,817 combinations with at least 3 matches. This is 296 below V17's 9,651,113. It therefore fails the exact improvement criterion and is explicitly rejected.
+
+The previously frozen portfolio in `portfolio-v21m-exact.csv` remains the accepted research candidate because its own independent exact audit returned 9,651,470 (357 above V17). The larger run demonstrates that sample-screening gains can overfit and must never be treated as evidence of improvement. The CI workflow now requires the candidate's exact 3+ count to be strictly greater than V17 before archiving it.
