@@ -69,7 +69,7 @@ int main(int argc,char**argv){
  Portfolio base;if(!readP(argv[1],base)||!valid(base)){cerr<<"invalid input portfolio\n";return 2;}
  int rest=stoi(argv[2]),ns=argc>3?stoi(argv[3]):30000;uint64_t seed=argc>4?stoull(argv[4]):20261223;long long limit=argc>5?stoll(argv[5]):2000000;
  mt19937_64 rng(seed),dr(seed^0x9e3779b97f4a7c15ULL);vector<uint64_t>draws;draws.reserve(ns);for(int i=0;i<ns;i++)draws.push_back(drawMask(dr));
- int baseline=score(base,draws),best=baseline,validCount=0,solutions=0;Portfolio bestP=base;long long totalNodes=0;
+ int baseline=score(base,draws),candidateBest=-1,validCount=0,solutions=0;Portfolio bestP=base;long long totalNodes=0;
  uniform_int_distribution<int>pick(0,47);
  for(int t=0;t<rest;t++){
   array<int,4>ix;for(int j=0;j<4;j++){do{ix[j]=pick(rng);}while(find(ix.begin(),ix.begin()+j,ix[j])!=ix.begin()+j);}
@@ -80,8 +80,8 @@ int main(int argc,char**argv){
   for(int i=0;i<48;i++)if(find(ix.begin(),ix.end(),i)==ix.end())for(int a=0;a<6;a++)for(int b=0;b<a;b++)s.pairs.set(pairId(base[i][a],base[i][b]));
   if(!s.solve()){totalNodes+=s.nodes;continue;}
   totalNodes+=s.nodes;solutions++;Portfolio cand=s.candidate;if(!valid(cand)||!sameSlots(base,cand,ix))continue;validCount++;
-  int sc=score(cand,draws);if(sc>best){best=sc;bestP=cand;ofstream out("sf49-repair-candidate.csv");out<<"Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6\n";for(int i=0;i<48;i++){out<<i+1;for(int x:bestP[i])out<<';'<<x;out<<'\n';}}
+  int sc=score(cand,draws);if(sc>candidateBest){candidateBest=sc;bestP=cand;ofstream out("sf49-repair-candidate.csv");out<<"Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6\n";for(int i=0;i<48;i++){out<<i+1;for(int x:bestP[i])out<<';'<<x;out<<'\n';}}
  }
- cout<<"seed="<<seed<<" restarts="<<rest<<" sample="<<ns<<" node_limit="<<limit<<" baseline_ge3="<<baseline<<" solutions="<<solutions<<" valid_candidates="<<validCount<<" best_ge3="<<best<<" total_nodes="<<totalNodes<<"\n";
+ cout<<"seed="<<seed<<" restarts="<<rest<<" sample="<<ns<<" node_limit="<<limit<<" baseline_ge3="<<baseline<<" solutions="<<solutions<<" valid_candidates="<<validCount<<" best_candidate_ge3="<<candidateBest<<" candidate_delta="<<(candidateBest-baseline)<<" total_nodes="<<totalNodes<<"\n";
  cout<<"Screening only; exact enumeration is mandatory for every candidate.\n";
 }
