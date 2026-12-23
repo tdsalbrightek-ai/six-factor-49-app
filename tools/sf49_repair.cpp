@@ -21,7 +21,7 @@ static bool readP(const string&fn,Portfolio&p){
  return true;
 }
 static bool valid(const Portfolio&p){
- bitset<2401> seen;array<int,50>u{};
+ bitset<2402> seen;array<int,50>u{};
  for(auto f:p){for(int i=0;i<6;i++){if(f[i]<1||f[i]>49)return false;for(int j=0;j<i;j++)if(f[i]==f[j])return false;u[f[i]]++;}
   for(int i=0;i<6;i++)for(int j=0;j<i;j++){int k=pairId(f[i],f[j]);if(seen[k])return false;seen[k]=1;}}
  for(int n=1;n<=49;n++)if(u[n]<5||u[n]>6)return false;return true;
@@ -31,14 +31,16 @@ static uint64_t drawMask(mt19937_64&r){array<int,49>a;iota(a.begin(),a.end(),1);
 
 struct Solver {
  array<int,24> slots{}; array<int,4> target{}; Portfolio candidate{};
- bitset<2401> pairs; long long nodes=0; long long nodeLimit=0; bool found=false;
+ bitset<2402> pairs; long long nodes=0; long long nodeLimit=0; bool found=false;
  bool dfs(int group,int start,vector<int>&chosen){
   if(found||nodes++>=nodeLimit)return found;
   if(group==4){found=true;return true;}
   if(chosen.size()==6){
    Field f{};for(int i=0;i<6;i++)f[i]=chosen[i];sort(f.begin(),f.end());
    candidate[target[group]]=f;
-   vector<int> next;return dfs(group+1,0,next);
+   vector<int> next;if(dfs(group+1,0,next))return true;
+   for(int i=0;i<6;i++)for(int j=0;j<i;j++)pairs.reset(pairId(f[i],f[j]));
+   return false;
   }
   int need=6-(int)chosen.size();
   // Enumerate distinct slot-index combinations; equal values are skipped at each depth.
