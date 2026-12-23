@@ -72,3 +72,7 @@ Die Datei [portfolio-v21m-historical-sixer.csv](portfolio-v21m-historical-sixer.
 
 
 Ein weiterer K6-Exact-Max-Kandidat mit 9.654.017 ist unter [candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv) archiviert. Sein historischer Rückblick ist bei 4+ etwas besser, bei 3+ und 5+ aber schlechter als der aktive Standard; deshalb wurde er nicht übernommen.
+
+
+
+Zwei weitere Top-K-Kandidaten mit 9.654.093 exakten 3+-Kombinationen sind als 5+-gewichtete Alternativen archiviert: [Seed 20270316 / Feld 018](candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv) und [Seed 20270319 / Feld 013](candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv). Sie erzielen eine historische 5+-Sitzung mehr als der Standard, aber zehn 3+-Sitzungen und eine 4+-Sitzung weniger; deshalb bleiben sie Alternativen.
