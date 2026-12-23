@@ -202,6 +202,39 @@ Paarweiser Vergleich der jeweils besten Trefferzahl pro Ziehung:
 
 **Einordnung:** Im historischen Datensatz hat V21-M 15 Ziehungen weniger mit mindestens 3 Treffern, aber 16 mehr mit mindestens 4 Treffern und eine mehr mit mindestens 5 Treffern; der Durchschnitt der besten Trefferzahl liegt um 0,000394 höher. Das ist ein gemischtes, rein rückblickendes Ergebnis. Es widerlegt jede Behauptung, V21-M sei bei allen historischen Ziehungen überlegen, und ist keine Prognose für zukünftige Ziehungen.
 
+## Erweiterter historischer Rückblick: 6.588 Ziehungssitzungen
+
+Zusätzlich wurden die 1.514 historischen Mittwoch-A/B-Ziehungen aus 1986–2000 separat ergänzt. Die erweiterte Datei umfasst 6.588 Ziehungssitzungen vom 09.10.1955 bis 19.12.2026. A und B bleiben als getrennte Ziehungstypen markiert; LOTTO 7aus38 ist ausgeschlossen.
+
+| Erweiterte historische Kennzahl | V17 | aktuelles V21-M | Differenz |
+|---|---:|---:|---:|
+| Sitzungen mit mindestens 3 Treffern | 4.487 | 4.498 | +11 |
+| Sitzungen mit mindestens 4 Treffern | 295 | 309 | +14 |
+| Sitzungen mit mindestens 5 Treffern | 9 | 11 | +2 |
+| Sitzungen mit 6 Treffern | 0 | 0 | 0 |
+| Durchschnittliche beste Trefferzahl | 2,727231 | 2,731330 | +0,004099 |
+
+Maximaltreffer-Histogramm:
+- V17: 2 Treffer = 2.101; 3 Treffer = 4.192; 4 Treffer = 286; 5 Treffer = 9; 6 Treffer = 0.
+- V21-M: 2 Treffer = 2.090; 3 Treffer = 4.189; 4 Treffer = 298; 5 Treffer = 11; 6 Treffer = 0.
+
+Paarweiser Vergleich pro Sitzung:
+- V21-M besser: 587 Sitzungen
+- Gleichstand: 5.444 Sitzungen
+- V21-M schlechter: 557 Sitzungen
+- Differenzverteilung: −2 Treffer in 7 Sitzungen, −1 in 550, +1 in 583 und +2 in 4 Sitzungen.
+
+Damit fällt der historische Vergleich je nach sauber abgegrenztem Datenbestand unterschiedlich aus: In der Kernserie liegt V21-M bei 3+ knapp hinter V17, in der erweiterten 6aus49-Sitzungsreihe bei 3+, 4+ und 5+ leicht davor. Beide Auswertungen sind rückblickend und keine Prognose.
+
+## Offizielle Datenabstimmung
+
+Der offizielle WestLotto-Download wurde gegen beide Reihen abgeglichen:
+- 5.074 von 5.074 Kernziehungen zugeordnet, ohne fehlende oder mehrdeutige Treffer.
+- 6.588 von 6.588 erweiterten Ziehungssitzungen zugeordnet, ohne fehlende oder mehrdeutige Treffer.
+- 262 Superzahl-Werte der Legacy-Mittwoch-A/B-Reihe wichen von der sekundären API-Quelle ab. Diese Werte wurden durch die offiziellen WestLotto-Werte ersetzt.
+- Die offizielle Quelle bestätigt die Zusatzzahl ab 17.06.1956 und die Legacy-Mittwoch-A/B-Phase; die sekundäre Quelle wird nicht mehr als maßgeblich für diese Superzahlwerte verwendet.
+
+
 
 ## Vier-Felder-Verfeinerung Runde 5 (2026-12-23)
 
