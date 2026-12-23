@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – transparente LOTTO-6aus49 Analyse- und Test-App">
-<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18.5 Testversion</title>
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18.7 Testversion</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -129,16 +129,34 @@ label{font-size:12px}
  .ball,.sz{width:35px;height:35px}
 }
 
+/* V18.7 – polished research dashboard */
+.app-header{padding-top:calc(22px + env(safe-area-inset-top))}
+.brandline{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.brand-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#8af0ce,#3aa889);color:#08241c;font-size:15px;font-weight:950;box-shadow:0 5px 18px #73e0bb30}
+.brand-tag{font-size:10px;letter-spacing:.16em;font-weight:800;color:#9eb4cc}
+.build-pill{margin-left:auto;border:1px solid #73e0bb55;color:var(--green);border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.app-header h1{line-height:1.05;margin-bottom:8px}
+.dashboard-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 15%,#2d6c66 0,transparent 38%),linear-gradient(130deg,#1b3c50,#14243a 60%,#111e30);border:1px solid #73e0bb50}
+.dashboard-hero:after{content:"49";position:absolute;right:9px;bottom:-38px;font-size:150px;line-height:1;font-weight:950;color:#ffffff08;pointer-events:none}
+.hero-kicker{font-size:10px;letter-spacing:.18em;color:#9cebd2;font-weight:850;text-transform:uppercase}
+.dashboard-hero h2{font-size:clamp(22px,5vw,29px);max-width:560px;margin:9px 0}
+.dashboard-hero p{max-width:560px;color:#c3d2e3;font-size:13px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;position:relative;z-index:1}
+.hero-actions .btn{width:auto;flex:1 1 130px;margin:0;padding:11px 13px}
+.dashboard-section-title{display:flex;align-items:center;gap:9px;margin:18px 3px 7px;color:#aebfd2;font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.dashboard-section-title:after{content:"";height:1px;background:#30445f;flex:1}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #73e0bb}
+@media(max-width:700px){.app-header{padding-top:calc(17px + env(safe-area-inset-top))}.brand-tag{font-size:9px}.dashboard-hero{padding:18px}.dashboard-hero p{font-size:14px}}
 </style></head>
 <body>
-<header><h1>SIX FACTOR 49</h1><p>V18.4-Testzweig · technische Stabilisierung & nachvollziehbare Analysen</p></header>
+<header class="app-header"><div class="brandline"><span class="brand-mark">49</span><span class="brand-tag">LOTTO 6aus49 · RESEARCH LAB</span><span class="build-pill">V18.7 TEST</span></div><h1>SIX FACTOR 49</h1><p>Forschung statt Zahlengenerator. Daten prüfen. Strategien vergleichen. Ergebnisse nachvollziehen.</p></header>
 <main>
 <div class="notice"><b>TESTVERSION – keine Spielvermittlung.</b> Keine Gewinnversprechen. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Chance. Statistische Auswertungen beschreiben nur die Vergangenheit.</div>
 <nav>
 <button class="tab active" data-tab="start">Start</button><button class="tab" data-tab="tipps">V17 Tipps</button><button class="tab" data-tab="generator">Generator</button><button class="tab" data-tab="labor">Strategielabor</button><button class="tab" data-tab="pruefen">Prüfen</button><button class="tab" data-tab="statistik">Statistik</button><button class="tab" data-tab="gewinne">Gewinne</button><button class="tab" data-tab="ziehung">Ziehung</button><button class="tab" data-tab="hilfe">Hilfe</button><button class="tab" data-tab="info">Info</button>
 </nav>
 <section id="start">
-<div class="card"><h2>Projektstatus</h2><div class="stats"><div class="stat"><b>48</b><span>V17-Tippfelder</span></div><div class="stat"><b>49</b><span>mögliche Zahlen</span></div><div class="stat"><b>5.074</b><span>historische Ziehungen in Quelldatei</span></div></div><p class="muted">V17 Alpha ist als festes Portfolio hinterlegt. Die historische Datenbank ist eingebunden: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026. Häufigkeiten, letzte Ziehungen und Datumssuche werden lokal aus der CSV berechnet.</p></div>
+<div class="card dashboard-hero"><div class="hero-kicker"><span class="status-dot"></span> Analyseplattform · Datenstand 19.12.2026</div><h2>Mehr Transparenz. Bessere Prüfungen.</h2><p>Untersuche historische Ziehungen, prüfe Tippfelder und vergleiche Strategien mit reproduzierbaren Tests – ohne Gewinnversprechen.</p><div class="hero-actions"><button class="btn primary" data-go="labor">Strategielabor öffnen</button><button class="btn secondary" data-go="pruefen">Tipp prüfen</button><button class="btn secondary" data-go="generator">Tipps generieren</button></div></div><div class="dashboard-section-title">Systemübersicht</div><div class="card"><h2>Projektstatus</h2><div class="stats"><div class="stat"><b>48</b><span>V17-Tippfelder</span></div><div class="stat"><b>49</b><span>mögliche Zahlen</span></div><div class="stat"><b>5.074</b><span>historische Ziehungen in Quelldatei</span></div></div><p class="muted">V17 Alpha ist als festes Portfolio hinterlegt. Die historische Datenbank ist eingebunden: 5.074 Ziehungen vom 09.10.1955 bis 19.12.2026. Häufigkeiten, letzte Ziehungen und Datumssuche werden lokal aus der CSV berechnet.</p></div>
 <div class="card"><h2>Letzter lokaler Vergleich</h2><div id="last" class="muted">Noch kein Vergleich auf diesem Gerät gespeichert.</div></div>
 <div class="card"><h2>Prüfprinzip</h2><p class="muted">Die App vergleicht sechs Gewinnzahlen mit jedem Tippfeld. Für eine offizielle Gewinnklassen- und Auszahlungsprüfung müssen zusätzlich die für den jeweiligen Ziehungstermin geltenden Spielregeln und – falls vorhanden – die echte Superzahl aus einer offiziellen Quelle vorliegen.</p></div>
 </section>
@@ -343,6 +361,7 @@ function make(){const count=+$('#count').value;const seen=new Set();generated=[]
 $('#generated').innerHTML='<div class="result"><b>'+generated.length+' gültige Zufallstipps erstellt.</b><p class="muted">Alle Kombinationen sind gleich wahrscheinlich.</p></div>'+generated.map(t=>'<div class="tip"><div><div class="small">Neuer Tipp '+t.tip+'</div><div class="ballrow">'+balls(t.numbers)+'</div></div></div>').join('');$('#export').disabled=false;}
 function exportCSV(){const rows=['Field;Zahl1;Zahl2;Zahl3;Zahl4;Zahl5;Zahl6',...generated.map(t=>[t.tip,...t.numbers].join(';'))];const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SIX_FACTOR_49_Zufallstipps.csv';a.click();URL.revokeObjectURL(a.href);}
 function check(){if(T.length!==48){$('#checkres').innerHTML='<p class="warn">Portfolio noch nicht geladen.</p>';return;}if(chosen.length!==6){$('#checkres').innerHTML='<p class="warn">Bitte genau sechs Zahlen auswählen.</p>';return;}const r=T.map(t=>({...t,hits:t.numbers.filter(x=>chosen.includes(x)).length})).sort((a,b)=>b.hits-a.hits||a.tip-b.tip);const date=$('#drawdate').value||new Date().toISOString().slice(0,10);saveLast({date,numbers:[...chosen],best:r[0].hits});$('#checkres').innerHTML='<div class="result"><b>Vergleich abgeschlossen</b><br><span class="good">Bester Treffer: '+r[0].hits+' Richtige</span></div>'+r.map(t=>'<div class="tip"><div><div class="small">Tippfeld '+t.tip+'</div><div class="ballrow">'+t.numbers.map(x=>'<span class="ball" style="'+(chosen.includes(x)?'background:var(--green)':'')+'">'+x+'</span>').join('')+'</div></div><b>'+t.hits+' Richtige</b></div>').join('');}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector('[data-tab="'+b.dataset.go+'"]').click());
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['start','tipps','generator','labor','pruefen','statistik','gewinne','ziehung','hilfe','info'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.tab));});
 $('#ticketPhoto').onchange=()=>{const file=$('#ticketPhoto').files&&$('#ticketPhoto').files[0];const preview=$('#ticketPreview');if(!file){preview.removeAttribute('src');preview.style.display='none';$('#ticketPhotoStatus').textContent='Noch kein Foto ausgewählt.';return;}if(!file.type.startsWith('image/')){$('#ticketPhotoStatus').textContent='Bitte eine Bilddatei auswählen.';return;}const reader=new FileReader();reader.onload=()=>{preview.src=reader.result;preview.style.display='block';$('#ticketPhotoStatus').textContent='Foto geladen: '+file.name+' ('+Math.round(file.size/1024)+' KB). Bitte prüfen, ob alle Kreuze gut erkennbar sind.';};reader.onerror=()=>{$('#ticketPhotoStatus').textContent='Das Bild konnte nicht gelesen werden.';};reader.readAsDataURL(file);};
 $('#ticketApply').onclick=()=>{const nums=($('#ticketNumbers').value.match(/\d+/g)||[]).map(Number);if(nums.length!==6||new Set(nums).size!==6||nums.some(n=>n<1||n>49)){$('#ticketApplyStatus').textContent='Ungültig: Bitte genau sechs unterschiedliche Zahlen von 1 bis 49 eingeben.';return;}chosen=[...nums].sort((a,b)=>a-b);renderGrid();$('#ticketApplyStatus').textContent='Sechs Zahlen übernommen. Im Bereich „Prüfen“ kannst du sie mit V17 vergleichen.';document.querySelector('[data-tab="pruefen"]').click();};
