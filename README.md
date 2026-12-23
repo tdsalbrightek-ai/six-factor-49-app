@@ -38,3 +38,18 @@ https://tdsalbrightek-ai.github.io/six-factor-49-app/
 ## Historischer Rückblick
 
 Der Backtest über 5.074 Ziehungen (1955–2026) zeigt ein gemischtes Bild: V21-M erreicht 3.466 Ziehungen mit mindestens 3 Treffern gegenüber 3.481 bei V17, aber 236 Ziehungen mit mindestens 4 Treffern gegenüber 220 bei V17. Beim paarweisen Vergleich der besten Trefferzahl war V21-M in 448 Ziehungen besser, in 4.182 gleich und in 444 schlechter. Die vollständige Auswertung und Einschränkungen stehen im [Prüfbericht](reports/V21M_EXAKTBERICHT.md). Das ist eine rückblickende Beschreibung, keine Prognose.
+
+
+## Historische Daten: Zusatzzahl und Mittwoch A/B
+
+Es gibt jetzt zwei sauber getrennte historische Datenansichten:
+
+- `historical-draws-1955-2026.csv`: 5.074 Ziehungen der vereinheitlichten Hauptserie.
+- `historical-draws-wednesday-legacy-1986-2000.csv`: 1.514 zusätzliche Mittwoch-A/B-Ziehungen aus der früheren 6aus49-Phase.
+- `historical-draws-6aus49-complete-1955-2026.csv`: vollständige kombinierte Ansicht mit 6.588 6aus49-Ziehungssitzungen.
+
+Die historischen Spalten `Zusatzzahl` und `Superzahl` sind ergänzt. Im Kernbestand sind 3.615 Zusatzzahlen und 3.188 Superzahlen vorhanden; im erweiterten Bestand 5.129 bzw. 3.710. Fehlende Werte bleiben leer. Die abweichenden Mittwoch-A- und Mittwoch-B-Ziehungen bleiben als eigene Ziehungstypen markiert. LOTTO 7aus38 wurde nicht übernommen.
+
+Die Datierung der historischen Zusatzregeln und die Mittwoch-A/B-Phase sind anhand der [offiziellen LOTTO-Historie](https://www.lotto.de/lotto-6aus49/ueber/historie) abgeglichen. Die Zahlenwerte der Legacy-Reihe stammen aus dem ergänzenden [LottoNumberArchive](https://github.com/JohannesFriedrich/LottoNumberArchive/blob/master/lotto_api.json); 4.870 Kernziehungen wurden anhand Datum und Zahlenfolge abgeglichen, und 2.984 überlappende Superzahlwerte stimmten ohne Abweichung überein.
+
+Der App-Kernvergleich nutzt weiterhin den 5.074er-Kernbestand. Die erweiterte 6.588er-Reihe wird separat und zusätzlich automatisiert ausgewertet, damit die historische Mittwoch-A/B-Sonderphase nicht unbemerkt mit der später vereinheitlichten Ziehungsserie vermischt wird.
