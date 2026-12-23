@@ -78,5 +78,52 @@ function run(){
  }catch(e){status.textContent='COSMOS-Analyse fehlgeschlagen: '+e.message;}
  finally{btn.disabled=false;}
 }
-document.addEventListener('DOMContentLoaded',()=>{const b=$('#runCosmos');if(b)b.addEventListener('click',run);});
+
+function buildCosmosPortfolio(train){
+ const freq=Array(50).fill(0),edge=Array.from({length:50},()=>Array(50).fill(0));
+ for(const d of train){
+  const nums=d.numbers;
+  for(const n of nums)freq[n]++;
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){edge[nums[i]][nums[j]]++;edge[nums[j]][nums[i]]++;}
+ }
+ const metrics=[];
+ for(let n=1;n<=49;n++){
+  const events=train.map(d=>d.numbers.includes(n)?1:0);
+  const k=kalmanRate(events).rate;
+  const deg=edge[n].reduce((a,b)=>a+b,0);
+  const centered=events.map(v=>v-events.reduce((a,b)=>a+b,0)/events.length);
+  const peak=dftPower(centered).slice(0,1)[0]?.power||0;
+  metrics.push({n,f:freq[n]/(train.length*6),k,g:deg/(train.length*15),s:Math.log1p(peak)});
+ }
+ const z=key=>{const m=metrics.reduce((a,x)=>a+x[key],0)/49,sd=Math.sqrt(metrics.reduce((a,x)=>a+(x[key]-m)**2,0)/49)||1;return x=>(x[key]-m)/sd;};
+ const score=metrics.map(x=>({n:x.n,v:.35*z('f')(x)+.30*z('g')(x)+.25*z('k')(x)+.10*z('s')(x)})).sort((a,b)=>b.v-a.v||a.n-b.n);
+ const order=score.map(x=>x.n),out=[];
+ for(let start=0;start<48;start++)out.push({numbers:Array.from({length:6},(_,k)=>order[(start+k)%49]).sort((a,b)=>a-b)});
+ return out;
+}
+function runCosmosWalkForward(){
+ const button=$('#runCosmosWalk'),status=$('#cosmosWalkStatus'),out=$('#cosmosWalkResult');
+ if(!button||!Array.isArray(history)||history.length!==5074||!Array.isArray(T)||T.length!==48){status.textContent='Benötigt werden 5.074 Ziehungen und 48 V17-Felder.';return;}
+ button.disabled=true;status.textContent='COSMOS wird in chronologischen Trainings- und Testfenstern geprüft …';
+ try{
+  const folds=[],startSize=1000,testSize=100,total=history.length;
+  for(let start=startSize;start<total;start+=testSize){
+   const train=history.slice(0,start),test=history.slice(start,Math.min(start+testSize,total));
+   const cosmic=scorePortfolioOn(buildCosmosPortfolio(train),test),v17=scorePortfolioOn(T,test);
+   const rng=seededRandom(490490+start),random=[];
+   for(let i=0;i<10;i++)random.push(scorePortfolioOn(createRandomPortfolio(rng),test));
+   const mean=k=>random.reduce((a,x)=>a+x[k],0)/random.length;
+   folds.push({from:test[0].date,to:test[test.length-1].date,n:test.length,c:cosmic,v:v17,r:{avg:mean('avg'),ge3:mean('ge3'),ge4:mean('ge4'),ge5:mean('ge5'),eq6:mean('eq6')}});
+  }
+  const n=folds.reduce((a,f)=>a+f.n,0),avg=k=>folds.reduce((a,f)=>a+f[k].avg*f.n,0)/n,sum=(k,m)=>folds.reduce((a,f)=>a+f[k][m],0);
+  const randAvg=folds.reduce((a,f)=>a+f.r.avg*f.n,0)/n,rand=(m)=>folds.reduce((a,f)=>a+f.r[m],0);
+  const fnum=x=>fmt(x),fn=x=>Math.round(x).toLocaleString('de-DE');
+  const rows=[['Ø bester Treffer',avg('c'),avg('v'),randAvg],['Ziehungen ≥3',sum('c','ge3'),sum('v','ge3'),rand('ge3')],['Ziehungen ≥4',sum('c','ge4'),sum('v','ge4'),rand('ge4')],['Ziehungen ≥5',sum('c','ge5'),sum('v','ge5'),rand('ge5')],['Ziehungen mit 6',sum('c','eq6'),sum('v','eq6'),rand('eq6')]];
+  out.innerHTML='<div class="result"><b>'+n.toLocaleString('de-DE')+' Testziehungen · '+folds.length+' Zeitfenster</b><p class="small">Trainingsstart 1.000 Ziehungen, danach 100 neue Ziehungen je Fenster. COSMOS-Mix: 35 % Häufigkeit, 30 % Paar-Netzwerk, 25 % Kalman, 10 % Spektrum (standardisierte Merkmale).</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr><th align="left">Kennzahl</th><th align="right">COSMOS</th><th align="right">V17</th><th align="right">Zufall Ø</th></tr>'+rows.map((r,i)=>'<tr><td>'+r[0]+'</td><td align="right">'+(i===0?fnum(r[1]):fn(r[1]))+'</td><td align="right">'+(i===0?fnum(r[2]):fn(r[2]))+'</td><td align="right">'+(i===0?fnum(r[3]):fn(r[3]))+'</td></tr>').join('')+'</table></div><p class="small">Der Mix ist ein experimenteller Kandidat. Gewichte wurden nicht anhand eines separaten Validierungsdatensatzes optimiert; deshalb ist dies ein Entwicklungs-Backtest, kein unabhängiger Nachweis. Keine p-Wert- oder Gewinnversprechen.</p><details><summary>Testfenster anzeigen</summary>'+folds.map((f,i)=>'<div class="tip"><span>'+f.from+' bis '+f.to+'</span><span class="small">COSMOS ≥3: '+f.c.ge3+' · V17 ≥3: '+f.v.ge3+'</span></div>').join('')+'</details></div>';
+  status.textContent='Abgeschlossen. V17 und Quelldaten blieben unverändert.';
+ }catch(e){status.textContent='COSMOS-Walk-forward fehlgeschlagen: '+e.message;}
+ finally{button.disabled=false;}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{const b=$('#runCosmos');if(b)b.addEventListener('click',run);const w=$('#runCosmosWalk');if(w)w.addEventListener('click',runCosmosWalkForward);});
 })();
