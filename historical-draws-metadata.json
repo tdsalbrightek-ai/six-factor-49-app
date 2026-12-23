@@ -1,0 +1,39 @@
+{
+  "project": "SIX FACTOR 49",
+  "dataset": "historical-draws-1955-2026.csv",
+  "sources": [
+    "https://raw.githubusercontent.com/daowa89/lottery-archive/main/de/lotto_6aus49/results.csv",
+    "SIX_FACTOR_49_Datenintegration_1955-2026_V11.xlsx / Bereinigte Ziehungen (cross-check of six main numbers)"
+  ],
+  "date_range": {
+    "from": "1955-10-09",
+    "to": "2026-12-19"
+  },
+  "draw_count": 5074,
+  "columns": [
+    "Datum",
+    "Zahl_1",
+    "Zahl_2",
+    "Zahl_3",
+    "Zahl_4",
+    "Zahl_5",
+    "Zahl_6",
+    "Superzahl"
+  ],
+  "separator": ";",
+  "encoding": "UTF-8",
+  "superzahl": {
+    "available_draw_count": 3188,
+    "first_available_date": "1991-12-07",
+    "last_available_date": "2026-12-19",
+    "missing_values_left_blank": true
+  },
+  "validation": {
+    "duplicate_dates": 0,
+    "missing_main_numbers": 0,
+    "numbers_in_range_1_49": true,
+    "six_distinct_main_numbers_per_draw": true,
+    "dates_sorted": true
+  },
+  "caveat": "Descriptive historical data only. No predictive advantage. Superzahl is shown only when supplied by the source; missing values were not imputed."
+}
