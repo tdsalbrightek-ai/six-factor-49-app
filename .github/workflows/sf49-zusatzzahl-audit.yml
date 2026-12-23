@@ -1,6 +1,10 @@
 name: SIX FACTOR 49 official historical Zusatzzahl source audit
 
 on:
+  push:
+    branches: [finalization]
+    paths:
+      - '.github/workflows/sf49-zusatzzahl-audit.yml'
   workflow_dispatch:
 
 permissions:
