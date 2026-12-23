@@ -1,4 +1,4 @@
-const CACHE='sf49-cosmos-v1';
+const CACHE='sf49-v18-8-app-cosmos1';
 const CORE=['./','./index.html','./cosmos-engine.js','./manifest.webmanifest','./portfolio-v17.csv','./historical-draws-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET')return;
  const url=new URL(req.url);
  if(url.origin!==location.origin)return;
- const refreshFirst=req.mode==='navigate'||url.pathname.endsWith('/index.html')||/\.(csv|json|webmanifest|svg)$/.test(url.pathname);
+ const refreshFirst=req.mode==='navigate'||url.pathname.endsWith('/index.html')||/\.(csv|json|webmanifest|svg|js)$/.test(url.pathname);
  if(refreshFirst){
   event.respondWith(fetch(req).then(res=>{
    if(res.ok){const copy=res.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}
