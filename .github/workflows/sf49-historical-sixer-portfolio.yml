@@ -1,0 +1,65 @@
+name: SIX FACTOR 49 historical sixer portfolio verification
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'portfolio-v21m-historical-sixer.csv'
+      - 'portfolio-v21m-exact.csv'
+      - 'historical-draws-6aus49-complete-1955-2026.csv'
+      - 'tools/sf49_audit.cpp'
+      - 'tools/sf49_historical_backtest.py'
+      - '.github/workflows/sf49-historical-sixer-portfolio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-historical-sixer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile exact audit
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+      - name: Validate strict best and relaxed historical-sixer variant
+        run: |
+          ./sf49_audit validate portfolio-v21m-exact.csv | tee strict-validation.txt
+          ./sf49_audit validate-relaxed portfolio-v21m-historical-sixer.csv | tee historical-sixer-validation.txt
+      - name: Exact enumeration of both portfolios
+        run: |
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-strict.txt
+          ./sf49_audit exact-relaxed portfolio-v21m-historical-sixer.csv | tee exact-historical-sixer.txt
+          grep -E '^total=13983816 ge3=9653975 ge4=662592 ge5=12432 six=48$' exact-strict.txt
+          grep -E '^total=13983816 ge3=9635939 ge4=662484 ge5=12432 six=48 distinct_pairs=717 duplicate_pair_occurrences=3$' exact-historical-sixer.txt
+      - name: Historical backtests on core and complete series
+        run: |
+          python tools/sf49_historical_backtest.py --v21m-portfolio portfolio-v21m-historical-sixer.csv --draw-file historical-draws-1955-2026.csv --out-file historical-sixer-core.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio portfolio-v21m-historical-sixer.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file historical-sixer-complete.json
+      - name: Require at least one historical sixer
+        run: |
+          python - <<'PY'
+          import json
+          for name in ("historical-sixer-core.json","historical-sixer-complete.json"):
+              data=json.load(open(name,encoding="utf-8"))
+              six=data["v21m"]["draws_with_6"]
+              print(name,"historical_sixers=",six)
+              if name.endswith("complete.json") and six < 1:
+                  raise SystemExit("Complete historical series must contain at least one sixer")
+          PY
+      - name: Upload final historical-sixer verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-historical-sixer-portfolio-verification
+          path: |
+            portfolio-v21m-historical-sixer.csv
+            strict-validation.txt
+            historical-sixer-validation.txt
+            exact-strict.txt
+            exact-historical-sixer.txt
+            historical-sixer-core.json
+            historical-sixer-complete.json
+          if-no-files-found: warn
+          retention-days: 90
