@@ -68,3 +68,7 @@ Der gleiche Walk-forward-Test auf der erweiterten 6.588er-Reihe ergibt ein gemis
 ### Separate historische Sechser-Variante
 
 Die Datei [portfolio-v21m-historical-sixer.csv](portfolio-v21m-historical-sixer.csv) enthält die historische Ziehung vom 22.01.2011 (3, 7, 14, 19, 23, 35) als Tippfeld und erzielt damit einen historischen Sechser. Dafür hat sie 717 statt 720 verschiedene Zahlenpaare und eine exakte 3+-Abdeckung von 9.635.939. Sie ist eine bewusst getrennte Alternative, nicht der aktive Standard. Die strikte Hauptversion bleibt bei 9.653.975 und 720 verschiedenen Paaren.
+
+
+
+Ein weiterer K6-Exact-Max-Kandidat mit 9.654.017 ist unter [candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv](candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv) archiviert. Sein historischer Rückblick ist bei 4+ etwas besser, bei 3+ und 5+ aber schlechter als der aktive Standard; deshalb wurde er nicht übernommen.
