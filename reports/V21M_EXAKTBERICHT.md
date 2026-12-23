@@ -334,3 +334,27 @@ Der Hauptzahlenvergleich wurde zusätzlich über die vollständige 6aus49-Reihe 
 | Durchschnittliche beste Trefferzahl | 2,727231 | 2,731330 | +0,004099 |
 
 Paarweiser Vergleich: V21-M war in 587 Sitzungen besser, in 5.444 gleich und in 557 schlechter. Auch dies ist ein rein rückblickender Vergleich, keine Prognose.
+
+
+## Expanding-window-Walk-forward (41 Fenster, 4.074 Testziehungen)
+
+Der reproduzierbare Test in `tools/sf49_walk_forward.py` verwendet dieselbe Logik wie das Walk-forward-Labor der App:
+- chronologische Kernserie mit 5.074 Ziehungen;
+- die ersten 1.000 Ziehungen dienen als Training;
+- anschließend 41 fortlaufende Testfenster mit jeweils 100 Ziehungen (letztes Fenster kürzer), insgesamt 4.074 Testziehungen;
+- pro Fenster wird ein Frequenzportfolio ausschließlich aus den davorliegenden Ziehungen erstellt;
+- Vergleich mit dem unveränderten V21-M und zehn strukturgetreuen Zufallspermutationen je Fenster.
+
+Die Zufallskontrolle permutiert die Labels 1–49 des V21-M-Portfolios. Dadurch bleiben 48 Felder, 720 unterschiedliche Paare und die ausgeglichene Zahlenverwendung exakt erhalten. Die Zufallsportfolios besitzen daher dieselbe vollständige kombinatorische Trefferverteilung wie V21-M; nur die Zuordnung der Zahlenlabels ändert sich.
+
+| Kennzahl über die Testfenster | Frequenzstrategie | festes V21-M | strukturgetreuer Zufall Ø |
+|---|---:|---:|---:|
+| Durchschnitt bester Treffer | 2,3834 | 2,7258 | 2,7416 |
+| Ziehungen mit mindestens 3 Treffern | 1.469 | 2.760 | 2.818,3 |
+| Ziehungen mit mindestens 4 Treffern | 112 | 193 | 198,5 |
+| Ziehungen mit mindestens 5 Treffern | 3 | 4 | 4,4 |
+| Ziehungen mit 6 Treffern | 0 | 0 | 0 |
+
+Paarweiser Vergleich Frequenzstrategie gegen V21-M: Frequenzstrategie besser in 558 Testziehungen, Gleichstand in 1.674, schlechter in 1.842.
+
+**Einordnung:** V21-M übertrifft die einfache Frequenzstrategie, liegt in diesem Test aber leicht unter dem Durchschnitt der strukturgetreuen Zufallspermutationen. Das ist ein wichtiger Gegencheck: Die verbesserte exakte Kombinationsabdeckung ist eine Eigenschaft der 48-Feld-Struktur und kein Beleg dafür, dass gerade diese konkreten Zahlenlabels künftige Ziehungen besser treffen. Es wurden keine p-Werte oder Signifikanzbehauptungen berechnet.
