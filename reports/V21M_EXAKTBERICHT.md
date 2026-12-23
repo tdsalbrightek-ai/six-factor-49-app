@@ -538,3 +538,27 @@ Alle 80 zurückbehaltenen Kandidaten wurden exakt geprüft. Die besten Werte je 
 - 20270323: 9.654.093 (+118)
 
 Damit wurde der bereits archivierte 9.654.093-Wert reproduziert, aber kein neuer höherer Wert gefunden. Die Entscheidung zwischen Standard und 5+-gewichteter Alternative bleibt unverändert.
+
+
+
+## Vertiefte Top-K-Runde 4 – neuer Exact-Max-Kandidat
+
+Die vier Seeds 20270324–20270327 wurden mit 2.400 Restarts, 120.000 Screening-Ziehungen und jeweils 30 exakt enumerierten Kandidaten geprüft:
+
+| Seed | Bester exakter 3+-Wert | Differenz zum aktiven Standard |
+|---|---:|---:|
+| 20270324 | 9.654.041 | +66 |
+| 20270325 | 9.654.322 | +347 |
+| 20270326 | **9.654.386** | **+411** |
+| 20270327 | 9.653.976 | +1 |
+
+Der Seed-20270326-Kandidat 001 wurde unabhängig strukturell und exakt bestätigt. Datei: [portfolio-v21m-deep-seed20270326-candidate001.csv](../candidates/portfolio-v21m-deep-seed20270326-candidate001.csv).
+
+Sein exaktes Histogramm: 0 Treffer 0; 1 Treffer 0; 2 Treffer 4.329.430; 3 Treffer 8.991.794; 4 Treffer 650.160; 5 Treffer 12.384; 6 Treffer 48. Gesamt 13.983.816; mindestens 3: 9.654.386.
+
+Historischer Vergleich zum aktiven Standard:
+- Kernserie: 3+ 3.502 statt 3.501; 4+ 225 statt 229; 5+ 6 statt 6.
+- Vollserie: 3+ 4.521 statt 4.522; 4+ 300 statt 302; 5+ 9 statt 9.
+- Mittlere beste Trefferzahl der Vollserie: 2,733151 statt 2,733607.
+
+Der Kandidat ist damit der bisher höchste exakte 3+-Wert (+411), verliert im historischen Rückblick aber zwei 4+-Sitzungen in der Vollserie und vier in der Kernserie; die mittlere beste Trefferzahl ist leicht niedriger. Er bleibt als Exact-Max-Alternative archiviert. Der aktive Standard 9.653.975 bleibt vorerst bestehen, weil er die ausgewogenere historische 3+/4+-Leistung zeigt. Die Abweichungen sind klein und nicht als Prognose zu verstehen.
