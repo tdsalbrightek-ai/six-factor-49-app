@@ -33,10 +33,10 @@ jobs:
           grep -Fx '5:12384' exact-v17.txt
           grep -Fx '6:48' exact-v17.txt
           grep -Fx 'total=13983816 ge3=9651113 ge4=662592 ge5=12432 six=48' exact-v17.txt
-      - name: V21-M corrected repartition smoke test
+      - name: V21-M randomized repartition screening
         run: |
           rm -f sf49-repair-candidate.csv
-          ./sf49_repair portfolio-v17.csv 10 1000 20261223 200000 | tee repair-smoke.txt
+          ./sf49_repair portfolio-v17.csv 100 5000 20261223 200000 | tee repair-smoke.txt
           grep -E 'valid_candidates=[1-9][0-9]*' repair-smoke.txt
           test -s sf49-repair-candidate.csv
       - name: Independently validate and exactly enumerate V21-M candidate
