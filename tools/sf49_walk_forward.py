@@ -31,7 +31,7 @@ def load_draws(path):
 def load_portfolio(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f, delimiter=";"))
-    fields = [sorted(int(r[f"Zahl_{i}"]) for i in range(1, 7)) for r in rows]
+    fields = [sorted(int(r[f"Zahl{i}"]) for i in range(1, 7)) for r in rows]
     if len(fields) != 48 or len({tuple(x) for x in fields}) != 48:
         raise ValueError("V21-M must contain 48 unique fields")
     if any(len(set(x)) != 6 or any(n < 1 or n > 49 for n in x) for x in fields):
