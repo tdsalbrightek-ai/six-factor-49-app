@@ -15,6 +15,16 @@ for index, script in enumerate(scripts):
     Path(name).unlink(missing_ok=True)
     assert result.returncode == 0, f"JavaScript syntax error in script {index}: {result.stderr}"
 
+cosmos = (root / "cosmos-engine.js").read_text(encoding="utf-8")
+with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as f:
+    f.write(cosmos)
+    name = f.name
+result = subprocess.run(["node", "--check", name], capture_output=True, text=True)
+Path(name).unlink(missing_ok=True)
+assert result.returncode == 0, f"COSMOS JavaScript syntax error: {result.stderr}"
+assert "function dftPower(" in cosmos and "function graphStats(" in cosmos and "function kalmanRate(" in cosmos and "function monteCarlo(" in cosmos, "COSMOS analysis methods are incomplete"
+assert 'src="./cosmos-engine.js"' in html and 'id="runCosmos"' in html, "COSMOS engine is not linked from the app"
+
 with (root / "historical-draws-1955-2026.csv").open(encoding="utf-8", newline="") as f:
     draws = list(csv.DictReader(f, delimiter=";"))
 assert len(draws) == 5074, f"Expected 5074 draws, got {len(draws)}"
