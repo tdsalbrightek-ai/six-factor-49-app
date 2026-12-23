@@ -93,7 +93,7 @@ jobs:
               header,rows,delim=read_rows(path)
               date_i=next(i for i,h in enumerate(header) if "datum" in h)
               zz_i=field_index(header,r"zusatz|\bzz\b")
-              sz_i=field_index(header,r"superzahl|^sz$")
+              sz_i=field_index(header,r"superzahl|^sz$|^s$")
               for row in rows:
                   if len(row)<=date_i:continue
                   dt=norm_date(row[date_i])
@@ -110,20 +110,32 @@ jobs:
                   all_source.append((dt,nums,zz,sz))
               print(f"SOURCE {path.name}: header={header}; ZZ-column={zz_i}; SZ-column={sz_i}; parsed_rows={len(all_source)}")
           by_key={}
-          for item in all_source:by_key.setdefault((item[0],item[1]),[]).append(item)
+          by_numbers={}
+          for item in all_source:
+              by_key.setdefault((item[0],item[1]),[]).append(item)
+              by_numbers.setdefault(item[1],[]).append(item)
           project=[]
           with open("historical-draws-1955-2026.csv",encoding="utf-8-sig",newline="") as f:
               project=list(csv.DictReader(f,delimiter=";"))
-          enriched=[];missing=[];ambiguous=[]
+          enriched=[];missing=[];ambiguous=[];date_mismatches=[];zz_mismatches=[];sz_mismatches=[]
           for row in project:
               dt=row["Datum"]
               nums=tuple(sorted(int(row[f"Zahl_{i}"]) for i in range(1,7)))
               hits=by_key.get((dt,nums),[])
+              if not hits:
+                  near=[item for item in by_numbers.get(nums,[]) if abs((datetime.strptime(item[0],"%Y-%m-%d")-datetime.strptime(dt,"%Y-%m-%d")).days)<=1]
+                  if len(near)==1:
+                      hits=near
+                      date_mismatches.append((dt,near[0][0],nums))
               if len(hits)!=1:
                   (missing if not hits else ambiguous).append((dt,nums,len(hits)))
                   zz=sz=""
               else:
-                  _,_,zz,sz=hits[0]
+                  source_dt,_,zz,sz=hits[0]
+                  existing_zz=row.get("Zusatzzahl","").strip()
+                  existing_sz=row.get("Superzahl","").strip()
+                  if existing_zz and existing_zz!=zz:zz_mismatches.append((dt,existing_zz,zz))
+                  if existing_sz and existing_sz!=sz:sz_mismatches.append((dt,existing_sz,sz))
               enriched.append([dt,*nums,zz,sz])
           with open("historical-draws-enriched.csv","w",encoding="utf-8",newline="") as f:
               w=csv.writer(f,delimiter=";")
@@ -138,6 +150,12 @@ jobs:
             "matched_exactly":len(project)-len(missing)-len(ambiguous),
             "missing_matches":len(missing),
             "ambiguous_matches":len(ambiguous),
+            "one_day_source_date_mismatches":len(date_mismatches),
+            "one_day_source_date_examples":date_mismatches[:10],
+            "existing_zz_mismatches":len(zz_mismatches),
+            "existing_sz_mismatches":len(sz_mismatches),
+            "existing_zz_mismatch_examples":zz_mismatches[:10],
+            "existing_sz_mismatch_examples":sz_mismatches[:10],
             "project_rows_with_zz":zz_count,
             "project_rows_with_superzahl":sz_count,
             "first_zz_date":next((r[0] for r in enriched if r[7]),None),
@@ -147,8 +165,8 @@ jobs:
           }
           Path("official-zusatzzahl-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(json.dumps(report,indent=2,ensure_ascii=False))
-          if missing or ambiguous:
-              raise SystemExit("Official archive does not map one-to-one to all project draws; do not promote enriched data")
+          if missing or ambiguous or zz_mismatches or sz_mismatches:
+              raise SystemExit("Official archive comparison found unmatched or conflicting draws; do not promote enriched data")
           if zz_count==0:
               raise SystemExit("Official archive yielded no Zusatzzahl values")
           PY
