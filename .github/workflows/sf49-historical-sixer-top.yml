@@ -25,7 +25,7 @@ jobs:
           g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_historical_sixer_top tools/sf49_historical_sixer_top.cpp
       - name: Search four-field repairs that force a historical draw
         run: |
-          ./sf49_historical_sixer_top portfolio-v21m-exact.csv historical-draws-6aus49-complete-1955-2026.csv 100 40000 20270320 25000 20 | tee historical-sixer-top.txt
+          ./sf49_historical_sixer_top portfolio-v21m-exact.csv historical-draws-6aus49-complete-1955-2026.csv 50 40000 20270320 50000 20 | tee historical-sixer-top.txt
           test -s historical-sixer-top.tsv
       - name: Exactly enumerate and backtest all forced historical sixer candidates
         if: hashFiles('historical-sixer-candidate-*.csv') != ''
