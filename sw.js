@@ -1,5 +1,5 @@
-const CACHE='sf49-v21m-app-cosmos3';
-const CORE=['./','./index.html','./cosmos-engine.js','./manifest.webmanifest','./portfolio-v17.csv','./portfolio-v21m-exact.csv','./portfolio-v21m-historical-sixer.csv','./historical-draws-1955-2026.csv','./historical-draws-wednesday-legacy-1986-2000.csv','./historical-draws-6aus49-complete-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
+const CACHE='sf49-v21m-app-cosmos4';
+const CORE=['./','./index.html','./cosmos-engine.js','./manifest.webmanifest','./portfolio-v17.csv','./portfolio-v21m-exact.csv','./portfolio-v21m-historical-sixer.csv','./candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv','./candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv','./historical-draws-1955-2026.csv','./historical-draws-wednesday-legacy-1986-2000.csv','./historical-draws-6aus49-complete-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
  self.skipWaiting();
