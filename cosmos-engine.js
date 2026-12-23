@@ -91,7 +91,8 @@ function buildCosmosPortfolio(train){
   const events=train.map(d=>d.numbers.includes(n)?1:0);
   const k=kalmanRate(events).rate;
   const deg=edge[n].reduce((a,b)=>a+b,0);
-  const centered=events.map(v=>v-events.reduce((a,b)=>a+b,0)/events.length);
+  const recent=events.slice(-256),recentMean=recent.reduce((a,b)=>a+b,0)/recent.length;
+  const centered=recent.map(v=>v-recentMean);
   const peak=dftPower(centered).slice(0,1)[0]?.power||0;
   metrics.push({n,f:freq[n]/(train.length*6),k,g:deg/(train.length*15),s:Math.log1p(peak)});
  }
