@@ -50,7 +50,7 @@ jobs:
           active=exact("exact-active.txt")
           summary={"exact_ge3":{"active":active}}
           for label in ("candidate16","candidate19"):
-              summary["exact_ge3"][label]=exact(f"candidates/portfolio-v21m-topk-{('20270316-seed-16-field018' if label=='candidate16' else '20270319-seed-19-field013')}.csv.exact.txt")
+              summary["exact_ge3"][label]=exact(f"portfolio-v21m-topk-{('20270316-seed-16-field018' if label=='candidate16' else '20270319-seed-19-field013')}.csv.exact.txt")
           for scope in ("core","complete"):
               a=json.load(open(f"active-{scope}.json",encoding="utf-8"))["v21m"]
               summary[scope]={"active":a}
@@ -72,8 +72,8 @@ jobs:
             candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv
             active-validation.txt
             exact-active.txt
-            candidates/*.validate.txt
-            candidates/*.exact.txt
+            *.validate.txt
+            *.exact.txt
             active-core.json
             active-complete.json
             candidate16-core.json
