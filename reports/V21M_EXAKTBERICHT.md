@@ -526,3 +526,15 @@ Die historischen Unterschiede des aktiven Standards wurden zusätzlich mit zweis
 | 6+-McNemar | 1,0000 | 1,0000 |
 
 Alle BH-korrigierten q-Werte betragen 1,0000; kein Test erreicht das vorab gesetzte Ziel q < 0,01. Die beobachteten historischen Abweichungen zwischen V17 und V21-M sind damit statistisch nicht signifikant. Die exakte kombinatorische Abdeckung bleibt ein reproduzierbarer mathematischer Vergleich fester Portfolios, aber die Backtests liefern keinen statistischen Nachweis einer zukünftigen Vorteilhaftigkeit.
+
+
+
+## Top-K-Runde 3 – Seeds 20270320 bis 20270323
+
+Alle 80 zurückbehaltenen Kandidaten wurden exakt geprüft. Die besten Werte je Seed:
+- 20270320: 9.654.041 (+66 zum aktiven Standard)
+- 20270321: 9.653.976 (+1)
+- 20270322: 9.654.041 (+66)
+- 20270323: 9.654.093 (+118)
+
+Damit wurde der bereits archivierte 9.654.093-Wert reproduziert, aber kein neuer höherer Wert gefunden. Die Entscheidung zwischen Standard und 5+-gewichteter Alternative bleibt unverändert.
