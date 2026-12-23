@@ -1,5 +1,5 @@
-const CACHE='sf49-v18-8-app-cosmos1';
-const CORE=['./','./index.html','./cosmos-engine.js','./manifest.webmanifest','./portfolio-v17.csv','./historical-draws-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
+const CACHE='sf49-v21m-app-cosmos1';
+const CORE=['./','./index.html','./cosmos-engine.js','./manifest.webmanifest','./portfolio-v17.csv','./portfolio-v21m-exact.csv','./historical-draws-1955-2026.csv','./historical-draws-metadata.json','./historical-prizes.csv','./icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
  self.skipWaiting();
