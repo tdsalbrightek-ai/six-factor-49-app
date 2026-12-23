@@ -1,0 +1,85 @@
+name: SIX FACTOR 49 top-K candidate pairwise historical audit
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv'
+      - 'candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv'
+      - 'portfolio-v21m-exact.csv'
+      - 'tools/sf49_audit.cpp'
+      - 'tools/sf49_historical_backtest.py'
+      - '.github/workflows/sf49-topk-pair-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile exact audit
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+      - name: Validate and exactly enumerate standard and both candidates
+        run: |
+          ./sf49_audit validate portfolio-v21m-exact.csv | tee active-validation.txt
+          for f in candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv; do
+            ./sf49_audit validate "$f" | tee "${f##*/}.validate.txt"
+            ./sf49_audit exact "$f" | tee "${f##*/}.exact.txt"
+            grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' "${f##*/}.exact.txt"
+          done
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-active.txt
+      - name: Historical backtests on core and complete series
+        run: |
+          python tools/sf49_historical_backtest.py --draw-file historical-draws-1955-2026.csv --out-file active-core.json
+          python tools/sf49_historical_backtest.py --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file active-complete.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv --draw-file historical-draws-1955-2026.csv --out-file candidate16-core.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file candidate16-complete.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv --draw-file historical-draws-1955-2026.csv --out-file candidate19-core.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file candidate19-complete.json
+      - name: Compare historical results and exact deltas
+        run: |
+          python - <<'PY'
+          import json,re
+          def exact(path):
+              s=open(path,encoding="utf-8").read()
+              m=re.search(r"total=13983816 ge3=(\d+)",s)
+              return int(m.group(1))
+          active=exact("exact-active.txt")
+          summary={"exact_ge3":{"active":active}}
+          for label in ("candidate16","candidate19"):
+              summary["exact_ge3"][label]=exact(f"candidates/portfolio-v21m-topk-{('20270316-seed-16-field018' if label=='candidate16' else '20270319-seed-19-field013')}.csv.exact.txt")
+          for scope in ("core","complete"):
+              a=json.load(open(f"active-{scope}.json",encoding="utf-8"))["v21m"]
+              summary[scope]={"active":a}
+              for label in ("candidate16","candidate19"):
+                  p=json.load(open(f"{label}-{scope}.json",encoding="utf-8"))["v21m"]
+                  keys=("draws_with_at_least_3","draws_with_at_least_4","draws_with_at_least_5","draws_with_6","mean_best_hits_per_draw")
+                  summary[scope][label]={k:p[k] for k in keys}
+              print(scope,json.dumps(summary[scope],ensure_ascii=False))
+          print("exact",json.dumps(summary["exact_ge3"]))
+          json.dump(summary,open("topk-pair-comparison.json","w",encoding="utf-8"),indent=2,ensure_ascii=False)
+          PY
+      - name: Upload pairwise candidate audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-topK-pairwise-candidate-audit
+          path: |
+            candidates/portfolio-v21m-topk-20270316-seed-16-field018.csv
+            candidates/portfolio-v21m-topk-20270319-seed-19-field013.csv
+            active-validation.txt
+            exact-active.txt
+            candidates/*.validate.txt
+            candidates/*.exact.txt
+            active-core.json
+            active-complete.json
+            candidate16-core.json
+            candidate16-complete.json
+            candidate19-core.json
+            candidate19-complete.json
+            topk-pair-comparison.json
+          if-no-files-found: warn
+          retention-days: 90
