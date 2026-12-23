@@ -48,10 +48,14 @@ assert 'id="ticketPhoto"' in html and 'capture="environment"' in html, "Ticket p
 assert 'id="ticketPreview"' in html and 'id="ticketApply"' in html, "Ticket photo preview or import action is missing"
 assert "FileReader" in html and "ticketNumbers" in html, "Ticket photo preview or manual number confirmation is missing"
 sw = (root / "sw.js").read_text(encoding="utf-8")
-assert "sf49-v18-7-app" in sw, "Service worker cache version was not bumped"
+assert "sf49-v18-8-app" in sw, "Service worker cache version was not bumped"
 assert all(asset in sw for asset in ["historical-draws-1955-2026.csv", "portfolio-v17.csv", "historical-prizes.csv"]), "Service worker core cache misses a data file"
 
 print("PASS: JavaScript syntax, 5,074 draws, 3,188 Superzahlen, 48 unique V17 fields, PWA assets.")
 
 assert "dashboard-hero" in html and "data-go=\"labor\"" in html, "V18.7 dashboard hero or quick action is missing"
-assert "V18.7 TEST" in html, "V18.7 build label is missing"
+assert "V18.8 TEST" in html, "V18.7 build label is missing"
+
+assert 'id="runWalkForward"' in html and "function runWalkForward()" in html, "V18.8 walk-forward runner is missing"
+assert "function buildFrequencyPortfolio(train)" in html and "history.slice(0,start)" in html, "Walk-forward training window is missing"
+assert "startSize=1000,testSize=100" in html and "scorePortfolioOn(T,test)" in html, "Walk-forward parameters or fixed V17 baseline are missing"
