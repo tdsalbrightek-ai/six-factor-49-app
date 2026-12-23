@@ -194,6 +194,12 @@ Maximaltreffer-Histogramm:
 - V17: 2 Treffer = 1.593; 3 Treffer = 3.261; 4 Treffer = 215; 5 Treffer = 5; 6 Treffer = 0.
 - V21-M: 2 Treffer = 1.597; 3 Treffer = 3.241; 4 Treffer = 230; 5 Treffer = 6; 6 Treffer = 0.
 
+Paarweiser Vergleich der jeweils besten Trefferzahl pro Ziehung:
+- V21-M besser als V17: 427 Ziehungen
+- Gleichstand: 4.237 Ziehungen
+- V21-M schlechter als V17: 410 Ziehungen
+- Differenzverteilung: −2 Treffer in 6 Ziehungen, −1 in 404, +1 in 425 und +2 in 2 Ziehungen.
+
 **Einordnung:** Im historischen Datensatz hat V21-M vier Ziehungen weniger mit mindestens 3 Treffern, aber 16 mehr mit mindestens 4 Treffern und eine mehr mit mindestens 5 Treffern; der Durchschnitt der besten Trefferzahl liegt um 0,002562 höher. Das ist ein gemischtes, rein rückblickendes Ergebnis. Es widerlegt jede Behauptung, V21-M sei bei allen historischen Ziehungen überlegen, und ist keine Prognose für zukünftige Ziehungen.
 
 
