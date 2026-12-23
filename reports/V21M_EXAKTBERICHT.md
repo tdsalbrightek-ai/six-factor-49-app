@@ -10,15 +10,15 @@ Universe: all 13,983,816 distinct six-number combinations from 1–49.
 |---|---:|---:|
 | 0 matches | 0 | 0 |
 | 1 match | 0 | 0 |
-| 2 matches | 4,332,703 | 4,332,096 |
-| 3 matches | 8,988,521 | 8,989,128 |
+| 2 matches | 4,332,703 | 4,330,876 |
+| 3 matches | 8,988,521 | 8,990,348 |
 | 4 matches | 650,160 | 650,160 |
 | 5 matches | 12,384 | 12,384 |
 | 6 matches | 48 | 48 |
 | Total | 13,983,816 | 13,983,816 |
-| At least 3 | 9,651,113 | 9,651,720 |
+| At least 3 | 9,651,113 | 9,652,940 |
 
-V21-M exact difference for at least 3 matches: +804 combinations versus V17.
+V21-M exact difference for at least 3 matches: +1,827 combinations versus V17.
 
 ## Structural checks
 
