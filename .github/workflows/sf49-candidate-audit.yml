@@ -5,7 +5,6 @@ on:
     branches: [finalization]
     paths:
       - 'candidates/portfolio-v21m-topk-seed20270318.csv'
-      - 'portfolio-v21m-exact.csv'
       - 'portfolio-v17.csv'
       - 'tools/sf49_audit.cpp'
       - 'tools/sf49_historical_backtest.py'
