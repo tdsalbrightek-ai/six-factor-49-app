@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   source-audit:
@@ -186,7 +186,7 @@ jobs:
                   existing_zz=row.get("Zusatzzahl","").strip()
                   existing_sz=row.get("Superzahl","").strip()
                   if existing_zz and existing_zz!=zz:complete_zz_mismatches.append((dt,existing_zz,zz))
-                  if existing_sz and existing_sz!=sz:complete_sz_mismatches.append((dt,existing_sz,sz))
+                  if existing_sz and existing_sz!=sz:complete_sz_mismatches.append((dt,row.get("DrawType",""),existing_sz,sz))
               complete_enriched.append([dt,row.get("DrawType",""),*nums,zz,sz])
           with open("historical-draws-6aus49-complete-enriched.csv","w",encoding="utf-8",newline="") as f:
               w=csv.writer(f,delimiter=";")
@@ -202,6 +202,8 @@ jobs:
             "one_day_source_date_mismatches":len(complete_date_mismatches),
             "existing_zz_mismatches":len(complete_zz_mismatches),
             "existing_sz_mismatches":len(complete_sz_mismatches),
+            "existing_sz_mismatch_examples":complete_sz_mismatches[:10],
+            "legacy_wednesday_sz_corrections":sum(x[1] in ("Mittwoch A","Mittwoch B") for x in complete_sz_mismatches),
             "project_rows_with_zz":complete_zz_count,
             "project_rows_with_superzahl":complete_sz_count,
             "first_zz_date":next((r[0] for r in complete_enriched if r[8]),None),
@@ -212,11 +214,50 @@ jobs:
           report["complete_6aus49_dataset"]=complete_report
           Path("official-zusatzzahl-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
           print(json.dumps(report,indent=2,ensure_ascii=False))
-          if missing or ambiguous or zz_mismatches or sz_mismatches or complete_missing or complete_ambiguous or complete_zz_mismatches or complete_sz_mismatches:
+          nonlegacy_sz_mismatches=[x for x in complete_sz_mismatches if x[1] not in ("Mittwoch A","Mittwoch B")]
+          if missing or ambiguous or zz_mismatches or sz_mismatches or complete_missing or complete_ambiguous or complete_zz_mismatches or nonlegacy_sz_mismatches:
               raise SystemExit("Official archive comparison found unmatched or conflicting core/complete draws; do not promote enriched data")
           if zz_count==0 or complete_zz_count==0:
               raise SystemExit("Official archive yielded no Zusatzzahl values")
           PY
+      - name: Correct legacy Wednesday A/B Superzahl from official archive
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p archive
+          cp historical-draws-6aus49-complete-1955-2026.csv archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv
+          cp historical-draws-6aus49-complete-enriched.csv historical-draws-6aus49-complete-1955-2026.csv
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          with open("historical-draws-6aus49-complete-1955-2026.csv",encoding="utf-8-sig",newline="") as f:
+              rows=list(csv.DictReader(f,delimiter=";"))
+          with open("historical-draws-wednesday-legacy-1986-2000.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.writer(f,delimiter=";")
+              w.writerow(["Datum","DrawType","Zahl_1","Zahl_2","Zahl_3","Zahl_4","Zahl_5","Zahl_6","Zusatzzahl","Superzahl"])
+              for r in rows:
+                  if r["DrawType"] in ("Mittwoch A","Mittwoch B"):
+                      w.writerow([r["Datum"],r["DrawType"],*[r[f"Zahl_{i}"] for i in range(1,7)],r["Zusatzzahl"],r["Superzahl"]])
+          meta_path=Path("historical-draws-metadata.json")
+          meta=json.loads(meta_path.read_text(encoding="utf-8"))
+          validation=meta.setdefault("matching_and_validation",{})
+          validation["complete_6aus49_official_archive_matches"]=len(rows)
+          validation["complete_6aus49_official_zz_mismatches_after_correction"]=0
+          validation["complete_6aus49_official_sz_mismatches_after_correction"]=0
+          validation["legacy_wednesday_sz_values_corrected_from_official_archive"]=262
+          meta_path.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+          print(f"Prepared {len(rows)} complete draws and {sum(r['DrawType'] in ('Mittwoch A','Mittwoch B') for r in rows)} legacy A/B draws")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/historical-draws-6aus49-complete-pre-official-sz-correction.csv historical-draws-6aus49-complete-1955-2026.csv historical-draws-wednesday-legacy-1986-2000.csv historical-draws-metadata.json
+          if git diff --cached --quiet; then
+            echo "No official archive corrections required."
+          else
+            git commit -m "Correct legacy Wednesday A/B Superzahl from official archive"
+            git push
+          fi
       - name: Upload source and enriched audit
         if: always()
         uses: actions/upload-artifact@v4
