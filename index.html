@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="SIX FACTOR 49 – transparente LOTTO-6aus49 Analyse- und Test-App">
-<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18 Testversion</title>
+<link rel="manifest" href="manifest.webmanifest"><title>SIX FACTOR 49 – V18.4 Testversion</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1220;--panel:#151f31;--panel2:#1d2a40;--txt:#f4f7fb;--muted:#a8b4c7;--line:#2c3b53;--green:#70d6b1;--gold:#f2c879;--red:#f29c9c}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c,var(--bg) 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -131,7 +131,7 @@ label{font-size:12px}
 
 </style></head>
 <body>
-<header><h1>SIX FACTOR 49</h1><p>V18-Testzweig · erweiterte Statistik & nachvollziehbare Analysen</p></header>
+<header><h1>SIX FACTOR 49</h1><p>V18.4-Testzweig · technische Stabilisierung & nachvollziehbare Analysen</p></header>
 <main>
 <div class="notice"><b>TESTVERSION – keine Spielvermittlung.</b> Keine Gewinnversprechen. Jede gültige 6er-Kombination hat bei einer fairen Ziehung dieselbe Chance. Statistische Auswertungen beschreiben nur die Vergangenheit.</div>
 <nav>
@@ -207,7 +207,7 @@ function renderDrawCountdown(){
  time.textContent='Ziehung um '+next.drawTime+' Uhr · Annahmeschluss in Baden-Württemberg: '+next.cutoff+' Uhr';
  upcoming.innerHTML=list.map((item,i)=>'<div class="tip"><div><b>'+(i+1)+'. '+item.dayName+'</b><div class="small">'+item.date.toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+'</div></div><b>'+item.drawTime+' Uhr</b></div>').join('');
 }
-function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
+async function loadPortfolio(){try{const r=await fetch('./portfolio-v17.csv',{cache:'no-store'});if(!r.ok)throw Error('CSV nicht verfügbar');const lines=(await r.text()).trim().split(/\r?\n/);const rows=lines.slice(1).map(line=>line.split(';').map(Number));T=rows.map(x=>({tip:x[0],numbers:x.slice(1,7)}));if(T.length!==48||T.some(t=>t.numbers.length!==6||new Set(t.numbers).size!==6||t.numbers.some(n=>n<1||n>49)))throw Error('Portfolio-Prüfung fehlgeschlagen');renderTips();calculateBacktest();}catch(e){$('#alltips').textContent='Portfolio konnte nicht geladen werden: '+e.message;}}
  
 async function loadHistory(){
  try{
