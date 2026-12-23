@@ -4,7 +4,7 @@ on:
   push:
     branches: [finalization]
     paths:
-      - 'candidates/portfolio-v21m-topk-seed20270316.csv'
+      - 'candidates/portfolio-v21m-sixfield-seed20270307.csv'
       - 'portfolio-v17.csv'
       - 'tools/sf49_audit.cpp'
       - 'tools/sf49_historical_backtest.py'
@@ -24,11 +24,11 @@ jobs:
       - name: Validate active and candidate portfolios
         run: |
           ./sf49_audit validate portfolio-v21m-exact.csv | tee active-validation.txt
-          ./sf49_audit validate candidates/portfolio-v21m-topk-seed20270316.csv | tee candidate-validation.txt
+          ./sf49_audit validate candidates/portfolio-v21m-sixfield-seed20270307.csv | tee candidate-validation.txt
       - name: Independently enumerate active and candidate portfolios
         run: |
           ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-active.txt
-          ./sf49_audit exact candidates/portfolio-v21m-topk-seed20270316.csv | tee exact-candidate.txt
+          ./sf49_audit exact candidates/portfolio-v21m-sixfield-seed20270307.csv | tee exact-candidate.txt
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-active.txt
           grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-candidate.txt
       - name: Require strict exact improvement over active best
@@ -40,9 +40,9 @@ jobs:
       - name: Historical backtest active and candidate on both datasets
         run: |
           python tools/sf49_historical_backtest.py --draw-file historical-draws-1955-2026.csv --out-file backtest-active-core.json
-          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-seed20270316.csv --draw-file historical-draws-1955-2026.csv --out-file backtest-candidate-core.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-sixfield-seed20270307.csv --draw-file historical-draws-1955-2026.csv --out-file backtest-candidate-core.json
           python tools/sf49_historical_backtest.py --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-active-complete.json
-          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-seed20270316.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-candidate-complete.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-sixfield-seed20270307.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-candidate-complete.json
       - name: Compare historical backtests
         run: |
           python - <<'PY'
@@ -60,9 +60,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SIX-FACTOR-49-candidate-20270316-independent-verification
+          name: SIX-FACTOR-49-candidate-20270307-independent-verification
           path: |
-            candidates/portfolio-v21m-topk-seed20270316.csv
+            candidates/portfolio-v21m-sixfield-seed20270307.csv
             active-validation.txt
             candidate-validation.txt
             exact-active.txt
