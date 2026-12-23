@@ -42,8 +42,8 @@ jobs:
         run: |
           python tools/sf49_historical_backtest.py --draw-file historical-draws-1955-2026.csv --out-file backtest-active-core.json
           python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-seed20270318.csv --draw-file historical-draws-1955-2026.csv --out-file backtest-candidate-core.json
-          python tools/sf49_historical_backtest.py --portfolio portfolio-v21m-exact.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-active-complete.json
-          python tools/sf49_historical_backtest.py --portfolio candidates/portfolio-v21m-topk-seed20270318.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-candidate-complete.json
+          python tools/sf49_historical_backtest.py --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-active-complete.json
+          python tools/sf49_historical_backtest.py --v21m-portfolio candidates/portfolio-v21m-topk-seed20270318.csv --draw-file historical-draws-6aus49-complete-1955-2026.csv --out-file backtest-candidate-complete.json
       - name: Compare historical backtests
         run: |
           python - <<'PY'
