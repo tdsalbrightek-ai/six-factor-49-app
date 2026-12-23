@@ -27,7 +27,7 @@ function dftPower(x){
    }
   }
  }
- const out=[];for(let k=1;k<=Math.floor(size/2);k++)out.push({k,period:n/k,power:(re[k]*re[k]+im[k]*im[k])/n});
+ const out=[];for(let k=1;k<=Math.floor(size/2);k++)out.push({k,period:size/k,power:(re[k]*re[k]+im[k]*im[k])/n});
  return out.sort((a,b)=>b.power-a.power);
 }
 function kalmanRate(events){
@@ -70,10 +70,10 @@ function run(){
   const peaks=spectral.filter(x=>x.peak).sort((a,b)=>b.peak.power-a.peak.power).slice(0,5);
   const kalman=series.map(s=>({n:s.n,...kalmanRate(s.events)})).sort((a,b)=>b.rate-a.rate);
   const events=data.map(d=>d.numbers.includes(1)?1:0),observed=events.reduce((a,b)=>a+b,0);
-  const p=monteCarlo(events,observed,5000,490049);
+  const mc=monteCarlo(events,5000,490049);
   const topFreq=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>freq[b]-freq[a]||a-b).slice(0,10);
   const topGraph=graph.edges.slice(0,5).map(e=>e.a+'–'+e.b+' ('+e.w+'×)').join(', ');
-  out.innerHTML='<div class="result"><b>Datengrundlage</b><p>'+data.length.toLocaleString('de-DE')+' Ziehungen · '+data[0].date+' bis '+data[data.length-1].date+'</p><div class="tip"><span>Häufigste Zahlen (rein historisch)</span><b>'+topFreq.join(', ')+'</b></div><div class="tip"><span>Stärkste Zahlenpaare im Netzwerk</span><b>'+topGraph+'</b></div><div class="tip"><span>Stärkste DFT-Spektralpeaks</span><b>'+peaks.map(x=>x.n+': Periode '+fmt(x.peak.period)).join(' · ')+'</b></div><div class="tip"><span>Kalman-Schätzer – höchste geglättete Raten</span><b>'+kalman.slice(0,5).map(x=>x.n+' ('+fmt(x.rate*100)+' %)').join(' · ')+'</b></div><div class="tip"><span>Monte-Carlo-Nullmodell für Zahl 1</span><b>p≈'+fmt(p)+'</b></div><p class="small">Interpretation: Das Netzwerk zählt gemeinsame Vorkommen, die DFT sucht periodische Komponenten und der Kalman-Filter glättet eine zeitabhängige Trefferquote. Der Monte-Carlo-Wert ist ein Permutationstest auf serielle Abhängigkeit (Lag-1-Autokorrelation) der Zahl 1, kein Nachweis eines Musters. Bei 49 Zahlen und vielen getesteten Frequenzen wären Mehrfachtests und unabhängige Validierung zwingend.</p><p class="small">Wichtig: Diese erste COSMOS-Version ist ein Diagnose-Labor, noch keine freigegebene Tippstrategie. Die Methoden dürfen erst nach vorab festgelegter Walk-forward-Prüfung mit V17 und Zufallsportfolios bewertet werden.</p></div>';
+  out.innerHTML='<div class="result"><b>Datengrundlage</b><p>'+data.length.toLocaleString('de-DE')+' Ziehungen · '+data[0].date+' bis '+data[data.length-1].date+'</p><div class="tip"><span>Häufigste Zahlen (rein historisch)</span><b>'+topFreq.join(', ')+'</b></div><div class="tip"><span>Stärkste Zahlenpaare im Netzwerk</span><b>'+topGraph+'</b></div><div class="tip"><span>Stärkste DFT-Spektralpeaks</span><b>'+peaks.map(x=>x.n+': Periode '+fmt(x.peak.period)).join(' · ')+'</b></div><div class="tip"><span>Kalman-Schätzer – höchste geglättete Raten</span><b>'+kalman.slice(0,5).map(x=>x.n+' ('+fmt(x.rate*100)+' %)').join(' · ')+'</b></div><div class="tip"><span>Monte-Carlo-Nullmodell für Zahl 1</span><b>p≈'+fmt(mc.p)+' (Lag-1='+fmt(mc.observed)+')</b></div><p class="small">Interpretation: Das Netzwerk zählt gemeinsame Vorkommen, die DFT sucht periodische Komponenten und der Kalman-Filter glättet eine zeitabhängige Trefferquote. Der Monte-Carlo-Wert ist ein Permutationstest auf serielle Abhängigkeit (Lag-1-Autokorrelation) der Zahl 1, kein Nachweis eines Musters. Bei 49 Zahlen und vielen getesteten Frequenzen wären Mehrfachtests und unabhängige Validierung zwingend.</p><p class="small">Wichtig: Diese erste COSMOS-Version ist ein Diagnose-Labor, noch keine freigegebene Tippstrategie. Die Methoden dürfen erst nach vorab festgelegter Walk-forward-Prüfung mit V17 und Zufallsportfolios bewertet werden.</p></div>';
   status.textContent='COSMOS-Analyse abgeschlossen. Keine Daten oder V17-Tippfelder wurden verändert.';
  }catch(e){status.textContent='COSMOS-Analyse fehlgeschlagen: '+e.message;}
  finally{btn.disabled=false;}
