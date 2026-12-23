@@ -470,3 +470,20 @@ Historischer Backtest dieser Sondervariante über 6.588 Sitzungen:
 - sechs Treffer: 1 (V17: 0)
 
 Die Sondervariante erfüllt damit das historische Sechser-Ziel, hat aber eine geringere exakte Abdeckung und drei wiederholte Zahlenpaare. Sie bleibt eine separate Alternative; das strikte Portfolio bleibt der Standard-Beststand. Keine der beiden Varianten erhöht die Wahrscheinlichkeit einer zukünftigen Ziehung.
+
+
+
+## Sechs-Felder-Exact-Max-Kandidat – nicht als Standard übernommen
+
+Ein zusätzlicher K6-Reparaturlauf (Seed 20270307, 120 Restarts, 30.000 Screening-Ziehungen, Node-Limit 3.000.000) fand einen strukturell gültigen Kandidaten mit exakt 9.654.017 Kombinationen ab 3 Treffern. Das sind 42 mehr als beim aktiven Standardportfolio 9.653.975. Er ist in candidates/portfolio-v21m-sixfield-seed20270307-exactmax.csv archiviert und unabhängig zur Prüfung eingereicht.
+
+Der kleine exakte Vorteil geht mit einem historischen Tausch einher:
+
+| Vollserie 6.588 Sitzungen | Aktiver Standard | K6-Exact-Max |
+|---|---:|---:|
+| mindestens 3 Treffer | 4.522 | 4.509 |
+| mindestens 4 Treffer | 302 | 304 |
+| mindestens 5 Treffer | 9 | 8 |
+| Sechser | 0 | 0 |
+
+In der Kernserie erreicht der K6-Kandidat 3.489 Ziehungen mit 3+ Treffern, 231 mit 4+ und 5 mit 5+; der aktive Standard erreicht 3.501, 229 und 6. Der K6-Kandidat ist somit bei 4+ historisch leicht besser, aber bei 3+ und 5+ schlechter. Da der exakte Vorsprung nur 42 von 13.983.816 Kombinationen beträgt, bleibt der historisch ausgewogenere Kandidat 9.653.975 der aktive Standard. Der K6-Kandidat bleibt als exakte Alternative archiviert.
