@@ -13,6 +13,7 @@
 #include <random>
 #include <sstream>
 #include <set>
+#include <map>
 #include <string>
 #include <vector>
 using namespace std;
@@ -79,7 +80,7 @@ int main(int argc,char**argv){
  for(int i=0;i<48;i++)for(int a=0;a<6;a++)for(int b=0;b<a;b++)owner[base[i][a]][base[i][b]]=i,owner[base[i][b]][base[i][a]]=i;
  vector<HistoricalDraw> historical;
  ifstream in(argv[2]);if(!in){cerr<<"cannot open draw file\n";return 2;}
- string line;getline(in,line);set<Field> seen;
+ string line;getline(in,line);set<Field> seen;map<int,int> ownerDist,presentDist,bestHitDist;
  while(getline(in,line)){
   vector<string>f;stringstream ss(line);string x;while(getline(ss,x,';'))f.push_back(x);if(f.size()<8)continue;
   HistoricalDraw d;d.date=f[0];d.type=f[1];
@@ -87,12 +88,14 @@ int main(int argc,char**argv){
   if(!seen.insert(d.numbers).second)continue;
   set<int> owners;set<int> present;
   for(int a=0;a<6;a++)for(int b=0;b<a;b++)if(owner[d.numbers[a]][d.numbers[b]]>=0)owners.insert(owner[d.numbers[a]][d.numbers[b]]);
-  if(owners.size()!=4)continue;
+  ownerDist[(int)owners.size()]++;
   for(int idx:owners)for(int n:base[idx])present.insert(n);
-  if(present.size()!=6)continue;
-  int k=0;for(int v:owners)d.target[k++]=v;
+  if(owners.size()==4)presentDist[(int)present.size()]++;
   for(const auto&field:base){int hits=0;for(int n:field)if(find(d.numbers.begin(),d.numbers.end(),n)!=d.numbers.end())hits++;d.bestHits=max(d.bestHits,hits);}
-  if(d.bestHits>=4)historical.push_back(d);
+  if(owners.size()==4)bestHitDist[d.bestHits]++;
+  if(owners.size()!=4||present.size()!=6||d.bestHits<4)continue;
+  int k=0;for(int v:owners)d.target[k++]=v;
+  historical.push_back(d);
  }
  sort(historical.begin(),historical.end(),[](const auto&a,const auto&b){if(a.bestHits!=b.bestHits)return a.bestHits>b.bestHits;return a.date<b.date;});
  mt19937_64 rng(seed),dr(seed^0x9e3779b97f4a7c15ULL);vector<uint64_t>draws;draws.reserve(ns);for(int i=0;i<ns;i++)draws.push_back(drawMask(dr));
