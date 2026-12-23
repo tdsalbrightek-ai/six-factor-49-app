@@ -1,0 +1,77 @@
+name: SIX FACTOR 49 five-field exact refinement
+
+on:
+  push:
+    branches: [finalization]
+    paths:
+      - 'tools/sf49_audit.cpp'
+      - 'tools/sf49_repair5.cpp'
+      - 'portfolio-v21m-exact.csv'
+      - '.github/workflows/sf49-k5-refine.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refine:
+    name: Five-field refinement seed ${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [20270201, 20270202]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Compile exact audit and five-field search
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_audit tools/sf49_audit.cpp
+          g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -o sf49_repair5 tools/sf49_repair5.cpp
+      - name: Validate and exactly score current best
+        run: |
+          ./sf49_audit validate portfolio-v21m-exact.csv
+          ./sf49_audit exact portfolio-v21m-exact.csv | tee exact-baseline.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-baseline.txt
+      - name: Search five-field repartitions
+        id: search
+        shell: bash
+        run: |
+          rm -f sf49-repair-candidate.csv
+          ./sf49_repair5 portfolio-v21m-exact.csv 60 10000 ${{ matrix.seed }} 1000000 | tee repair5.txt
+          if [ -s sf49-repair-candidate.csv ]; then
+            echo "candidate_found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "candidate_found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate and exactly enumerate candidate
+        if: steps.search.outputs.candidate_found == 'true'
+        run: |
+          ./sf49_audit validate sf49-repair-candidate.csv
+          ./sf49_audit exact sf49-repair-candidate.csv | tee exact-candidate.txt
+          grep -E '^total=13983816 ge3=[0-9]+ ge4=662592 ge5=12432 six=48$' exact-candidate.txt
+      - name: Compare exact candidate with current best
+        if: steps.search.outputs.candidate_found == 'true'
+        id: compare
+        shell: bash
+        run: |
+          baseline_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-baseline.txt)
+          candidate_ge3=$(sed -nE 's/.*ge3=([0-9]+).*/\1/p' exact-candidate.txt)
+          echo "seed=${{ matrix.seed }} baseline_ge3=$baseline_ge3 candidate_ge3=$candidate_ge3"
+          if [ "$candidate_ge3" -gt "$baseline_ge3" ]; then
+            echo "improved=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "improved=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Archive only strict exact improvements
+        if: steps.compare.outputs.improved == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIX-FACTOR-49-five-field-improvement-${{ matrix.seed }}
+          path: |
+            sf49-repair-candidate.csv
+            repair5.txt
+            exact-baseline.txt
+            exact-candidate.txt
+          if-no-files-found: error
+          retention-days: 90
