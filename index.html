@@ -52,6 +52,43 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media(min-width:650px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}nav{justify-content:center}.card{padding:20px}}
 @media(max-width:380px){main{padding-left:10px;padding-right:10px}.card{padding:13px}.stats{gap:7px}.stat{padding:10px}nav .tab{min-width:70px;padding:9px 11px}}
 
+
+/* V18.2 – native-feeling mobile app shell */
+html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100dvh;width:100%;max-width:none;margin:0;padding:0 0 calc(82px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}
+header{max-width:920px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 10px}
+header h1{font-size:clamp(22px,6vw,29px);letter-spacing:.1em}
+header p{font-size:12px}
+main{width:100%;max-width:920px;margin:0 auto;padding:0 12px calc(22px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;top:auto;width:100%;max-width:920px;margin:0 auto;padding:9px 9px calc(9px + env(safe-area-inset-bottom));display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;align-items:center;background:rgba(7,15,27,.96);border-top:1px solid rgba(115,224,187,.22);border-bottom:0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);scrollbar-width:none;box-shadow:0 -8px 26px rgba(0,0,0,.24)}
+nav::-webkit-scrollbar{display:none}
+nav .tab{flex:0 0 auto;min-width:72px;min-height:46px;padding:8px 11px;border-radius:13px;font-size:11px;line-height:1.15;white-space:nowrap;background:#14243a;border:1px solid rgba(120,151,188,.18)}
+nav .tab.active{background:var(--green);color:#06241b;border-color:transparent;box-shadow:0 3px 14px #73e0bb30}
+.card{margin:10px 0;padding:15px;border-radius:17px}
+h2{font-size:16px}
+.notice{font-size:11px}
+input,select,.btn{font-size:16px;min-height:46px}
+label{font-size:12px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat b{font-size:clamp(19px,5vw,24px)}
+.stat span{font-size:11px}
+.ballrow{gap:6px}
+.ball,.sz{width:34px;height:34px}
+@media(min-width:700px){
+ body{padding-bottom:30px}
+ nav{position:sticky;top:0;bottom:auto;width:100%;max-width:920px;padding:9px 2px 12px;justify-content:center;background:rgba(8,17,31,.94);border-top:0;border-bottom:1px solid rgba(89,119,153,.22);box-shadow:none}
+ nav .tab{min-width:76px}
+}
+@media(max-width:380px){
+ main{padding-left:9px;padding-right:9px}
+ .card{padding:12px}
+ nav{padding-left:7px;padding-right:7px}
+ nav .tab{min-width:67px;padding:8px 9px}
+}
+@media(display-mode:standalone){
+ header{padding-top:calc(16px + env(safe-area-inset-top))}
+}
+
 </style></head>
 <body>
 <header><h1>SIX FACTOR 49</h1><p>V18-Testzweig · erweiterte Statistik & nachvollziehbare Analysen</p></header>
