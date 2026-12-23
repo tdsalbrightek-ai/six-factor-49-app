@@ -510,3 +510,19 @@ Beide Kandidaten haben identische historische Kennzahlen:
 | Mittlere beste Trefferzahl, Vollserie | 2,733607 | 2,732089 |
 
 Die Alternativen haben in der Vollserie einen historischen 5+-Treffer mehr, aber zehn 3+-Sitzungen und eine 4+-Sitzung weniger; die mittlere beste Trefferzahl ist geringfügig niedriger. Sie sind deshalb als 5+-gewichtete Alternativen archiviert, nicht als Standard übernommen. Der aktive Standard bleibt die ausgewogenere Variante mit 9.653.975 exakter 3+-Abdeckung und den besseren historischen 3+/4+-Werten.
+
+
+
+## Gepaarte statistische Validierung gegen V17
+
+Die historischen Unterschiede des aktiven Standards wurden zusätzlich mit zweiseitigen exakten Binomialtests (Best-Hit-Vergleich) und exakten McNemar-Tests (Schwellen 3+, 4+, 5+, 6+) geprüft. Über alle 10 Tests wurde Benjamini-Hochberg korrigiert.
+
+| Test | Kernserie p | Vollserie p |
+|---|---:|---:|
+| Best-Hit-Sign-Test | 0,3128 | 0,2127 |
+| 3+-McNemar | 0,5209 | 0,3137 |
+| 4+-McNemar | 0,4944 | 0,6465 |
+| 5+-McNemar | 1,0000 | 1,0000 |
+| 6+-McNemar | 1,0000 | 1,0000 |
+
+Alle BH-korrigierten q-Werte betragen 1,0000; kein Test erreicht das vorab gesetzte Ziel q < 0,01. Die beobachteten historischen Abweichungen zwischen V17 und V21-M sind damit statistisch nicht signifikant. Die exakte kombinatorische Abdeckung bleibt ein reproduzierbarer mathematischer Vergleich fester Portfolios, aber die Backtests liefern keinen statistischen Nachweis einer zukünftigen Vorteilhaftigkeit.
