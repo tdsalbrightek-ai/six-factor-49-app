@@ -75,7 +75,12 @@ int main(int argc,char**argv){
   array<int,4>ix;for(int j=0;j<4;j++){do{ix[j]=pick(rng);}while(find(ix.begin(),ix.begin()+j,ix[j])!=ix.begin()+j);}
   Solver s;s.target=ix;s.nodeLimit=limit;
   // Copy the four source fields' 24 values into a flat multiset, then sort for duplicate pruning.
-  int pos=0;for(int j=0;j<4;j++)for(int x:base[ix[j]])s.slots[pos++]=x;\n  // Randomize the value order per restart while keeping equal values adjacent.\n  // This changes the first feasible partition explored without changing the 24-slot multiset.\n  array<int,49> valueOrder{};iota(valueOrder.begin(),valueOrder.end(),1);shuffle(valueOrder.begin(),valueOrder.end(),rng);\n  array<int,50> rank{};for(int i=0;i<49;i++)rank[valueOrder[i]]=i;\n  sort(s.slots.begin(),s.slots.end(),[&](int a,int b){return rank[a]<rank[b];});
+  int pos=0;for(int j=0;j<4;j++)for(int x:base[ix[j]])s.slots[pos++]=x;
+  // Randomize the value order per restart while keeping equal values adjacent.
+  // This changes the first feasible partition explored without changing the 24-slot multiset.
+  array<int,49> valueOrder{};iota(valueOrder.begin(),valueOrder.end(),1);shuffle(valueOrder.begin(),valueOrder.end(),rng);
+  array<int,50> rank{};for(int i=0;i<49;i++)rank[valueOrder[i]]=i;
+  sort(s.slots.begin(),s.slots.end(),[&](int a,int b){return rank[a]<rank[b];});
   s.candidate=base;
   for(int i=0;i<48;i++)if(find(ix.begin(),ix.end(),i)==ix.end())for(int a=0;a<6;a++)for(int b=0;b<a;b++)s.pairs.set(pairId(base[i][a],base[i][b]));
   if(!s.solve()){totalNodes+=s.nodes;continue;}
