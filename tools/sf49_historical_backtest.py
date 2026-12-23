@@ -22,7 +22,7 @@ def load_portfolio(path):
         raise ValueError(f"{path.name}: expected 48 fields, got {len(rows)}")
     fields = []
     for row in rows:
-        values = [int(row[f"Zahl_{i}"]) for i in range(1, 7)]
+        values = [int(row.get(f"Zahl{i}", row.get(f"Zahl_{i}"))) for i in range(1, 7)]
         if len(set(values)) != 6 or any(n < 1 or n > 49 for n in values):
             raise ValueError(f"{path.name}: invalid field {row}")
         fields.append(set(values))
